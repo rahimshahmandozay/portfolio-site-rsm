@@ -1,0 +1,122 @@
+/* Reset and base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--c-text);
+  background: var(--c-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Shared layout primitives */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--sp-64);
+}
+
+.title {
+  font-size: var(--fs-48);
+  font-weight: 300;
+  letter-spacing: -2px;
+  line-height: normal;
+}
+
+/* Shared button styles */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  padding: 0 var(--sp-32);
+  font-size: var(--fs-20);
+  background: var(--c-surface);
+  color: var(--c-white);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.button--primary {
+  width: 296px;
+  max-width: 100%;
+  background: var(--c-accent);
+  color: var(--c-text);
+}
+
+.button:hover {
+  background: var(--c-surface-hover);
+}
+
+.button--primary:hover {
+  background: var(--c-accent-hover);
+}
+
+/* Visible keyboard focus on light surfaces by default, accent on dark surfaces */
+:focus-visible {
+  outline: 3px solid var(--c-dark);
+  outline-offset: 3px;
+}
+
+.header :focus-visible,
+.hero :focus-visible,
+.contact :focus-visible,
+.on-dark :focus-visible,
+[data-surface="dark"] :focus-visible {
+  outline-color: var(--c-accent);
+}
+
+/* Unobtrusive hover feedback hooks */
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+a.button:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .title {
+    letter-spacing: 0;
+  }
+
+  .button {
+    width: 100%;
+    height: 57px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

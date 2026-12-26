@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "specId": "0001-rahim-shah-portfolio-astro",
+  "title": "Rahim Shah Portfolio (Astro)",
+  "specRelPath": "cwn-spec/0001-rahim-shah-portfolio-astro/spec.md",
+  "ledgerRelPath": "cwn-spec/0001-rahim-shah-portfolio-astro/interview-ledger.md",
+  "profile": "general",
+  "architecturePreset": "modular",
+  "riskTier": 3,
+  "approvalGates": [
+    "Auth & Security"
+  ],
+  "recommendedAgents": [
+    "security-engineer",
+    "testing-expert"
+  ],
+  "auditOk": true
+}

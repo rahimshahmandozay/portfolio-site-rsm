@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "system": "codewithnabi-engineering-system",
+  "generatedAtUtc": "2026-12-26T18:37:22.520Z",
+  "ok": true,
+  "specId": "0001-rahim-shah-portfolio-astro",
+  "specRelPath": "cwn-spec/0001-rahim-shah-portfolio-astro/spec.md",
+  "ledgerRelPath": "cwn-spec/0001-rahim-shah-portfolio-astro/interview-ledger.md",
+  "profile": "general",
+  "architecturePreset": "modular",
+  "riskTier": 3,
+  "currentLedgerIds": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14"
+  ],
+  "coveredLedgerIds": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14"
+  ],
+  "uncoveredLedgerIds": [],
+  "unknownLedgerRefs": [],
+  "blockingQuestions": [],
+  "openQuestions": [],
+  "findings": [
+    {
+      "severity": "low",
+      "code": "REFERENCED_PATH_NOT_ON_DISK",
+      "message": "Referenced path \"src/layouts/BaseLayout.astro\" does not currently exist on disk (verify if new file to create or stale reference).",
+      "evidence": "src/layouts/BaseLayout.astro"
+    },
+    {
+      "severity": "low",
+      "code": "REFERENCED_PATH_NOT_ON_DISK",
+      "message": "Referenced path \"src/pages/index.astro\" does not currently exist on disk (verify if new file to create or stale reference).",
+      "evidence": "src/pages/index.astro"
+    },
+    {
+      "severity": "low",
+      "code": "REFERENCED_PATH_NOT_ON_DISK",
+      "message": "Referenced path \"src/data/site.ts\" does not currently exist on disk (verify if new file to create or stale reference).",
+      "evidence": "src/data/site.ts"
+    },
+    {
+      "severity": "low",
+      "code": "REFERENCED_PATH_NOT_ON_DISK",
+      "message": "Referenced path \"src/data/projects.ts\" does not currently exist on disk (verify if new file to create or stale reference).",
+      "evidence": "src/data/projects.ts"
+    },
+    {
+      "severity": "low",
+      "code": "REFERENCED_PATH_NOT_ON_DISK",
+      "message": "Referenced path \"src/styles/tokens.css\" does not currently exist on disk (verify if new file to create or stale reference).",
+      "evidence": "src/styles/tokens.css"
+    },
+    {
+      "severity": "low",
+      "code": "REFERENCED_PATH_NOT_ON_DISK",
+      "message": "Referenced path \"src/styles/global.css\" does not currently exist on disk (verify if new file to create or stale reference).",
+      "evidence": "src/styles/global.css"
+    },
+    {
+      "severity": "low",
+      "code": "REFERENCED_PATH_NOT_ON_DISK",
+      "message": "Referenced path \"tests/e2e/smoke.spec.ts\" does not currently exist on disk (verify if new file to create or stale reference).",
+      "evidence": "tests/e2e/smoke.spec.ts"
+    }
+  ]
+}

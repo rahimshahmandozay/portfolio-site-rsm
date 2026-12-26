@@ -1,0 +1,544 @@
+[
+  {
+    "slug": "astro-static-foundation",
+    "title": "Astro static foundation: project scaffold, git hygiene, design system, typed content data",
+    "whatToBuild": "Initialize the repository with `git init -b main` (legacy `index.html` stays at the repo root, untouched and outside the Astro build) and scaffold the Astro static project in the repo root.\n\n- `.gitignore`: `node_modules/`, `dist/`, `.astro/`, `test-results/`, `playwright-report/`, `.env`, `.env.local`.\n- `.env.example`: `SITE_URL=https://your-domain.example` (with a short comment describing the default fallback).\n- `package.json` + lockfile: dependencies `astro` and `@fontsource/inter`; devDependencies `@astrojs/check`, `typescript`, `@playwright/test`; scripts `dev` (`astro dev`), `build` (`astro build`), `preview` (`astro preview`), `check` (`astro check`), `verify` (`node scripts/verify-dist.mjs`), `test:e2e` (`playwright test`). No UI framework, adapter, animation, sitemap, or other dependency.\n- `tsconfig.json` extending `astro/tsconfigs/strict`.\n- `astro.config.mjs`: `output: 'static'`, no integrations, `site` resolved from `SITE_URL` via Vite `loadEnv` (so `.env` and process env both work), normalized to an absolute origin without a trailing slash, falling back to `https://rahimshah.example` when unset or blank.\n- `src/styles/tokens.css`: colors `#141414`, `#1f1f1f`, `#8c8c8c`, `#fff`, `#d3ff00`, `#f4f7f2`; type scale 72/56/48/32/24/20/16/12; spacing tokens; `1024px` and `768px` breakpoint token overrides as in `index.html`.\n- `src/styles/global.css`: reset/base, `.container`, `.title`, shared button styles, smooth scrolling, `:focus-visible` ring on dark and light surfaces, hover feedback hooks, and a `@media (prefers-reduced-motion: reduce)` rule disabling transitions and smooth scrolling. Section-specific CSS stays in component `<style>` blocks.\n- `src/data/site.ts`, `src/data/projects.ts`, `src/data/testimonials.ts`, `src/data/clients.ts`: typed, verbatim launch data matching the Spec Data Contracts (exported interfaces `NavLink`, `SocialLink`, `Project`, `Testimonial`, `ClientLogo`; every optional URL is `\"\"`; `site.description` is a non-empty concise SEO sentence such as `Portfolio of Rahim Shah, a UI/UX and product designer creating thoughtful, clear digital experiences.`; 4 projects with `comingSoon` false/true/true/false; 3 testimonials with flags `🇹🇷`, `🇦🇫`, `🇦🇫`; 5 clients in order Talent Forge, Al Habib Habibi, Talent Forge, Al Habib Habibi, Talent Forge).\n- `src/layouts/BaseLayout.astro`: doctype, `<html lang='en'>`, charset, viewport, `<title>` and `<meta name='description'>` props defaulting to `site.title` and `site.description`, `@fontsource/inter` imports for weights 300/400/500/700, global CSS import, `<slot />`. Canonical/OG/Twitter tags, favicon, and `id='top'` are added by later items.\n- `src/components/Button.astro`: small presentational anchor wrapper for CTA links.\n- `src/pages/index.astro`: minimal shell rendering `BaseLayout` around a Button so `npm run build` emits a static `dist/index.html`.",
+    "requiredContext": [
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/spec.md`: Proposed Outcome, Requirements 1-3 and 6-9/11/13, Content Inventory, Data Contracts, Asset Manifest, Technical Decisions (Architecture & File Layout, Stack/Build/Tooling, Styling/Layout/Motion, SEO, Git/Env), Edge Cases.",
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/interview-ledger.md`: L2, L3, L6, L7, L9, L11, L13.",
+      "`index.html` at repo root is the verbatim source of data values and copy; read it but never edit it.",
+      "Repo is not a git repository yet; Node v24.11.1 and npm 11.6.2 are installed. Reference PNGs for token/visual sizing: `C:/Users/rahim/Desktop/Portfolio/Portfolio website -desktop.png` and `C:/Users/rahim/Desktop/Portfolio/Mobile responsive.png`."
+    ],
+    "outOfScope": [
+      "Section components beyond the minimal shell (items 02-06), SEO canonical/OG/Twitter/favicon tags and public favicon/og-image/robots (item 07), `scripts/verify-dist.mjs` (item 08), `playwright.config.ts`/tests (item 09), README (item 10).",
+      "Downloading or generating section image/icon assets into `public/images/` (owned by the section item that consumes each asset).",
+      "Any host-specific adapter, deploy config, CI workflow, UI framework integration, sitemap package, or runtime remote asset/font request."
+    ],
+    "acceptanceCriteria": [
+      "`git rev-parse --abbrev-ref HEAD` prints `main`, and `.gitignore` lists `node_modules/`, `dist/`, `.astro/`, `test-results/`, `playwright-report/`, `.env`, and `.env.local` (`git check-ignore` matches all of them).",
+      "`package.json` declares dependencies `astro` and `@fontsource/inter`, devDependencies `@astrojs/check`, `typescript`, `@playwright/test`, and scripts `dev`, `build`, `preview`, `check`, `verify`, `test:e2e`; no UI framework, adapter, animation, sitemap, or other dependency is present.",
+      "`npm run check` exits 0 with zero errors, and `npm run build` exits 0 and emits `dist/index.html`.",
+      "With `SITE_URL` unset or blank, `astro.config.mjs` resolves `site` to `https://rahimshah.example`; an explicit `SITE_URL` with or without a trailing slash resolves to that origin with no trailing slash and no path (evaluated by loading the config with the environment set/unset).",
+      "`src/data/site.ts`, `projects.ts`, `testimonials.ts`, and `clients.ts` export the typed interfaces and launch data: all optional URLs are `\"\"`; 4 projects with `comingSoon` false/true/true/false and the Spec image paths/alts/titles; 3 testimonials with flags `🇹🇷`, `🇦🇫`, `🇦🇫` and verbatim quotes; 5 clients in Spec order; `site.description` is non-empty.",
+      "`dist/` contains no `figma.com`, `fonts.googleapis.com`, or `fonts.gstatic.com` string, and contains bundled local Inter `.woff2` font files plus local CSS emitted from the `@fontsource/inter` imports.",
+      "`src/styles/tokens.css` defines the six brand colors, type scale values, spacing tokens, and 1024px/768px tiers; `src/styles/global.css` defines reset/base, `.container`, `.title`, shared buttons, `:focus-visible` rules, and a `prefers-reduced-motion: reduce` block that disables transitions and smooth scrolling.",
+      "`index.html` at the repo root is byte-identical to its original state (SHA-256 `364a67c2fa272c5fe33aca255880e3a9f9a8be3978fa79ff55de22b6f7fec163`, 21,671 bytes) and is not referenced by the Astro build."
+    ],
+    "coversUserStories": [
+      "US1 Fast self-contained single-page portfolio",
+      "US4 Edit typed data files in src/data and public/images without .astro edits",
+      "US5 Deploy static dist/ to any static host and set SITE_URL for canonical/social URLs"
+    ],
+    "coversRequirements": [
+      "FR2 Static component architecture",
+      "FR3 Local assets and fonts",
+      "FR6 Copy fidelity",
+      "FR7 Host-agnostic static output + git",
+      "FR8 Verification scripts",
+      "FR9 Interactions and motion",
+      "FR13 SITE_URL default"
+    ],
+    "coversTestingStrategy": [
+      "Type checking (data contract seam)"
+    ],
+    "coversLedger": ["L2", "L3", "L5", "L6", "L7", "L8", "L9", "L13"],
+    "blockedBy": [],
+    "targetFiles": [
+      ".gitignore",
+      ".env.example",
+      "package.json",
+      "package-lock.json",
+      "tsconfig.json",
+      "astro.config.mjs",
+      "src/styles/tokens.css",
+      "src/styles/global.css",
+      "src/data/site.ts",
+      "src/data/projects.ts",
+      "src/data/testimonials.ts",
+      "src/data/clients.ts",
+      "src/layouts/BaseLayout.astro",
+      "src/components/Button.astro",
+      "src/pages/index.astro"
+    ],
+    "riskTier": 3,
+    "gates": ["unit-tests", "cwn-review"],
+    "verificationCommands": ["git rev-parse --abbrev-ref HEAD", "npm run check", "npm run build"],
+    "area": "foundation",
+    "testScope": "auto"
+  },
+  {
+    "slug": "header-hero-logos-shell",
+    "title": "Above-the-fold shell: Header, Hero, Client logos, accessible mobile menu",
+    "whatToBuild": "Build the above-the-fold UI as pure Astro components over `src/data/site.ts` and `src/data/clients.ts`, wired into `src/pages/index.astro`.\n\n- **Header.astro**: `Available` status with green dot using local `/images/status-dot.svg` (desktop) and `/images/status-dot-mobile.svg` (mobile, <=768px) via `<picture>`, decorative with empty `alt` and `aria-hidden='true'`; desktop nav links in order Work `#work`, Testimonials `#testimonials`, Contact `#contact`, About `#about`; CTA `Let’s talk →` to `#contact`; hamburger `<button>` with `aria-controls='menu'`, `aria-expanded='false'`, an accessible name, hidden above 1024px and shown at <=1024px; menu container `id='menu'` holding the same four links plus CTA. Vanilla inline script: toggle click flips `aria-expanded` and the `.nav__menu--open` class; menu link click closes the menu; `Escape` closes it and returns focus to the toggle. Menu styling follows the reference PNGs and animates open/close without any library.\n- **Hero.astro**: fading-edge tag strip (UI UX design, Product design, Design system, UX research); the page's only `<h1>` with `I’m Rahim Shah, I think before design.`; body text `Think, sketch, and me + AI = extradentary result. Logical right?`; `View resume` CTA rendered only when `site.hero.resumeUrl.trim()` is non-empty (with `target='_blank'` and `rel='noopener noreferrer'`), so it is absent at launch; accent CTA `Let’s talk on your project` to `#contact`; local portrait `/images/hero-rahim.png` with alt `Portrait of Rahim Shah in a black T-shirt, looking to the side`; at <=768px the photo stacks above the text and only the accent CTA shows while the resume URL is empty.\n- **ClientLogos.astro**: label `Worked with →` and exactly 5 logo items from `clients.ts` in order, each `<img>` from `/images/logo-talent-forge.png` or `/images/logo-al-habib-habibi.png` with alt `Talent Forge logo` or `Al Habib Habibi logo`; overflow is clipped inside the strip container only.\n- **Assets** (into `public/images/`): localize the Figma-hosted hero portrait and both logos from `index.html` as `hero-rahim.png`, `logo-talent-forge.png`, `logo-al-habib-habibi.png` (heavy photo may be optimized, keeping the `.png` path), and create the two status dot SVGs; no `figma.com` URL may remain in source or built output.\n- **Styling**: match the reference PNGs at desktop and 390px mobile with the 1024px/768px tiers from `index.html`; hover and `:focus-visible` feedback on links, buttons, and the toggle; transitions respect `prefers-reduced-motion`.",
+    "requiredContext": [
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/spec.md`: Content Inventory (Header/Nav, Hero, Client logos), Requirements 1-3, 5-6, 9, 11, 14, Asset Manifest, Edge Cases, Testing Strategy (Playwright viewport expectations).",
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/interview-ledger.md`: L1, L2, L3, L5, L9, L11, L14.",
+      "`index.html` at repo root: header/hero/logos markup, CSS, and mobile menu script to port; never edit it.",
+      "Reference PNGs: `C:/Users/rahim/Desktop/Portfolio/Portfolio website -desktop.png` and `C:/Users/rahim/Desktop/Portfolio/Mobile responsive.png`. Existing foundation from item 01 (`BaseLayout.astro`, Button, tokens/global CSS, data modules)."
+    ],
+    "outOfScope": [
+      "Work, Testimonials, Contact, About, Footer sections (items 03-06), SEO social tags/favicon/og-image (item 07), dist audit script (item 08), Playwright suite (item 09), README (item 10).",
+      "Any contact form, remote font/asset, UI framework, or animation library."
+    ],
+    "acceptanceCriteria": [
+      "After `npm run build`, `dist/index.html` contains the `Available` status with local green-dot sources, the four desktop nav links in order with `href='#work'`, `#testimonials`, `#contact`, `#about`, and CTA `Let’s talk →` with `href='#contact'`.",
+      "The hamburger toggle has `aria-controls='menu'`, `aria-expanded='false'`, and an accessible name; the `#menu` container holds the same four links; CSS hides the toggle above 1024px and shows it at <=1024px; the inline script wires toggle click (flip `aria-expanded` plus open class), menu-link click close, and `Escape` close with `focus()` returned to the toggle (source and `dist/` inspection, plus browser check at 1024px/390px).",
+      "Hero renders exactly one `<h1>` with the text `I’m Rahim Shah, I think before design.`, the verbatim body text `Think, sketch, and me + AI = extradentary result. Logical right?`, the four tags in order, the accent CTA `Let’s talk on your project` with `href='#contact'`, and zero occurrences of `View resume` while `hero.resumeUrl` is empty.",
+      "Hero portrait `/images/hero-rahim.png` exists locally with alt `Portrait of Rahim Shah in a black T-shirt, looking to the side`; the resume CTA is gated on `site.hero.resumeUrl.trim()` and emits `target='_blank'` with `rel='noopener noreferrer'` when populated (source inspection plus launch build).",
+      "The client logo strip renders `Worked with →` and exactly 5 logo items in order Talent Forge, Al Habib Habibi, Talent Forge, Al Habib Habibi, Talent Forge with local `/images/logo-talent-forge.png` / `/images/logo-al-habib-habibi.png` and exact alts; `public/images/status-dot.svg` and `status-dot-mobile.svg` exist.",
+      "`npm run check` exits 0 with zero errors and `npm run build` exits 0; `dist/` contains no `figma.com`, `fonts.googleapis.com`, or `fonts.gstatic.com` string; Header, Hero, and ClientLogos include hover and `:focus-visible` rules, the <=768px hero stack, and a clipped overflow logo strip."
+    ],
+    "coversUserStories": [
+      "US1 Fast self-contained single-page portfolio",
+      "US2 Mobile menu open, section jump, Escape focus return, no horizontal scroll",
+      "US4 Edit typed data files without .astro changes"
+    ],
+    "coversRequirements": [
+      "FR1 Single-page scope",
+      "FR2 Static component architecture",
+      "FR3 Local assets and fonts",
+      "FR5 Data-driven links",
+      "FR6 Copy fidelity",
+      "FR9 Interactions and motion",
+      "FR11 Reference precedence",
+      "FR14 Empty-link collapse"
+    ],
+    "coversTestingStrategy": [
+      "Type checking (data contract seam)",
+      "Visual review (human/fresh-review seam)"
+    ],
+    "coversLedger": ["L1", "L2", "L3", "L5", "L9", "L11", "L14"],
+    "blockedBy": ["astro-static-foundation"],
+    "targetFiles": [
+      "src/components/Header.astro",
+      "src/components/Hero.astro",
+      "src/components/ClientLogos.astro",
+      "src/pages/index.astro",
+      "public/images/hero-rahim.png",
+      "public/images/status-dot.svg",
+      "public/images/status-dot-mobile.svg",
+      "public/images/logo-talent-forge.png",
+      "public/images/logo-al-habib-habibi.png"
+    ],
+    "riskTier": 2,
+    "gates": ["unit-tests", "cwn-review"],
+    "verificationCommands": ["npm run check", "npm run build"],
+    "area": "ui-above-the-fold",
+    "testScope": "auto"
+  },
+  {
+    "slug": "work-showcase",
+    "title": "Work showcase: 4 data-driven project cards and localized project images",
+    "whatToBuild": "Build the Work showcase over `src/data/projects.ts` and add the localized project images.\n\n- `src/components/Work.astro` (`<section id='work'>`): `<h2>My recent showcase</h2>` and the 4 `ProjectCard` entries in data order inside a grid with 2 columns on desktop and 1 column at <=768px.\n- `src/components/ProjectCard.astro`: renders one element carrying `data-project-card` per project with: local `<img>` from `project.image` and exact `project.imageAlt`; `project.title`; and a link row gated on trimmed URLs only: `project.liveUrl.trim()` non-empty renders `See live`, `project.caseStudyUrl.trim()` non-empty renders `Read case study →`, both external links with `target='_blank'` and `rel='noopener noreferrer'`; `project.comingSoon === true` renders the grey `Coming soon` note carrying `data-coming-soon`; when no URL is set and `comingSoon` is false, no link row or note is emitted. Never emit empty `href`, `href='#'`, or invented labels.\n- **Images**: crop the 640x640 Agrimate field photo from `C:/Users/rahim/Desktop/Portfolio/Portfolio website -desktop.png` into `public/images/agrimate-field.png` (used by cards 1 and 4), and write the byte-identical temporary stand-in `public/images/agrimate-phone.png` (used by cards 2 and 3). Both paths stay data-driven in `projects.ts` so originals can replace them with no code changes.\n- **Styling**: follow the reference PNG card treatment (image, title typography, spacing, grey note); add hover/`:focus-visible` feedback on cards and links; images and titles must fit within 390px without forcing page overflow.\n- Wire `Work` into `src/pages/index.astro` between ClientLogos and Testimonials.",
+    "requiredContext": [
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/spec.md`: Content Inventory (Work table), Requirements 1-3, 5-6, 11-12, 14, Asset Manifest, Data Contracts (`projects.ts`), Edge Cases, Testing Strategy (dist audit checks 8 and 12).",
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/interview-ledger.md`: L1, L2, L3, L5, L6, L11, L12, L14.",
+      "`index.html` at repo root for verbatim card markup/copy/CSS; `src/data/projects.ts` from item 01; `C:/Users/rahim/Desktop/Portfolio/Portfolio website -desktop.png` for the 640x640 crop."
+    ],
+    "outOfScope": [
+      "Testimonials, Contact, About, Footer (items 04-06), SEO metadata/assets (item 07), dist audit script (item 08), Playwright suite (item 09), README (item 10).",
+      "Sourcing original phone-only Agrimate art beyond the temporary stand-in; editing the reference PNG files; adding scroll-reveal or animation libraries."
+    ],
+    "acceptanceCriteria": [
+      "`Work.astro` renders `<section id='work'>` with `<h2>My recent showcase</h2>` and exactly 4 elements carrying `data-project-card` in `projects.ts` order; emitted CSS defines a 2-column desktop grid and a 1-column grid at <=768px.",
+      "`public/images/agrimate-field.png` and `public/images/agrimate-phone.png` exist, are square 640x640 PNGs (PNG header check), and are byte-identical (matching SHA-256); cards 1 and 4 reference `/images/agrimate-field.png`, cards 2 and 3 reference `/images/agrimate-phone.png`.",
+      "Each card `<img>` uses the exact data alt (`Farmer using the Agrimate AI app in a crop field` for cards 1/4; `Agrimate AI home screen on a phone` for cards 2/3), and the exact title `Agrimate AI - AI-powered mobile app to manage crops easier and specific.` appears 4 times in `dist/index.html`.",
+      "In the launch build, exactly 2 cards carry `data-coming-soon` with text `Coming soon` (cards 2 and 3 only); cards 1 and 4 contain no note and no link row; `dist/index.html` contains no `See live`, `Read case study`, or `href='#'` string.",
+      "`ProjectCard.astro` gates live and case-study links on `.trim().length > 0`, renders them independently as `See live` / `Read case study →` with `target='_blank'` and `rel='noopener noreferrer'`; a temporary build with sample `liveUrl`/`caseStudyUrl` in `projects.ts` shows the matching links and a build with them restored to `\"\"` hides them again, with zero `.astro` edits.",
+      "`npm run check` exits 0 with zero errors and `npm run build` exits 0; cards include hover/`:focus-visible` styles, and `dist/` contains no `figma.com` or other remote image URL."
+    ],
+    "coversUserStories": [
+      "US1 Fast self-contained single-page portfolio",
+      "US4 Edit typed data files without .astro changes"
+    ],
+    "coversRequirements": [
+      "FR1 Single-page scope",
+      "FR2 Static component architecture",
+      "FR3 Local assets and fonts",
+      "FR5 Data-driven links",
+      "FR6 Copy fidelity",
+      "FR11 Reference precedence",
+      "FR12 Project images",
+      "FR14 Empty-link collapse"
+    ],
+    "coversTestingStrategy": [
+      "Type checking (data contract seam)",
+      "Visual review (human/fresh-review seam)"
+    ],
+    "coversLedger": ["L1", "L2", "L3", "L5", "L6", "L11", "L12", "L14"],
+    "blockedBy": ["astro-static-foundation"],
+    "targetFiles": [
+      "src/components/Work.astro",
+      "src/components/ProjectCard.astro",
+      "src/pages/index.astro",
+      "public/images/agrimate-field.png",
+      "public/images/agrimate-phone.png"
+    ],
+    "riskTier": 2,
+    "gates": ["unit-tests", "cwn-review"],
+    "verificationCommands": ["npm run check", "npm run build"],
+    "area": "ui-work",
+    "testScope": "auto"
+  },
+  {
+    "slug": "testimonials",
+    "title": "Testimonials: 3 data-driven quote cards with localized avatars and fixed flag line",
+    "whatToBuild": "Build the Testimonials section over `src/data/testimonials.ts` and wire it into `src/pages/index.astro`.\n\n- `src/components/Testimonials.astro` (`<section id='testimonials'>`): `<h2>People interested in my work</h2>` and 3 quote cards, each carrying `data-testimonial`, in data order Muhammad Nabi, Shekiba Naseri, Rahim Dad Azimi.\n- Each card renders: local avatar `<img>` (`/images/avatar-muhammad-nabi.png`, `/images/avatar-shekiba-naseri.png`, `/images/avatar-rahim-dad-azimi.png`) with exact alts `Portrait of Muhammad Nabi`, `Portrait of Shekiba Naseri`, `Portrait of Rahim Dad Azimi`; quote title (`quoteTitle`); quote body (`quote`); one name line with a single flag plus name (`flag` + space + `name`): `🇹🇷 Muhammad Nabi`, `🇦🇫 Shekiba Naseri`, `🇦🇫 Rahim Dad Azimi`; and role (`role`). Keep the verbatim copy from the Spec Content Inventory (including `Content creater at Hoshaan` and the curly-quoted quote titles).\n- Localize the three Figma-hosted avatar images from `index.html` into `public/images/` at implementation time; no `figma.com` reference may remain in source or built output.\n- **Styling**: 3-column grid above 1024px, 2 columns at <=1024px, and a horizontal scroll-snap strip at <=768px (`overflow-x: auto`, `scroll-snap-type: x mandatory`, each card `scroll-snap-align: start` and sized to roughly one card per snap width) confined to the strip so the page itself never overflows; hover/`:focus-visible` feedback on cards/links; no scroll-reveal or animation library.",
+    "requiredContext": [
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/spec.md`: Content Inventory (Testimonials table), Requirements 1-3, 6, 11, Asset Manifest, Data Contracts (`testimonials.ts`), Edge Cases, Testing Strategy (dist audit checks 8 and 10; Playwright mobile strip check).",
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/interview-ledger.md`: L1, L2, L3, L6, L11.",
+      "`index.html` at repo root for the quotes markup, `.quotes`/`.quote` CSS at 1024px and 768px, and the Figma avatar URLs to localize (download only, never keep the URLs); `src/data/testimonials.ts` from item 01."
+    ],
+    "outOfScope": [
+      "Contact, About, Footer (items 05-06), SEO metadata/assets (item 07), dist audit script (item 08), Playwright suite (item 09), README (item 10).",
+      "Rewriting quotes, roles, or headings beyond the single duplicated flag fix; adding scroll-reveal, carousels, or animation libraries."
+    ],
+    "acceptanceCriteria": [
+      "`Testimonials.astro`/`dist/index.html` contains `<section id='testimonials'>`, `<h2>People interested in my work</h2>`, and exactly 3 elements carrying `data-testimonial` in order Muhammad Nabi, Shekiba Naseri, Rahim Dad Azimi.",
+      "The built cards preserve verbatim quote titles “Impressed by his work!”, “Easy to work with!”, “My honest thought”, the three exact quote bodies from the Spec, the three roles (including `Content creater at Hoshaan`), and the exact heading.",
+      "Each name is rendered once on a single name line with one flag; `dist/index.html` contains `🇹🇷` exactly once and `🇦🇫` exactly twice, and whitespace-normalized matching finds `🇹🇷 Muhammad Nabi`, `🇦🇫 Shekiba Naseri`, and `🇦🇫 Rahim Dad Azimi` each once.",
+      "`public/images/avatar-muhammad-nabi.png`, `avatar-shekiba-naseri.png`, and `avatar-rahim-dad-azimi.png` exist locally as localized avatars with the exact alts `Portrait of Muhammad Nabi`, `Portrait of Shekiba Naseri`, `Portrait of Rahim Dad Azimi`; no `figma.com` reference remains in `src/` or `dist/`.",
+      "Emitted CSS implements 3 columns above 1024px, 2 columns at <=1024px, and at <=768px a horizontally scrollable snap strip (`scroll-snap-type: x mandatory`, `scroll-snap-align: start`, `overflow-x: auto` on the strip only); cards have hover/`:focus-visible` styles.",
+      "`npm run check` exits 0 with zero errors and `npm run build` exits 0."
+    ],
+    "coversUserStories": [
+      "US1 Fast self-contained single-page portfolio",
+      "US4 Edit typed data files without .astro changes"
+    ],
+    "coversRequirements": [
+      "FR1 Single-page scope",
+      "FR2 Static component architecture",
+      "FR3 Local assets and fonts",
+      "FR6 Copy fidelity",
+      "FR11 Reference precedence"
+    ],
+    "coversTestingStrategy": [
+      "Type checking (data contract seam)",
+      "Visual review (human/fresh-review seam)"
+    ],
+    "coversLedger": ["L1", "L2", "L3", "L6", "L11"],
+    "blockedBy": ["astro-static-foundation"],
+    "targetFiles": [
+      "src/components/Testimonials.astro",
+      "src/pages/index.astro",
+      "public/images/avatar-muhammad-nabi.png",
+      "public/images/avatar-shekiba-naseri.png",
+      "public/images/avatar-rahim-dad-azimi.png"
+    ],
+    "riskTier": 2,
+    "gates": ["unit-tests", "cwn-review"],
+    "verificationCommands": ["npm run check", "npm run build"],
+    "area": "ui-testimonials",
+    "testScope": "auto"
+  },
+  {
+    "slug": "contact-mailto",
+    "title": "Contact section: mailto-only CTAs and decorative glow",
+    "whatToBuild": "Build the Contact section as a single mailto-only panel and wire it into `src/pages/index.astro`.\n\n- `src/components/Contact.astro` (`<section id='contact'>`): `<h2>Contact me</h2>`; card heading `A simple way is to book a call`; card text `In this call, we will discuss on how some small fixes and tweaks could make a big impact on your product. A short 15 min call, big impact.`; CTA button `Let’s talk on your project` with `href='mailto:rahimshah.mandozay@gmail.com'`; email line `Or write me at` followed by link text `rahimshah.mandozay@gmail.com` with the same `mailto:` href. Exactly two `mailto:` links with that address; no `<form>`, input, textarea, select, or third-party booking/form script.\n- Decorative background glow: local `/images/contact-glow.svg` (desktop) and `/images/contact-glow-mobile.svg` (mobile) selected with `<picture><source ...></picture>`, rendered with an empty `alt` and `aria-hidden='true'` and pointer-events none. Localize/derive both SVGs from the Figma-hosted glow images in `index.html`; no remote URL at runtime.\n- **Styling**: match the reference PNGs (glow-backed panel, accent CTA); at <=768px hide the card text, make the panel full-bleed, and switch to the mobile glow source; hover and `:focus-visible` feedback on both mailto links; long email text wraps without overflow at 390px.",
+    "requiredContext": [
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/spec.md`: Content Inventory (Contact), Requirements 1-4, 11, Asset Manifest, Edge Cases, Security & Trust Boundaries, Testing Strategy (dist audit checks 6 and 11; Playwright mailto assertion).",
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/interview-ledger.md`: L1, L2, L3, L4, L11.",
+      "`index.html` at repo root for the Contact markup, glow sources, and 768px CSS; `C:/Users/rahim/Desktop/Portfolio/Mobile responsive.png` for the mobile treatment."
+    ],
+    "outOfScope": [
+      "About and Footer (item 06), SEO metadata/assets (item 07), dist audit script (item 08), Playwright suite (item 09), README (item 10).",
+      "Any contact form, backend endpoint, booking service, or additional contact channel."
+    ],
+    "acceptanceCriteria": [
+      "`Contact.astro`/`dist/index.html` contains `<section id='contact'>`, `<h2>Contact me</h2>`, the heading `A simple way is to book a call`, and the verbatim card text `In this call, we will discuss on how some small fixes and tweaks could make a big impact on your product. A short 15 min call, big impact.`.",
+      "Exactly two links in `dist/index.html` use `href='mailto:rahimshah.mandozay@gmail.com'`: the CTA `Let’s talk on your project` and the email line `Or write me at` + `rahimshah.mandozay@gmail.com`; the Contact section introduces no other `href` scheme.",
+      "`dist/index.html` contains zero `<form>`, `<input>`, `<textarea>`, or `<select>` elements, and no Calendly, booking, or third-party script is referenced.",
+      "`public/images/contact-glow.svg` and `/images/contact-glow-mobile.svg` exist locally and are referenced through `<picture>`/`<source>`; the glow `<img>` has an empty `alt` and `aria-hidden='true'`; no `figma.com` reference remains in `src/` or `dist/`.",
+      "Emitted CSS hides the card text and makes the panel full-bleed at <=768px while switching to the mobile glow source; the CTA and email link have hover and `:focus-visible` styles.",
+      "`npm run check` exits 0 with zero errors and `npm run build` exits 0."
+    ],
+    "coversUserStories": [
+      "US1 Fast self-contained single-page portfolio",
+      "US3 Contact Rahim through the mailto CTA or the email address line"
+    ],
+    "coversRequirements": [
+      "FR1 Single-page scope",
+      "FR2 Static component architecture",
+      "FR3 Local assets and fonts",
+      "FR4 Contact is mailto-only",
+      "FR11 Reference precedence"
+    ],
+    "coversTestingStrategy": [
+      "Type checking (data contract seam)",
+      "Visual review (human/fresh-review seam)"
+    ],
+    "coversLedger": ["L1", "L2", "L3", "L4", "L11"],
+    "blockedBy": ["astro-static-foundation"],
+    "targetFiles": [
+      "src/components/Contact.astro",
+      "src/pages/index.astro",
+      "public/images/contact-glow.svg",
+      "public/images/contact-glow-mobile.svg"
+    ],
+    "riskTier": 3,
+    "gates": ["unit-tests", "cwn-review"],
+    "verificationCommands": ["npm run check", "npm run build"],
+    "area": "ui-contact",
+    "testScope": "auto"
+  },
+  {
+    "slug": "about-footer",
+    "title": "About and Footer: bio, data-driven social block collapse, back-to-top",
+    "whatToBuild": "Build About and Footer, add the `#top` anchor, and wire both into `src/pages/index.astro`.\n\n- `src/components/About.astro` (`<section id='about'>`): `<h2>More about me</h2>`; subheading `2+ years of experience in the industry`; local portrait `/images/about-rahim.png` with alt `Rahim Shah in a white T-shirt`; name line `A 22 years old designer`; and the verbatim bio `UI/UX designer since 2024. During my university time, I believed in myself and wanted to be a designer instead of developer. Before becoming designer, I was building mobile apps. Design is a problem-solving skill that’s why I like it..` (keep the double period). Localize the Figma-hosted about portrait into `public/images/about-rahim.png`, and localize the footer arrow icons as `public/images/arrow-up.svg` and `public/images/arrow-up-mobile.svg`.\n- `src/components/Footer.astro`: render the `Follow me on` block (label plus `LinkedIn` and `X(Twitter)` links from `site.socials`) only for entries whose `url.trim()` is non-empty; links open with `target='_blank'` and `rel='noopener noreferrer'`; when no social URL is set, omit the entire block (label and list) so nothing dead or empty renders. Back-to-top anchor `<a href='#top' aria-label='Back to top'>` renders the local arrow icon via `<picture>` (`/images/arrow-up.svg` desktop, `/images/arrow-up-mobile.svg` mobile) and stays right-aligned when the social block is hidden.\n- `src/layouts/BaseLayout.astro`: put `id='top'` on `<body>` so `#top` resolves.\n- **Styling**: match the reference PNGs for About (portrait, heading, subheading, name, bio) and the Footer; add hover/`:focus-visible` feedback; stack About at <=768px and keep the footer within 390px without overflow.",
+    "requiredContext": [
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/spec.md`: Content Inventory (About, Footer), Requirements 1-3, 5-6, 9, 11, 14, Asset Manifest, Data Contracts (`site.socials`, `site.about`), Edge Cases, Testing Strategy (dist audit check 7 back-to-top and check 12 social hiding).",
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/interview-ledger.md`: L1, L2, L3, L5, L6, L9, L11, L14.",
+      "`index.html` at repo root for verbatim About/Footer copy, markup, arrow sources, and responsive CSS; `src/data/site.ts` from item 01."
+    ],
+    "outOfScope": [
+      "SEO metadata/assets (item 07), dist audit script (item 08), Playwright suite (item 09), README (item 10), and any real social URLs (launch state keeps them empty).",
+      "Adding invented social labels or placeholders when URLs are empty; scroll-reveal or animation libraries."
+    ],
+    "acceptanceCriteria": [
+      "`dist/index.html` contains `<section id='about'>`, `<h2>More about me</h2>`, `2+ years of experience in the industry`, `A 22 years old designer`, the exact bio ending in `it..` (double period), and an `<img>` with src `/images/about-rahim.png` and alt `Rahim Shah in a white T-shirt`.",
+      "Footer social links are built from `site.socials` entries whose trimmed URL is non-empty with `target='_blank'` and `rel='noopener noreferrer'`; launch-state `dist/index.html` contains none of `Follow me on`, `LinkedIn`, or `X(Twitter)` and emits no orphan label or empty list container.",
+      "The back-to-top anchor has `href='#top'` and accessible name `Back to top`; `dist/index.html` contains `id='top'`; local `/images/arrow-up.svg` and `/images/arrow-up-mobile.svg` exist and are selected via desktop/mobile `<picture>` sources.",
+      "Emitted CSS right-aligns the back-to-top control when the social block is absent, stacks About at <=768px, and provides hover/`:focus-visible` styles for About/Footer links and the back-to-top control.",
+      "`public/images/about-rahim.png`, `arrow-up.svg`, and `arrow-up-mobile.svg` exist locally; `dist/` contains no `figma.com` reference; `npm run check` exits 0 with zero errors and `npm run build` exits 0."
+    ],
+    "coversUserStories": [
+      "US1 Fast self-contained single-page portfolio",
+      "US2 Mobile menu and no horizontal scroll",
+      "US4 Edit typed data files without .astro changes"
+    ],
+    "coversRequirements": [
+      "FR1 Single-page scope",
+      "FR2 Static component architecture",
+      "FR3 Local assets and fonts",
+      "FR5 Data-driven links",
+      "FR6 Copy fidelity",
+      "FR9 Interactions and motion",
+      "FR11 Reference precedence",
+      "FR14 Empty-link collapse"
+    ],
+    "coversTestingStrategy": [
+      "Type checking (data contract seam)",
+      "Visual review (human/fresh-review seam)"
+    ],
+    "coversLedger": ["L1", "L2", "L3", "L5", "L6", "L9", "L11", "L14"],
+    "blockedBy": ["astro-static-foundation"],
+    "targetFiles": [
+      "src/components/About.astro",
+      "src/components/Footer.astro",
+      "src/layouts/BaseLayout.astro",
+      "src/pages/index.astro",
+      "public/images/about-rahim.png",
+      "public/images/arrow-up.svg",
+      "public/images/arrow-up-mobile.svg"
+    ],
+    "riskTier": 2,
+    "gates": ["unit-tests", "cwn-review"],
+    "verificationCommands": ["npm run check", "npm run build"],
+    "area": "ui-about-footer",
+    "testScope": "auto"
+  },
+  {
+    "slug": "seo-metadata-assets",
+    "title": "SEO metadata and local social assets from SITE_URL",
+    "whatToBuild": "Finish the document head SEO and local social assets in `src/layouts/BaseLayout.astro` and `public/`.\n\n- **Head tags** (from `site.title`, `site.description`, and the effective `Astro.site` origin): charset, viewport, `<title>`, `<meta name='description'>`, `<link rel='canonical' href={new URL(Astro.url.pathname, Astro.site)}>`, Open Graph `og:type=website`, `og:title`, `og:description`, `og:url` (canonical), `og:image` (`new URL('/og-image.png', Astro.site)`), Twitter `twitter:card=summary_large_image`, `twitter:title`, `twitter:description`, `twitter:image` (`new URL('/og-image.png', Astro.site)`), `<link rel='icon' type='image/svg+xml' href='/favicon.svg'>`, and `<html lang='en'>`. Ensure `site.description` is a concise non-empty SEO description derived from the page purpose.\n- URL joins must never produce double slashes when `SITE_URL` includes a trailing slash; canonical and social URLs always use the effective origin (`SITE_URL` or the `https://rahimshah.example` fallback).\n- `public/favicon.svg`: simple SVG `R` monogram using only brand colors `#141414` and `#d3ff00`.\n- `public/og-image.png`: local 1200x630 PNG composed from the local hero portrait `/images/hero-rahim.png` and brand colors `#141414` / `#d3ff00` (for example monogram plus title/role on a dark accent layout), committed as a static asset.\n- `public/robots.txt`: `User-agent: *` and `Allow: /`.\n- No sitemap plugin, package, or host config.",
+    "requiredContext": [
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/spec.md`: Requirements 3, 10, 13; Technical Decisions (SEO & Metadata Implementation, Git/Env, Stack); Edge Cases (`SITE_URL` unset and trailing slash); Testing Strategy (dist audit check 13).",
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/interview-ledger.md`: L2, L3, L10, L13.",
+      "`astro.config.mjs` from item 01 (`site` resolution via loadEnv with fallback); `src/layouts/BaseLayout.astro`; `public/images/hero-rahim.png` from item 02; `site.ts` title/description."
+    ],
+    "outOfScope": [
+      "Dist audit script (item 08), Playwright suite (item 09), README/`.env.example` documentation (item 10), any sitemap package or host-specific config.",
+      "Changing visible page copy or adding runtime requests."
+    ],
+    "acceptanceCriteria": [
+      "Default `npm run build` emits in `dist/index.html`: `<title>Rahim Shah – UI/UX Designer</title>`, a non-empty `<meta name='description'>`, `<html lang='en'>`, canonical `https://rahimshah.example/`, `og:type` = `website`, `og:title`, `og:description`, `og:url` equal to canonical, `og:image` = `https://rahimshah.example/og-image.png`, `twitter:card` = `summary_large_image`, `twitter:title`, `twitter:description`, `twitter:image` = `https://rahimshah.example/og-image.png`, and `<link rel='icon' type='image/svg+xml' href='/favicon.svg'>`.",
+      "`public/favicon.svg`, `public/og-image.png`, and `public/robots.txt` exist and are copied into `dist/`; `favicon.svg` is valid SVG using only `#141414` and `#d3ff00` brand colors with an `R` monogram; `og-image.png` is a PNG of exactly 1200x630 pixels; `robots.txt` contains `User-agent: *` and `Allow: /`.",
+      "A build with `SITE_URL=https://portfolio.example/` (via environment or temporary `.env`) emits canonical and `og:url` exactly `https://portfolio.example/` and `og:image`/`twitter:image` exactly `https://portfolio.example/og-image.png` with no double slashes; rebuilding without `SITE_URL` restores the `https://rahimshah.example/` URLs.",
+      "`package.json` adds no sitemap package, no host-specific config file exists, `npm run check` exits 0 with zero errors, and `npm run build` exits 0."
+    ],
+    "coversUserStories": [
+      "US1 Fast self-contained single-page portfolio",
+      "US5 Deploy static dist/ to any static host and set SITE_URL for canonical/social URLs"
+    ],
+    "coversRequirements": [
+      "FR2 Static component architecture",
+      "FR3 Local assets and fonts",
+      "FR10 SEO basics",
+      "FR13 SITE_URL default"
+    ],
+    "coversTestingStrategy": [
+      "Type checking (data contract seam)",
+      "Dist audit (SEO and asset checks, formalized in item 08)"
+    ],
+    "coversLedger": ["L2", "L3", "L10", "L13"],
+    "blockedBy": ["astro-static-foundation", "header-hero-logos-shell"],
+    "targetFiles": [
+      "src/layouts/BaseLayout.astro",
+      "public/favicon.svg",
+      "public/og-image.png",
+      "public/robots.txt"
+    ],
+    "riskTier": 2,
+    "gates": ["unit-tests", "cwn-review"],
+    "verificationCommands": ["npm run check", "npm run build"],
+    "area": "seo",
+    "testScope": "auto"
+  },
+  {
+    "slug": "dist-audit-script",
+    "title": "Dist audit: scripts/verify-dist.mjs and npm run verify",
+    "whatToBuild": "Implement the primary automated gate `scripts/verify-dist.mjs` (Node.js built-in modules only, no third-party imports) wired to `npm run verify`, auditing `dist/` after `npm run build` and exiting non-zero with a clear, itemized list of violations on any failure.\n\n1. Required files exist: `dist/index.html`, `dist/robots.txt`, `dist/favicon.svg`, `dist/og-image.png`.\n2. No file in `dist/` (`.html`, `.css`, `.js`) contains `figma.com`, `fonts.googleapis.com`, or `fonts.gstatic.com`.\n3. Every local `src`/`href`/`srcset` asset reference in `dist/index.html` and every CSS `url(...)` resolves to an existing file under `dist/` (ignore `#fragment`, `mailto:`, and external URLs).\n4. No external stylesheet/script/font `<link>` or `<script src>` points at `http(s)://` hosts in `dist/index.html` (canonical/OG/Twitter meta URLs and normal external `<a href>` links are not asset tags).\n5. Exactly one `<h1>` and its text contains `I’m Rahim Shah, I think before design.`\n6. Every `<img>` has an `alt` attribute; content images have non-empty alt; the decorative glow image has an empty alt and `aria-hidden='true'`.\n7. Anchors exist: `id='work'`, `id='testimonials'`, `id='contact'`, `id='about'`, `id='top'`; nav links target `#work`, `#testimonials`, `#contact`, `#about`; back-to-top has `href='#top'` and accessible name `Back to top`.\n8. Structure counts: exactly 4 elements with `data-project-card`, 3 with `data-testimonial`, 2 with `data-coming-soon` (`Coming soon`), 5 client logo items, and label `Worked with →`.\n9. Copy invariants present verbatim: `Think, sketch, and me + AI = extradentary result. Logical right?`, `Content creater at Hoshaan`, `A 22 years old designer`, `A simple way is to book a call`, and the full card text `In this call, we will discuss on how some small fixes and tweaks could make a big impact on your product. A short 15 min call, big impact.`\n10. Flag fix: `🇹🇷` appears exactly once and `🇦🇫` exactly twice in `dist/index.html`; `🇹🇷 Muhammad Nabi` appears as a single name line after whitespace normalization.\n11. Contact: `mailto:rahimshah.mandozay@gmail.com` appears at least twice; zero `<form>` elements.\n12. Launch-state hiding: no `href='#'`; the strings `View resume`, `See live`, `Read case study`, `Follow me on`, `LinkedIn`, `X(Twitter)` do not appear; cards 1 and 4 regions contain no link row and cards 2/3 contain no `See live`.\n13. SEO: non-empty title and description; `<html lang='en'>`; canonical, `og:title`, `og:description`, `og:url`, `og:image`, `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image` present; canonical and `og:url` equal the effective origin plus `/`; `og:image`/`twitter:image` are absolute URLs under that origin ending in `/og-image.png`; favicon link is `/favicon.svg`. The expected origin is read from `process.env.SITE_URL` (trimmed, trailing slash removed) with fallback `https://rahimshah.example`.\n14. Local font evidence: `dist/` contains bundled `.woff2` or `.woff` files referenced by local CSS and no Google Fonts host strings.\n\nResolve paths relative to the repo root/script location so the audit works from any cwd inside the repo, and print a concise PASS summary including the audited origin when all checks pass. Update `package.json` only if the `verify` script needs correcting; add no dependencies.",
+    "requiredContext": [
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/spec.md`: Testing Strategy (`npm run verify` checks 1-14), Acceptance Criteria AC1/AC3/AC4, Requirements 3, 5-8, 10-11, 13-14, Edge Cases (missing asset, SITE_URL unset/trailing slash).",
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/interview-ledger.md`: L3, L4, L5, L6, L8, L10, L11, L13, L14.",
+      "Built site from items 01-07 (`npm run build` output in `dist/`), `package.json` scripts, and `.env.example`/`SITE_URL` semantics from `astro.config.mjs`."
+    ],
+    "outOfScope": [
+      "Playwright suite (item 09), README (item 10), any change to page copy or components except fixing a genuine launch-state defect the audit reveals.",
+      "Adding third-party parser libraries, CI workflows, or network-based checks."
+    ],
+    "acceptanceCriteria": [
+      "`scripts/verify-dist.mjs` exists, imports only `node:` built-in modules, adds zero third-party dependencies, and `package.json` wires it as `npm run verify`; after a clean `npm run build`, `npm run verify` exits 0 and prints a PASS summary naming the audited origin `https://rahimshah.example`.",
+      "The script implements all 14 numbered checks from the Spec (required files, banned hosts, local asset resolution including CSS `url(...)`, external asset tags, single h1, img alt/glow, anchors/back-to-top, structure counts, copy invariants, flag counts/single name line, mailto/forms, launch-state hiding, SEO tags/origin, local font evidence) as separately reported checks.",
+      "Tamper tests against `dist/` (a clean build is restored afterwards) each exit non-zero with a message identifying the failed check: (a) delete `dist/favicon.svg` or a referenced local image; (b) inject `fonts.googleapis.com` into a `dist/` HTML/CSS/JS file; (c) inject `href='#'` or remove a `data-coming-soon` element; (d) change canonical to `https://wrong.example/`.",
+      "SITE_URL handling: after `SITE_URL=https://portfolio.example/ npm run build` on a shell with env support (or a temporary `.env`), running the audit with `SITE_URL=https://portfolio.example` or with a trailing slash exits 0; running the audit with no `SITE_URL` against that override build fails check 13 with a clear origin-mismatch message; a default rebuild passes.",
+      "Failure output is a human-readable itemized violation list with a non-zero exit code; success output is a concise summary with exit code 0; the script requires no network access."
+    ],
+    "coversUserStories": [
+      "US4 Edit typed data files without .astro changes",
+      "US5 Deploy static dist/ to any static host and set SITE_URL",
+      "US6 Run local scripts that prove the build is clean and inspect screenshots"
+    ],
+    "coversRequirements": [
+      "FR3 Local assets and fonts",
+      "FR4 Contact is mailto-only",
+      "FR5 Data-driven links",
+      "FR6 Copy fidelity",
+      "FR8 Verification scripts",
+      "FR10 SEO basics",
+      "FR11 Reference precedence",
+      "FR13 SITE_URL default",
+      "FR14 Empty-link collapse"
+    ],
+    "coversTestingStrategy": [
+      "Dist audit (primary automated seam)"
+    ],
+    "coversLedger": ["L3", "L4", "L5", "L6", "L8", "L10", "L11", "L13", "L14"],
+    "blockedBy": ["header-hero-logos-shell", "work-showcase", "testimonials", "contact-mailto", "about-footer", "seo-metadata-assets"],
+    "targetFiles": [
+      "scripts/verify-dist.mjs",
+      "package.json"
+    ],
+    "riskTier": 3,
+    "gates": ["unit-tests", "cwn-review"],
+    "verificationCommands": ["npm run build", "npm run verify"],
+    "area": "verification",
+    "testScope": "auto"
+  },
+  {
+    "slug": "playwright-smoke",
+    "title": "Playwright smoke suite and reference screenshots at 1440/1024/390",
+    "whatToBuild": "Add the Playwright behavioral seam.\n\n- **`playwright.config.ts`**: Chromium project only; `testDir: './tests/e2e'`; `webServer` running a fresh `npm run build && npm run preview` serving `http://127.0.0.1:4321` with `reuseExistingServer: true`; deterministic local-friendly settings; no external services or host config. Run `npx playwright install chromium` locally first if the browser is missing (do not add browser binaries or new dependencies to `package.json`).\n- **`tests/e2e/smoke.spec.ts`**: shared smoke scenario at viewports 1440x900, 1024x768, and 390x844. For each viewport: page loads with zero console errors and zero failed/>=400 requests or request failures; every font and image response is same-origin (`http://127.0.0.1:4321`); `document.documentElement.scrollWidth <= window.innerWidth` (no horizontal page overflow); hero `h1` visible with `I’m Rahim Shah, I think before design.`; anchors `#work`, `#testimonials`, `#contact`, `#about` exist and each scrolls into view when activated; 4 project cards (`[data-project-card]`) and 3 testimonial cards (`[data-testimonial]`); `Coming soon` appears on exactly 2 cards; card 1 (and card 4) has no live/case-study links; none of `View resume`, `See live`, `Read case study →`, `Follow me on`, `LinkedIn`, `X(Twitter)` is visible or attached; exactly two `mailto:` links exist with `href='mailto:rahimshah.mandozay@gmail.com'`; save a full-page screenshot to `test-results/screenshots/desktop-1440.png`, `tablet-1024.png`, and `mobile-390.png`.\n- **Viewport-specific assertions**: 1440 — nav links Work/Testimonials/Contact/About visible with correct `href`s, hamburger toggle hidden, clicking `Work` puts `#work` in the viewport. 1024 and 390 — hamburger toggle visible with `aria-expanded='false'` and `aria-controls='menu'`, menu links not visible initially; clicking the toggle sets `aria-expanded='true'` and shows the links; clicking a menu link closes the menu (`aria-expanded='false'`) and reaches its section target; reopening and pressing `Escape` closes the menu and returns keyboard focus to the toggle. 390 — accent CTA `Let’s talk on your project` visible, `View resume` absent, Work cards stack in one column, testimonials form a horizontally scrollable snap strip showing one card per snap width without page-level overflow.\n- No `.skip`, `.only`, or empty tests. If the suite exposes a real defect in items 02-07, fix it minimally in the owning component without altering approved copy or weakening assertions.",
+    "requiredContext": [
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/spec.md`: Testing Strategy (Playwright config and scenarios), Acceptance Criteria AC5/AC8/AC10, Edge Cases (reduced motion, 390px overflow, JS disabled), Technical Decisions (Architecture & File Layout, Styling/Layout/Motion).",
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/interview-ledger.md`: L3, L4, L5, L6, L8, L9, L11, L14.",
+      "Built site from items 01-08; `@playwright/test` devDependency and `test:e2e` script from item 01; `scripts/verify-dist.mjs` from item 08; `package.json`."
+    ],
+    "outOfScope": [
+      "README documentation (item 10), visual redesign beyond fixing failures that contradict the Spec, adding new dependencies, or host-specific CI/deploy configuration.",
+      "Tests that call external hosts, skip assertions, or mutate source data."
+    ],
+    "acceptanceCriteria": [
+      "`playwright.config.ts` and `tests/e2e/smoke.spec.ts` exist; the config uses Chromium only with a `webServer` running `npm run build && npm run preview` at `http://127.0.0.1:4321` and `reuseExistingServer: true`; `npm run test:e2e` exits 0.",
+      "The suite runs the shared checks at all three viewports 1440x900, 1024x768, and 390x844: zero console errors; zero failed/>=400 requests or request failures; fonts/images same-origin; no page-level horizontal overflow; visible hero `h1`; `#work`, `#testimonials`, `#contact`, `#about` scroll into view from their anchors; 4 project cards, 3 testimonial cards, exactly 2 `Coming soon` cards; no launch-hidden strings attached or visible; two `mailto:` links with the exact address.",
+      "Viewport-specific assertions pass: at 1440 nav links visible, toggle hidden, Work click scrolls to `#work`; at 1024 and 390 the toggle `aria-controls='menu'`/`aria-expanded` flow, menu open, link-click close plus section reach, Escape close plus focus returned to the toggle; at 390 accent CTA visible, `View resume` absent, Work cards in one column, testimonials as a horizontal snap strip with one card per snap width and no page overflow.",
+      "After `npm run test:e2e`, fresh full-page screenshots exist at `test-results/screenshots/desktop-1440.png`, `test-results/screenshots/tablet-1024.png`, and `test-results/screenshots/mobile-390.png`.",
+      "The spec file contains no `.skip`, `.only`, or `fixme` modifiers; tests request no external hosts; `package.json` adds no new dependency beyond the already-declared `@playwright/test`."
+    ],
+    "coversUserStories": [
+      "US1 Fast self-contained single-page portfolio",
+      "US2 Mobile menu open, section jump, Escape focus return, no horizontal scroll",
+      "US6 Run local scripts that prove the build is clean and inspect saved screenshots"
+    ],
+    "coversRequirements": [
+      "FR3 Local assets and fonts",
+      "FR4 Contact is mailto-only",
+      "FR5 Data-driven links",
+      "FR6 Copy fidelity",
+      "FR8 Verification scripts",
+      "FR9 Interactions and motion",
+      "FR11 Reference precedence",
+      "FR14 Empty-link collapse"
+    ],
+    "coversTestingStrategy": [
+      "Playwright smoke (behavioral seam)",
+      "Visual review (saved screenshots)"
+    ],
+    "coversLedger": ["L3", "L4", "L5", "L6", "L8", "L9", "L11", "L14"],
+    "blockedBy": ["dist-audit-script"],
+    "targetFiles": [
+      "playwright.config.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "riskTier": 2,
+    "gates": ["unit-tests", "cwn-review"],
+    "verificationCommands": ["npm run test:e2e"],
+    "area": "verification",
+    "testScope": "auto"
+  },
+  {
+    "slug": "readme-and-extensibility-evidence",
+    "title": "README, editing/SITE_URL/deploy guide, and data-driven link toggle evidence",
+    "whatToBuild": "Document the project and capture the data-driven extensibility evidence.\n\n- **`README.md`**: project overview (static Astro single-page portfolio, no UI framework, host-agnostic `dist/`), requirements (Node >= 20.3; verified on Node 24), install and all commands (`npm install`, `npm run dev`, `npm run build`, `npm run preview`, `npm run check`, `npm run verify`, `npm run test:e2e`; note `npx playwright install chromium` on a fresh machine), repo map, content editing guide for `src/data/site.ts`, `projects.ts`, `testimonials.ts`, and `clients.ts` (how to fill `hero.resumeUrl`, `projects[].liveUrl`, `projects[].caseStudyUrl`, `projects[].comingSoon`, and `socials[].url`; links appear automatically with no `.astro` edits), image locations and how to replace `public/images/agrimate-field.png` and the temporary `public/images/agrimate-phone.png` with originals, `SITE_URL` configuration (`.env.example`, `.env`, default `https://rahimshah.example`, canonical and social URLs update on rebuild), host-agnostic deploy note (upload `dist/` or run `npm run build` on the host; no adapter or deploy config), legacy `index.html` note (untouched reference, not part of the Astro build), and a static-only note (no backend, no forms, no third-party runtime requests).\n- **`.env.example`**: keep `SITE_URL=https://your-domain.example` with a short commented explanation.\n- **Extensibility evidence capture**: temporarily set a sample `hero.resumeUrl`, one project `liveUrl`, one `caseStudyUrl`, one non-empty `socials[].url`, and flip one project's `comingSoon` to `false` in `src/data/site.ts` / `src/data/projects.ts`; run `npm run build`; confirm in `dist/index.html` that `View resume`, `See live`, `Read case study →`, and the social link now render with `target='_blank'` and `rel='noopener noreferrer'` and the flipped card loses `Coming soon`, with zero `.astro` edits. Then restore the launch data exactly (all optional URLs empty; `comingSoon` false/true/true/false), rebuild, and run `npm run verify` to exit 0. Write the commands, before/after snippets, and results to `.cwn/evidence/ac7-data-driven-extensibility.md`.",
+    "requiredContext": [
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/spec.md`: Requirements 5-8 and 12-14, Acceptance Criteria AC7/AC9/AC10/AC11, Technical Decisions (Git/Env, SEO, Stack/Build/Tooling), Testing Strategy (data-driven link verification manual seam), Future Inputs.",
+      "`cwn-spec/0001-rahim-shah-portfolio-astro/interview-ledger.md`: L5, L6, L7, L8, L12, L13, L14.",
+      "Repository state after items 01-09: `package.json` scripts, `src/data/*.ts`, `public/images/`, `scripts/verify-dist.mjs`, `playwright.config.ts`, `tests/e2e/smoke.spec.ts`, `.env.example`, `.gitignore`, `index.html`."
+    ],
+    "outOfScope": [
+      "Changing site behavior, components, copy, or approved data beyond the temporary evidence edit (which must be restored).",
+      "Adding real personal URLs or a production domain; documenting any host-specific adapter, CI pipeline, or new dependency."
+    ],
+    "acceptanceCriteria": [
+      "`README.md` documents the overview, Node >= 20.3 requirement, install/dev/build/preview/check/verify/test:e2e commands (with the first-run Chromium install note), data editing in all four `src/data/*.ts` files including resume/live/case-study/comingSoon/social URLs, replacing `agrimate-field.png` and `agrimate-phone.png`, `SITE_URL` setup with default `https://rahimshah.example`, host-agnostic `dist/` deployment, the untouched legacy `index.html`, and the static-only note; every command it lists exists in `package.json` or is `npm install` / `npx playwright install chromium`.",
+      "`.env.example` contains `SITE_URL=https://your-domain.example` with a comment; no `.env` file is tracked (`git check-ignore .env` succeeds), and `.gitignore` still excludes `node_modules/`, `dist/`, `.astro/`, `test-results/`, `playwright-report/`, and `.env`.",
+      "The data-driven seam is recorded in `.cwn/evidence/ac7-data-driven-extensibility.md`: with only `src/data/site.ts` and `src/data/projects.ts` values changed, `npm run build` emits `View resume`, `See live`, `Read case study →`, the sample social link (all with `target='_blank'` and `rel='noopener noreferrer'`), and removes `Coming soon` from the flipped card, with zero `.astro` file changes.",
+      "The launch state is restored exactly (no sample URLs remain in `src/data/*.ts`; `comingSoon` is false/true/true/false); `npm run check` exits 0, `npm run build` exits 0, and `npm run verify` exits 0 on the restored launch build.",
+      "`index.html` at the repo root is unchanged from its original SHA-256 `364a67c2fa272c5fe33aca255880e3a9f9a8be3978fa79ff55de22b6f7fec163` (21,671 bytes) and is not referenced by the Astro build or `dist/`."
+    ],
+    "coversUserStories": [
+      "US4 Edit typed data files and images without .astro changes",
+      "US5 Deploy static dist/ to any static host and set SITE_URL",
+      "US6 Run local verification scripts and inspect saved screenshots"
+    ],
+    "coversRequirements": [
+      "FR5 Data-driven links",
+      "FR6 Copy fidelity",
+      "FR7 Host-agnostic static output + git",
+      "FR8 Verification scripts",
+      "FR12 Project images",
+      "FR13 SITE_URL default",
+      "FR14 Empty-link collapse",
+      "AC7 Data-driven extensibility",
+      "AC9 Git hygiene"
+    ],
+    "coversTestingStrategy": [
+      "Data-driven link verification (manual seam)",
+      "Visual review (human/fresh-review seam)"
+    ],
+    "coversLedger": ["L5", "L6", "L7", "L8", "L12", "L13", "L14"],
+    "blockedBy": ["playwright-smoke"],
+    "targetFiles": [
+      "README.md",
+      ".env.example",
+      "src/data/site.ts",
+      "src/data/projects.ts",
+      ".cwn/evidence/ac7-data-driven-extensibility.md"
+    ],
+    "riskTier": 1,
+    "gates": ["unit-tests"],
+    "verificationCommands": ["npm run check", "npm run build", "npm run verify"],
+    "area": "docs",
+    "testScope": "auto"
+  }
+]

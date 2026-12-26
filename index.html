@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahim Shah – UI/UX Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c-dark:#141414;--c-surface:#1f1f1f;--c-text:#1f1f1f;--c-muted:#8c8c8c;--c-white:#fff;--c-accent:#d3ff00;--c-soft:#f4f7f2;
+  --fs-72:72px;--fs-56:56px;--fs-48:48px;--fs-32:32px;--fs-24:24px;--fs-20:20px;--fs-16:16px;--fs-12:12px;
+  --sp-10:10px;--sp-16:16px;--sp-24:24px;--sp-32:32px;--sp-36:36px;--sp-64:64px;--sp-section:108px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;font-weight:400;color:var(--c-text);background:var(--c-white);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.container{max-width:1440px;margin:0 auto;padding:0 var(--sp-64)}
+.title{font-size:var(--fs-48);font-weight:300;letter-spacing:-2px;line-height:normal}
+
+.header{background:var(--c-dark);color:var(--c-white)}
+.nav{max-width:1440px;min-height:72px;margin:0 auto;padding:0 var(--sp-64);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.nav__status{display:flex;align-items:center;gap:8px;font-size:var(--fs-20);min-width:102px}
+.nav__dot{width:10px;height:10px}
+.nav__menu,.nav__inner{display:contents}
+.nav__list{display:flex;gap:var(--sp-32);font-size:var(--fs-16)}
+.nav__cta{font-size:var(--fs-16);min-width:87px;text-align:right}
+.nav__toggle{display:none}
+
+.hero{background:var(--c-dark);color:var(--c-white);overflow:hidden}
+.hero__inner{position:relative;max-width:1440px;height:728px;margin:0 auto}
+.hero__content{position:relative;z-index:1;padding:166px 0 0 var(--sp-64);width:822px;max-width:100%}
+.tags{position:relative;display:flex;gap:var(--sp-10);width:528px;max-width:100%;overflow:hidden}
+.tags::before,.tags::after{content:"";position:absolute;top:0;width:100px;height:40px;opacity:.9;z-index:1}
+.tags::before{left:0;background:linear-gradient(90deg,var(--c-dark) 50%,transparent)}
+.tags::after{right:0;background:linear-gradient(270deg,var(--c-dark) 50%,transparent)}
+.tags__item{flex:none;height:40px;padding:0 20px;border-radius:99px;background:var(--c-surface);font-size:var(--fs-16);font-weight:300;line-height:40px}
+.hero__title{margin-top:26px;max-width:758px;font-size:var(--fs-72);font-weight:300;line-height:80px;letter-spacing:-2px}
+.hero__text{margin-top:21px;max-width:528px;font-size:var(--fs-20);color:var(--c-muted)}
+.hero__actions{display:flex;flex-wrap:wrap;gap:var(--sp-24);margin-top:35px}
+.button{display:inline-flex;align-items:center;justify-content:center;height:64px;padding:0 var(--sp-32);font-size:var(--fs-20);background:var(--c-surface);color:var(--c-white)}
+.button--primary{width:296px;max-width:100%;background:var(--c-accent);color:var(--c-text)}
+.hero__shade{position:absolute;top:107px;right:176px;width:528px;height:468px;background:linear-gradient(-90deg,var(--c-surface),rgba(31,31,31,0) 50%)}
+.hero__photo{position:absolute;right:65px;bottom:0;width:min(752px,52.2vw);aspect-ratio:752/621;object-fit:contain;object-position:bottom}
+
+.logos{height:100px;overflow:hidden}
+.logos__inner{max-width:1440px;height:100%;margin:0 auto;padding:0 var(--sp-64);display:flex;align-items:center;gap:120px}
+.logos__label{flex:none;font-size:var(--fs-20);line-height:25px;color:var(--c-muted)}
+.logos__item{flex:none;display:flex;align-items:center;gap:4px;font-size:var(--fs-12);font-weight:500;white-space:nowrap}
+.logos__mark{position:relative;isolation:isolate;width:40px;height:40px;background:#fff}
+.logos__mark--wide{width:66px}
+.logos__item--wide{gap:6px}
+.logos__mark img{width:100%;height:100%;object-fit:contain}
+.logos__mark::after{content:"";position:absolute;inset:0;background:var(--c-surface);mix-blend-mode:lighten}
+
+.section{margin-top:var(--sp-section)}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-32);margin-top:var(--sp-36);align-items:start}
+.case__image{width:100%;aspect-ratio:1;object-fit:cover;background:var(--c-soft)}
+.case__title{margin-top:19px;font-size:var(--fs-32);font-weight:400;line-height:normal}
+.case__links{display:flex;flex-wrap:wrap;gap:var(--sp-24);margin-top:19px;font-size:var(--fs-24)}
+.case__note{margin-top:19px;font-size:var(--fs-24);color:var(--c-muted)}
+.case--soon .case__title{margin-top:25px}
+
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-32);margin-top:var(--sp-36)}
+.quote{display:flex;flex-direction:column;justify-content:space-between;gap:var(--sp-32);min-height:425px;padding:30px;border:2px solid var(--c-soft);border-radius:8px}
+.quote__title{font-size:var(--fs-24);font-weight:400}
+.quote__text{margin-top:22px;font-size:var(--fs-20);font-weight:300;line-height:normal}
+.quote__avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;margin-bottom:var(--sp-10)}
+.quote__name{display:flex;align-items:center;gap:8px;font-size:var(--fs-16)}
+.quote__flag{font-size:25px;font-weight:700}
+.quote__role{margin-top:2px;font-size:var(--fs-16)}
+
+.contact{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:45px;min-height:558px;margin-top:var(--sp-36);padding:var(--sp-64) var(--sp-24);border-radius:32px;background:var(--c-dark);color:var(--c-white);text-align:center}
+.contact__heading{font-size:var(--fs-56);font-weight:500;letter-spacing:-2px;line-height:normal}
+.contact__text{max-width:960px;margin:13px auto 58px;font-size:var(--fs-24);font-weight:300;color:var(--c-muted)}
+.contact__email{font-style:normal;font-size:var(--fs-16);color:var(--c-muted)}
+.contact__email a{display:block;color:var(--c-white);overflow-wrap:anywhere}
+
+.about{max-width:640px}
+.about__experience{margin-top:4px;font-size:var(--fs-32);font-weight:300;color:var(--c-muted)}
+.about__profile{display:flex;align-items:flex-start;gap:var(--sp-16);margin-top:40px}
+.about__media{flex:none;width:148px;height:148px;padding-top:8px;border-radius:16px;background:var(--c-soft)}
+.about__photo{width:148px;height:140px;border-radius:16px;object-fit:cover}
+.about__name{font-size:var(--fs-24);font-weight:500}
+.about__bio{margin-top:6px;font-size:var(--fs-20);font-weight:300;line-height:normal;color:var(--c-muted)}
+
+.footer{margin-top:var(--sp-section);padding-bottom:124px}
+.footer__inner{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-24)}
+.footer__label{font-size:var(--fs-24);color:var(--c-muted)}
+.footer__links{margin-top:6px;font-size:var(--fs-48);font-weight:300}
+.footer__links a{text-decoration:underline;text-underline-position:from-font;text-decoration-skip-ink:none}
+.footer__top{flex:none;display:grid;place-items:center;width:100px;height:100px;border-radius:6px;background:var(--c-soft)}
+
+.contact__glow{position:absolute;left:50%;top:-140px;width:838px;max-width:none;transform:translateX(-50%);pointer-events:none}
+.contact>div,.contact__email{position:relative}
+.logos__mark{overflow:hidden}
+.logos__mark img{position:absolute;left:0;top:0;width:100%;height:113.6%;max-width:none;object-fit:fill}
+.logos__mark--wide img{left:-38.49%;top:-42.31%;width:185.49%;height:213.33%}
+.about__frame{display:block;position:relative;width:148px;height:140px;border-radius:16px;overflow:hidden;transform:scaleX(-1)}
+.about__frame .about__photo{position:absolute;left:-21.11%;top:-34.48%;width:149.05%;height:158.41%;max-width:none;border-radius:0;object-fit:fill}
+.footer__arrow{width:38px;max-width:none;transform:rotate(-90deg)}
+@media (max-width:1024px){
+  :root{--fs-72:56px;--fs-56:44px;--fs-48:40px;--fs-32:24px;--fs-24:20px;--fs-20:18px;--sp-64:32px;--sp-section:80px}
+  .nav__cta{margin-left:auto;margin-right:12px}
+  .nav__toggle{order:1}
+  .nav__menu{order:2}
+  .nav__toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:none;border:0;cursor:pointer}
+  .nav__toggle span{height:2px;background:var(--c-white);transition:transform .3s,opacity .3s}
+  .nav__toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav__toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .nav__toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav__menu{display:grid;grid-template-rows:0fr;width:100%;visibility:hidden;transition:grid-template-rows .3s ease,visibility .3s}
+  .nav__menu--open{grid-template-rows:1fr;visibility:visible}
+  .nav__inner{display:block;min-height:0;overflow:hidden}
+  .nav__list{flex-direction:column;gap:0}
+  .nav__list a{display:block;padding:12px 0}
+  .hero__inner{height:auto}
+  .hero__content{padding-top:80px;padding-right:var(--sp-64);width:100%}
+  .hero__title{line-height:1.11}
+  .hero__shade{display:none}
+  .hero__photo{position:static;width:100%;max-width:620px;margin:var(--sp-32) auto 0}
+  .logos__inner{gap:64px;overflow-x:auto}
+  .quotes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quote{min-height:360px}
+}
+@media (max-width:768px){
+  :root{--fs-72:36px;--fs-56:32px;--fs-48:24px;--fs-32:20px;--fs-24:20px;--fs-20:18px;--sp-64:24px;--sp-section:58px}
+  .title{letter-spacing:0}
+  .nav{min-height:83px}
+  .nav__status{font-size:var(--fs-16);gap:4px}
+  .nav__dot{width:7px;height:7px}
+  .hero__inner{display:flex;flex-direction:column;padding:24px var(--sp-64) 80px}
+  .hero__content{width:100%;padding:0;text-align:center}
+  .tags{display:none}
+  .hero__photo{order:-1;width:270px;height:223px;margin:0 auto -18px;aspect-ratio:auto;-webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
+  .hero__title{margin:0;line-height:normal;position:relative}
+  .hero__text{margin:12px auto 0;font-size:var(--fs-16);font-weight:300}
+  .hero__actions{flex-direction:column-reverse;gap:20px;margin-top:36px}
+  .button{width:100%;height:57px}
+  .logos{height:64px}
+  .logos__inner{gap:40px}
+  #work{margin-top:116px}
+  .work{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:26px}
+  .case__title,.case--soon .case__title,.case__links,.case__note{margin-top:12px}
+  .case__links,.case__note{font-size:var(--fs-16)}
+  .quotes{display:flex;gap:16px;margin-top:26px;overflow-x:auto;scroll-snap-type:x mandatory}
+  .quote{flex:0 0 min(342px,100%);min-height:425px;scroll-snap-align:start}
+  .contact{gap:35px;min-height:0;margin:26px calc(-1 * var(--sp-64)) 0;padding:48px var(--sp-64);border-radius:0}
+  .contact__glow{top:50%;width:650px;transform:translate(-50%,-50%)}
+  .contact__heading{font-weight:400;letter-spacing:0;margin-bottom:35px}
+  .contact__text{display:none}
+  .contact__email{font-size:var(--fs-12);font-weight:300}
+  .about__experience{margin-top:9px}
+  .about__profile{margin-top:27px}
+  .about__media{width:74px;height:74px;padding-top:4px}
+  .about__frame{width:74px;height:70px}
+  .about__name{font-weight:300}
+  .about__bio{margin-top:8px;font-size:var(--fs-16)}
+  .footer{padding-bottom:58px}
+  .footer__label{font-size:var(--fs-16);font-weight:300}
+  .footer__top{width:48px;height:48px}
+  .footer__arrow{width:18.3px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="top">
+<header class="header">
+  <nav class="nav" aria-label="Main">
+    <p class="nav__status"><picture><source media="(max-width:768px)" srcset="https://www.figma.com/api/mcp/asset/268ec2be-bde0-4e27-a695-b568131b2aad/02841caf5198c6d0.svg"><img class="nav__dot" src="https://www.figma.com/api/mcp/asset/904900ac-1628-48a1-9f86-dd9f3d952338/d6e91ec977a94fbe.svg" alt="Green availability dot"></picture>Available</p>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <div class="nav__menu" id="menu">
+      <div class="nav__inner">
+        <ul class="nav__list">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <a class="nav__cta" href="#contact">Let’s talk →</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__content">
+        <ul class="tags">
+          <li class="tags__item">UI UX design</li>
+          <li class="tags__item">Product design</li>
+          <li class="tags__item">Design system</li>
+          <li class="tags__item">UX research</li>
+        </ul>
+        <h1 class="hero__title">I’m Rahim Shah, I think before design.</h1>
+        <p class="hero__text">Think, sketch, and me + AI = extradentary result. Logical right?</p>
+        <div class="hero__actions">
+          <a class="button" href="#">View resume</a>
+          <a class="button button--primary" href="#contact">Let’s talk on your project</a>
+        </div>
+      </div>
+      <div class="hero__shade"></div>
+      <img class="hero__photo" src="https://www.figma.com/api/mcp/asset/75943d26-2386-4b4a-bc62-3722af25975f/d61a8cc09cb94373.png" alt="Portrait of Rahim Shah in a black T-shirt, looking to the side">
+    </div>
+  </section>
+
+  <section class="logos" aria-label="Worked with">
+    <div class="logos__inner">
+      <p class="logos__label">Worked with →</p>
+      <div class="logos__item"><span class="logos__mark"><img src="https://www.figma.com/api/mcp/asset/23492d2a-5fc7-4857-ade7-7a435c0db897/ebed14ded2a324af.png" alt="Talent Forge logo"></span>Talent Forge</div>
+      <div class="logos__item logos__item--wide"><span class="logos__mark logos__mark--wide"><img src="https://www.figma.com/api/mcp/asset/23492d2a-5fc7-4857-ade7-7a435c0db897/9dbb11f28940a9bf.png" alt="Al Habib Habibi logo"></span>Al Habib Habibi</div>
+      <div class="logos__item"><span class="logos__mark"><img src="https://www.figma.com/api/mcp/asset/23492d2a-5fc7-4857-ade7-7a435c0db897/ebed14ded2a324af.png" alt="Talent Forge logo"></span>Talent Forge</div>
+      <div class="logos__item logos__item--wide"><span class="logos__mark logos__mark--wide"><img src="https://www.figma.com/api/mcp/asset/23492d2a-5fc7-4857-ade7-7a435c0db897/9dbb11f28940a9bf.png" alt="Al Habib Habibi logo"></span>Al Habib Habibi</div>
+      <div class="logos__item"><span class="logos__mark"><img src="https://www.figma.com/api/mcp/asset/23492d2a-5fc7-4857-ade7-7a435c0db897/ebed14ded2a324af.png" alt="Talent Forge logo"></span>Talent Forge</div>
+    </div>
+  </section>
+
+  <section class="section container" id="work">
+    <h2 class="title">My recent showcase</h2>
+    <div class="work">
+      <article class="case">
+        <img class="case__image" src="images/agrimate-field.png" alt="Farmer using the Agrimate AI app in a crop field">
+        <h3 class="case__title">Agrimate AI - AI-powered mobile app to manage crops easier and specific.</h3>
+        <div class="case__links"><a href="#">See live</a><a href="#">Read case study →</a></div>
+      </article>
+      <article class="case case--soon">
+        <img class="case__image" src="images/agrimate-phone.png" alt="Agrimate AI home screen on a phone">
+        <h3 class="case__title">Agrimate AI - AI-powered mobile app to manage crops easier and specific.</h3>
+        <p class="case__note">Coming soon</p>
+      </article>
+      <article class="case case--soon">
+        <img class="case__image" src="images/agrimate-phone.png" alt="Agrimate AI home screen on a phone">
+        <h3 class="case__title">Agrimate AI - AI-powered mobile app to manage crops easier and specific.</h3>
+        <p class="case__note">Coming soon</p>
+      </article>
+      <article class="case">
+        <img class="case__image" src="images/agrimate-field.png" alt="Farmer using the Agrimate AI app in a crop field">
+        <h3 class="case__title">Agrimate AI - AI-powered mobile app to manage crops easier and specific.</h3>
+        <div class="case__links"><a href="#">See live</a><a href="#">Read case study →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container" id="testimonials">
+    <h2 class="title">People interested in my work</h2>
+    <div class="quotes">
+      <figure class="quote">
+        <blockquote>
+          <h3 class="quote__title">“Impressed by his work!”</h3>
+          <p class="quote__text">“Rahim Shah has a different way of looking at design. He always focus on how things work. He is very attention to detail. I enjoy working with him as he pays attention to the details.”</p>
+        </blockquote>
+        <figcaption>
+          <img class="quote__avatar" src="https://www.figma.com/api/mcp/asset/9022d4c9-869d-4a91-8bd6-b01be524e06c/8b244a9fbd34391c.png" alt="Portrait of Muhammad Nabi">
+          <p class="quote__name"><span class="quote__flag">🇹🇷</span> 🇹🇷 Muhammad Nabi</p>
+          <p class="quote__role">Founder of codewithnabi.dev</p>
+        </figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>
+          <h3 class="quote__title">“Easy to work with!”</h3>
+          <p class="quote__text">“What I appreciate about him is how he understands an idea and turns it into something clear. He listens, asks the right questions, and brings logical solutions to the table.”</p>
+        </blockquote>
+        <figcaption>
+          <img class="quote__avatar" src="https://www.figma.com/api/mcp/asset/9022d4c9-869d-4a91-8bd6-b01be524e06c/02714f86b80f60be.png" alt="Portrait of Shekiba Naseri">
+          <p class="quote__name"><span class="quote__flag">🇦🇫</span>Shekiba Naseri</p>
+          <p class="quote__role">CEO of Talentforge hub</p>
+        </figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>
+          <h3 class="quote__title">“My honest thought”</h3>
+          <p class="quote__text">“Working with Rahim Shah has been a great experience. He has a good eye for details and simple way of solving problems. Pushing every pixel by logic is what he does.”</p>
+        </blockquote>
+        <figcaption>
+          <img class="quote__avatar" src="https://www.figma.com/api/mcp/asset/9022d4c9-869d-4a91-8bd6-b01be524e06c/e9a6bef7e5ca7b27.png" alt="Portrait of Rahim Dad Azimi">
+          <p class="quote__name"><span class="quote__flag">🇦🇫</span>Rahim Dad Azimi</p>
+          <p class="quote__role">Content creater at Hoshaan</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section container" id="contact">
+    <h2 class="title">Contact me</h2>
+    <div class="contact">
+      <picture><source media="(max-width:768px)" srcset="https://www.figma.com/api/mcp/asset/74558c38-ee7a-441a-ab98-91788600f4d0/619f8952009915a5.svg"><img class="contact__glow" src="https://www.figma.com/api/mcp/asset/1a1a97a6-460f-457f-9ac6-1cc7d6481570/3824665679858100.svg" alt="" aria-hidden="true"></picture>
+      <div>
+        <h3 class="contact__heading">A simple way is to book a call</h3>
+        <p class="contact__text">In this call, we will discuss on how some small fixes and tweaks could make a big impact on your product. A short 15 min call, big impact.</p>
+        <a class="button button--primary" href="mailto:rahimshah.mandozay@gmail.com">Let’s talk on your project</a>
+      </div>
+      <address class="contact__email">Or write me at <a href="mailto:rahimshah.mandozay@gmail.com">rahimshah.mandozay@gmail.com</a></address>
+    </div>
+  </section>
+
+  <section class="section container" id="about">
+    <div class="about">
+      <h2 class="title">More about me</h2>
+      <p class="about__experience">2+ years of experience in the industry</p>
+      <div class="about__profile">
+        <div class="about__media"><span class="about__frame"><img class="about__photo" src="https://www.figma.com/api/mcp/asset/2b21afbb-a4e9-41ad-a56d-f9e576eeb6bc/40e437b7a6b57dfe.png" alt="Rahim Shah in a white T-shirt"></span></div>
+        <div>
+          <h3 class="about__name">A 22 years old designer</h3>
+          <p class="about__bio">UI/UX designer since 2024. During my university time, I believed in myself and wanted to be a designer instead of developer. Before becoming designer, I was building mobile apps. Design is a problem-solving skill that’s why I like it..</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <div>
+      <p class="footer__label">Follow me on</p>
+      <p class="footer__links"><a href="#">LinkedIn</a>, <a href="#">X(Twitter)</a></p>
+    </div>
+    <a class="footer__top" href="#top" aria-label="Back to top">
+      <picture><source media="(max-width:768px)" srcset="https://www.figma.com/api/mcp/asset/0057ffb2-fb14-49bf-8390-61f4ee87ed24/a2baff153c8146d6.svg"><img class="footer__arrow" src="https://www.figma.com/api/mcp/asset/460f01f2-f084-4ca1-9679-e95dd8ecdd84/91b1a380457e4ca6.svg" alt="Up arrow"></picture>
+    </a>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.nav__toggle');
+  const menu = document.querySelector('.nav__menu');
+  const setMenu = (open) => {
+    toggle.setAttribute('aria-expanded', open);
+    menu.classList.toggle('nav__menu--open', open);
+  };
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
+  });
+</script>
+</body>
+</html>
