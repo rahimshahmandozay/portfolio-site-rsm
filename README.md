@@ -122,7 +122,7 @@ Canonical and social (Open Graph / Twitter) URLs are generated at build time fro
 
 ## Deployment
 
-GitHub Actions deploys pushes to `main` to [rahimshahmandozay.github.io/Portfolio](https://rahimshahmandozay.github.io/Portfolio/). The source repository remains private, but GitHub Pages serves the built website publicly. The workflow sets `SITE_URL` and `BASE_PATH` for the project Pages URL; local builds default to the site root.
+GitHub Actions deploys pushes to `main` to [rahimshahmandozay.github.io/portfolio-site-rsm](https://rahimshahmandozay.github.io/portfolio-site-rsm/). The repository and built website are public. The workflow sets `SITE_URL` and `BASE_PATH` for the project Pages URL; local builds default to the site root.
 
 `npm run build` emits a plain static site in `dist/` (HTML, CSS, the small pinned-header script, local fonts and images), which can also be uploaded to any static host.
 

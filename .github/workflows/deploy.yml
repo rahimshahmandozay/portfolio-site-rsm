@@ -31,7 +31,7 @@ jobs:
           npm run build
         env:
           SITE_URL: https://rahimshahmandozay.github.io
-          BASE_PATH: /Portfolio
+          BASE_PATH: /portfolio-site-rsm
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
