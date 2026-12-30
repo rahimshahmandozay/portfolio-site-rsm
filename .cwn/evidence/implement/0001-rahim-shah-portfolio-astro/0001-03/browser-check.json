@@ -1,0 +1,206 @@
+{
+  "checkedAt": "2026-12-26T19:48:16.932Z",
+  "baseUrl": "http://127.0.0.1:52114/",
+  "browser": "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+  "total": 39,
+  "passed": 39,
+  "failed": 0,
+  "failures": [],
+  "results": [
+    {
+      "id": "desktop-1440.work.h2",
+      "pass": true,
+      "detail": "My recent showcase"
+    },
+    {
+      "id": "desktop-1440.work.cards.count",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "id": "desktop-1440.work.notes.count",
+      "pass": true,
+      "detail": "[\"Coming soon\",\"Coming soon\"]"
+    },
+    {
+      "id": "desktop-1440.work.notes.cards",
+      "pass": true,
+      "detail": "[false,true,true,false]"
+    },
+    {
+      "id": "desktop-1440.work.launch.no.links",
+      "pass": true,
+      "detail": "[0,0,0,0]"
+    },
+    {
+      "id": "desktop-1440.work.images.loaded",
+      "pass": true,
+      "detail": "[\"/images/agrimate-field.png\",\"/images/agrimate-phone.png\",\"/images/agrimate-phone.png\",\"/images/agrimate-field.png\"]"
+    },
+    {
+      "id": "desktop-1440.work.images.640x640",
+      "pass": true,
+      "detail": "[[640,640],[640,640],[640,640],[640,640]]"
+    },
+    {
+      "id": "desktop-1440.work.grid.columns",
+      "pass": true,
+      "detail": "{\"gridColumns\":\"640px 640px\",\"expectedTracks\":2}"
+    },
+    {
+      "id": "desktop-1440.work.grid.two.per.row",
+      "pass": true,
+      "detail": "{\"a\":{\"top\":1103,\"left\":64,\"right\":704,\"bottom\":1840,\"width\":640,\"height\":737},\"b\":{\"top\":1103,\"left\":736,\"right\":1376,\"bottom\":1894,\"width\":640,\"height\":791},\"c\":{\"top\":1926,\"left\":64,\"right\":704,\"bottom\":2717,\"width\":640,\"height\":791},\"d\":{\"top\":1926,\"left\":736,\"right\":1376,\"bottom\":2663,\"width\":640,\"height\":737}}"
+    },
+    {
+      "id": "desktop-1440.work.fits.viewport",
+      "pass": true,
+      "detail": "[{\"left\":64,\"right\":704,\"titleRight\":704,\"titleOverflow\":false},{\"left\":736,\"right\":1376,\"titleRight\":1376,\"titleOverflow\":false},{\"left\":64,\"right\":704,\"titleRight\":704,\"titleOverflow\":false},{\"left\":736,\"right\":1376,\"titleRight\":1376,\"titleOverflow\":false}]"
+    },
+    {
+      "id": "desktop-1440.overflow.page",
+      "pass": true,
+      "detail": "{\"scrollWidth\":1440,\"innerWidth\":1440,\"bodyScrollWidth\":1440}"
+    },
+    {
+      "id": "desktop-1440.runtime.clean",
+      "pass": true,
+      "detail": "{\"consoleErrors\":[],\"failedRequests\":[],\"outOfScopeFaviconProbe\":{\"consoleErrors\":[{\"text\":\"Failed to load resource: the server responded with a status of 404 (Not Found)\",\"url\":\"http://127.0.0.1:52114/favicon.ico\"}],\"failedRequests\":[]}}"
+    },
+    {
+      "id": "desktop-1440.requests.local.only",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "tablet-1024.work.h2",
+      "pass": true,
+      "detail": "My recent showcase"
+    },
+    {
+      "id": "tablet-1024.work.cards.count",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "id": "tablet-1024.work.notes.count",
+      "pass": true,
+      "detail": "[\"Coming soon\",\"Coming soon\"]"
+    },
+    {
+      "id": "tablet-1024.work.notes.cards",
+      "pass": true,
+      "detail": "[false,true,true,false]"
+    },
+    {
+      "id": "tablet-1024.work.launch.no.links",
+      "pass": true,
+      "detail": "[0,0,0,0]"
+    },
+    {
+      "id": "tablet-1024.work.images.loaded",
+      "pass": true,
+      "detail": "[\"/images/agrimate-field.png\",\"/images/agrimate-phone.png\",\"/images/agrimate-phone.png\",\"/images/agrimate-field.png\"]"
+    },
+    {
+      "id": "tablet-1024.work.images.640x640",
+      "pass": true,
+      "detail": "[[640,640],[640,640],[640,640],[640,640]]"
+    },
+    {
+      "id": "tablet-1024.work.grid.columns",
+      "pass": true,
+      "detail": "{\"gridColumns\":\"464px 464px\",\"expectedTracks\":2}"
+    },
+    {
+      "id": "tablet-1024.work.grid.two.per.row",
+      "pass": true,
+      "detail": "{\"a\":{\"top\":1825.3125,\"left\":32,\"right\":496,\"bottom\":2366.3125,\"width\":464,\"height\":541},\"b\":{\"top\":1825.3125,\"left\":528,\"right\":992,\"bottom\":2415.3125,\"width\":464,\"height\":590},\"c\":{\"top\":2447.3125,\"left\":32,\"right\":496,\"bottom\":3037.3125,\"width\":464,\"height\":590},\"d\":{\"top\":2447.3125,\"left\":528,\"right\":992,\"bottom\":2988.3125,\"width\":464,\"height\":541}}"
+    },
+    {
+      "id": "tablet-1024.work.fits.viewport",
+      "pass": true,
+      "detail": "[{\"left\":32,\"right\":496,\"titleRight\":496,\"titleOverflow\":false},{\"left\":528,\"right\":992,\"titleRight\":992,\"titleOverflow\":false},{\"left\":32,\"right\":496,\"titleRight\":496,\"titleOverflow\":false},{\"left\":528,\"right\":992,\"titleRight\":992,\"titleOverflow\":false}]"
+    },
+    {
+      "id": "tablet-1024.overflow.page",
+      "pass": true,
+      "detail": "{\"scrollWidth\":1024,\"innerWidth\":1024,\"bodyScrollWidth\":1024}"
+    },
+    {
+      "id": "tablet-1024.runtime.clean",
+      "pass": true,
+      "detail": "{\"consoleErrors\":[],\"failedRequests\":[],\"outOfScopeFaviconProbe\":{\"consoleErrors\":[],\"failedRequests\":[]}}"
+    },
+    {
+      "id": "tablet-1024.requests.local.only",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "mobile-390.work.h2",
+      "pass": true,
+      "detail": "My recent showcase"
+    },
+    {
+      "id": "mobile-390.work.cards.count",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "id": "mobile-390.work.notes.count",
+      "pass": true,
+      "detail": "[\"Coming soon\",\"Coming soon\"]"
+    },
+    {
+      "id": "mobile-390.work.notes.cards",
+      "pass": true,
+      "detail": "[false,true,true,false]"
+    },
+    {
+      "id": "mobile-390.work.launch.no.links",
+      "pass": true,
+      "detail": "[0,0,0,0]"
+    },
+    {
+      "id": "mobile-390.work.images.loaded",
+      "pass": true,
+      "detail": "[\"/images/agrimate-field.png\",\"/images/agrimate-phone.png\",\"/images/agrimate-phone.png\",\"/images/agrimate-field.png\"]"
+    },
+    {
+      "id": "mobile-390.work.images.640x640",
+      "pass": true,
+      "detail": "[[640,640],[640,640],[640,640],[640,640]]"
+    },
+    {
+      "id": "mobile-390.work.grid.columns",
+      "pass": true,
+      "detail": "{\"gridColumns\":\"342px\",\"expectedTracks\":1}"
+    },
+    {
+      "id": "mobile-390.work.grid.one.per.row",
+      "pass": true,
+      "detail": "{\"tops\":[802,1256,1742,2228],\"lefts\":[24,24,24,24]}"
+    },
+    {
+      "id": "mobile-390.work.fits.viewport",
+      "pass": true,
+      "detail": "[{\"left\":24,\"right\":366,\"titleRight\":366,\"titleOverflow\":false},{\"left\":24,\"right\":366,\"titleRight\":366,\"titleOverflow\":false},{\"left\":24,\"right\":366,\"titleRight\":366,\"titleOverflow\":false},{\"left\":24,\"right\":366,\"titleRight\":366,\"titleOverflow\":false}]"
+    },
+    {
+      "id": "mobile-390.overflow.page",
+      "pass": true,
+      "detail": "{\"scrollWidth\":390,\"innerWidth\":390,\"bodyScrollWidth\":390}"
+    },
+    {
+      "id": "mobile-390.runtime.clean",
+      "pass": true,
+      "detail": "{\"consoleErrors\":[],\"failedRequests\":[],\"outOfScopeFaviconProbe\":{\"consoleErrors\":[],\"failedRequests\":[]}}"
+    },
+    {
+      "id": "mobile-390.requests.local.only",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

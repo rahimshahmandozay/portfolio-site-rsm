@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "system": "codewithnabi-engineering-system",
+  "generatedAtUtc": "2026-12-29T20:35:39.752Z",
+  "projectRoot": "C:\\Users\\rahim\\Desktop\\Portolio",
+  "specId": "0001-rahim-shah-portfolio-astro",
+  "itemId": "0001-06",
+  "itemRelPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/06-testimonials-strip-default-avatar.md",
+  "profile": "general",
+  "architecturePreset": "modular",
+  "riskTier": 2,
+  "testScope": {
+    "requestedScope": "focused",
+    "effectiveScope": "focused",
+    "relatedTestPaths": [
+      "tests/unit/testimonials.test.mjs"
+    ],
+    "command": "node --test tests/unit/testimonials.test.mjs"
+  },
+  "verdict": "PASS",
+  "gates": [
+    {
+      "gate": "static_analysis",
+      "required": true,
+      "verdict": "PASS",
+      "command": "npm run check",
+      "exitCode": 0,
+      "durationMs": 46936,
+      "reason": "Static analysis passed",
+      "evidencePath": null,
+      "stdoutPreview": "> rahim-shah-portfolio@1.0.0 check\n> astro check\n\n01:05:18 [types] Generated 331ms\n01:05:18 [check] Getting diagnostics for Astro files in C:\\Users\\rahim\\Desktop\\Portolio...\nResult (30 files): \n- 0 errors\n- 0 warnings\n- 0 hints",
+      "stderrPreview": ""
+    },
+    {
+      "gate": "automated_tests",
+      "required": true,
+      "verdict": "PASS",
+      "command": "node --test tests/unit/testimonials.test.mjs",
+      "exitCode": 0,
+      "durationMs": 2291,
+      "reason": "Automated tests (scope=focused) passed",
+      "evidencePath": null,
+      "stdoutPreview": "✔ TestimonialCard exists and Testimonials renders all entries through it from typed data (11.2673ms)\n✔ dist renders the section heading and exactly three verbatim testimonial cards with single-flag name lines (4.8817ms)\n✔ avatars use two local SVG exports with exact alts and Shekiba uses the empty placeholder (246.6608ms)\n✔ emitted desktop CSS defines the three-column grid, card sizing, placeholder circle, and typography (20.2813ms)\n✔ mobile <=768px renders a keyboard-focusable horizontal snap strip with hidden scrollbar and no page overflow rule (33.3283ms)\n✔ dist and src contain no figma.com references and testimonial data module matches the contract (224.6649ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1434.5104",
+      "stderrPreview": ""
+    }
+  ],
+  "acCheckedOff": true,
+  "acSummary": {
+    "total": 5,
+    "checked": 5
+  },
+  "evidenceDir": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-06",
+  "reportJsonPath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-06/report.json",
+  "reportMdPath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-06/report.md",
+  "suggestedRetroCommand": null,
+  "safetyBoundaries": {
+    "autoPush": false,
+    "autoMerge": false,
+    "autoModifyGlobalStandards": false
+  }
+}

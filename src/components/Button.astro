@@ -1,6 +1,6 @@
 ---
 interface Props {
-  href: string;
+  href?: string;
   variant?: "primary" | "secondary";
   class?: string;
   ariaLabel?: string;
@@ -16,15 +16,36 @@ const {
   target,
   rel,
 } = Astro.props;
-const classes = ["button", variant === "primary" ? "button--primary" : null, className]
+
+const url = typeof href === "string" ? href.trim() : "";
+const isAnchor = url.length > 0;
+const isExternal = /^https?:\/\//i.test(url);
+const resolvedTarget = target ?? (isAnchor && isExternal ? "_blank" : undefined);
+
+const classes = [
+  "button",
+  variant === "primary" ? "button--primary" : "button--secondary",
+  className,
+]
   .filter(Boolean)
   .join(" ");
+
 const tokens = new Set((rel ?? "").split(/\s+/).filter(Boolean));
-if (target === "_blank") {
+if (resolvedTarget === "_blank") {
   tokens.add("noopener");
   tokens.add("noreferrer");
 }
 const relValue = tokens.size > 0 ? [...tokens].join(" ") : undefined;
 ---
 
-<a href={href} class={classes} aria-label={ariaLabel} target={target} rel={relValue}><slot /></a>
+{
+  isAnchor ? (
+    <a href={url} class={classes} aria-label={ariaLabel} target={resolvedTarget} rel={relValue}>
+      <slot />
+    </a>
+  ) : (
+    <span class={classes} aria-label={ariaLabel}>
+      <slot />
+    </span>
+  )
+}

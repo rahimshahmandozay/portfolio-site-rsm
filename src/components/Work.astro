@@ -1,0 +1,33 @@
+---
+import { projects } from "../data/projects";
+import ProjectCard from "./ProjectCard.astro";
+---
+
+<section id="work" class="container">
+  <h2 class="title">My recent showcase</h2>
+  <div class="work">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </div>
+</section>
+
+<style>
+  #work {
+    margin-top: var(--sp-section);
+  }
+
+  .work {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 36px;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .work {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      margin-top: 26px;
+    }
+  }
+</style>

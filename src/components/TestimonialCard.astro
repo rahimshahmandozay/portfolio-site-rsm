@@ -1,0 +1,124 @@
+
+---
+interface Props {
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  flag: string;
+  name: string;
+  position: string;
+}
+
+const { title, description, image, imageAlt, flag, name, position } = Astro.props;
+
+const hasImage = image.trim().length > 0;
+const hasFlag = flag.trim().length > 0;
+---
+
+<figure class="quote" data-testimonial>
+  <blockquote>
+    <h3 class="quote__title">{title}</h3>
+    <p class="quote__text">{description}</p>
+  </blockquote>
+
+  <figcaption>
+    {
+      hasImage ? (
+        <img
+          class="quote__avatar"
+          src={image}
+          alt={imageAlt}
+          width="56"
+          height="56"
+        />
+      ) : (
+        <span
+          class="quote__avatar quote__avatar--placeholder"
+          data-avatar-placeholder
+          aria-hidden="true"
+        ></span>
+      )
+    }
+
+    <p class="quote__name">
+      {
+        hasFlag && (
+          <img
+            class="quote__flag"
+            src={flag}
+            alt=""
+            width="20"
+            height="14"
+          />
+        )
+      }
+      {name}
+    </p>
+
+    <p class="quote__role">{position}</p>
+  </figcaption>
+</figure>
+
+<style>
+  .quote {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--sp-32);
+    min-width: 0;
+    min-height: 425px;
+    padding: 30px;
+    border: 2px solid var(--c-soft);
+    border-radius: 8px;
+  }
+
+  .quote__title {
+    font-size: var(--fs-24);
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .quote__text {
+    margin-top: 22px;
+    font-size: var(--fs-20);
+    font-weight: 350;
+    line-height: normal;
+  }
+
+  .quote__avatar {
+    display: block;
+    width: 56px;
+    height: 56px;
+    margin-bottom: var(--sp-10);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .quote__avatar--placeholder {
+    background: var(--c-soft, #F4F7F2);
+  }
+
+  .quote__name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: var(--fs-16);
+    line-height: normal;
+  }
+
+  .quote__flag {
+    display: inline-block;
+    width: 20px;
+    height: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .quote__role {
+    margin-top: 2px;
+    font-size: var(--fs-16);
+    line-height: normal;
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -1,8 +1,5 @@
 ---
-import "@fontsource/inter/300.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/700.css";
+import "@fontsource-variable/inter";
 import "../styles/tokens.css";
 import "../styles/global.css";
 import { site } from "../data/site";
@@ -13,6 +10,10 @@ interface Props {
 }
 
 const { title = site.title, description = site.description } = Astro.props;
+
+const siteUrl = Astro.site ?? new URL("https://rahimshah.example");
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
+const socialImageUrl = new URL("/og-image.png", siteUrl);
 ---
 
 <!doctype html>
@@ -22,8 +23,19 @@ const { title = site.title, description = site.description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body>
+  <body id="top">
     <slot />
   </body>
 </html>

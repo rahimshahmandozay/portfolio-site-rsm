@@ -1,0 +1,431 @@
+{
+  "checkedAt": "2026-12-26T19:33:02.546Z",
+  "baseUrl": "http://127.0.0.1:61027/",
+  "browser": "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+  "total": 84,
+  "passed": 84,
+  "failed": 0,
+  "failures": [],
+  "results": [
+    {
+      "id": "desktop-1440.h1.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "desktop-1440.h1.count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "desktop-1440.h1.text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "desktop-1440.status.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "desktop-1440.cta.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "desktop-1440.hero.cta.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "desktop-1440.resume.absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "desktop-1440.status.dot",
+      "pass": true,
+      "detail": "http://127.0.0.1:61027/images/status-dot.svg"
+    },
+    {
+      "id": "desktop-1440.images.loaded",
+      "pass": true,
+      "detail": "[{\"src\":\"/images/status-dot.svg\",\"loaded\":true},{\"src\":\"/images/hero-rahim.png\",\"loaded\":true},{\"src\":\"/images/logo-talent-forge.png\",\"loaded\":true},{\"src\":\"/images/logo-al-habib-habibi.png\",\"loaded\":true},{\"src\":\"/images/logo-talent-forge.png\",\"loaded\":true},{\"src\":\"/images/logo-al-habib-habibi.png\",\"loaded\":true},{\"src\":\"/images/logo-talent-forge.png\",\"loaded\":true}]"
+    },
+    {
+      "id": "desktop-1440.logos.count",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "id": "desktop-1440.toggle.hidden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "desktop-1440.nav.links.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "desktop-1440.overflow.page",
+      "pass": true,
+      "detail": "{\"scrollWidth\":1440,\"innerWidth\":1440,\"bodyScrollWidth\":1440}"
+    },
+    {
+      "id": "desktop-1440.logos.clipped",
+      "pass": true,
+      "detail": "{\"stripOverflow\":\"hidden\",\"innerOverflowX\":\"visible\",\"innerScrollWidth\":1473,\"innerClientWidth\":1440}"
+    },
+    {
+      "id": "desktop-1440.runtime.clean",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "desktop-1440.requests.local.only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.h1.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.h1.count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.h1.text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.status.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.cta.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.hero.cta.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.resume.absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.status.dot",
+      "pass": true,
+      "detail": "http://127.0.0.1:61027/images/status-dot.svg"
+    },
+    {
+      "id": "tablet-1024.images.loaded",
+      "pass": true,
+      "detail": "[{\"src\":\"/images/status-dot.svg\",\"loaded\":true},{\"src\":\"/images/hero-rahim.png\",\"loaded\":true},{\"src\":\"/images/logo-talent-forge.png\",\"loaded\":true},{\"src\":\"/images/logo-al-habib-habibi.png\",\"loaded\":true},{\"src\":\"/images/logo-talent-forge.png\",\"loaded\":true},{\"src\":\"/images/logo-al-habib-habibi.png\",\"loaded\":true},{\"src\":\"/images/logo-talent-forge.png\",\"loaded\":true}]"
+    },
+    {
+      "id": "tablet-1024.logos.count",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "id": "tablet-1024.toggle.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.toggle.aria",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.toggle.initial",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.toggle.controls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.toggle.name",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.menu.links.hidden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.toggle.open",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.menu.open.class",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.menu.open.links",
+      "pass": true,
+      "detail": "[true,true,true,true]"
+    },
+    {
+      "id": "tablet-1024.menu.links.order",
+      "pass": true,
+      "detail": "[[\"#work\",\"Work\"],[\"#testimonials\",\"Testimonials\"],[\"#contact\",\"Contact\"],[\"#about\",\"About\"]]"
+    },
+    {
+      "id": "tablet-1024.overflow.menu.open",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.menu.link.click.closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.menu.hash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.menu.link.closed.hidden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.keyboard.enter.opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.escape.closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.escape.focus.returns",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.escape.closed.hidden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.overflow.page",
+      "pass": true,
+      "detail": "{\"scrollWidth\":1024,\"innerWidth\":1024,\"bodyScrollWidth\":1024}"
+    },
+    {
+      "id": "tablet-1024.logos.clipped",
+      "pass": true,
+      "detail": "{\"stripOverflow\":\"hidden\",\"innerOverflowX\":\"auto\",\"innerScrollWidth\":1178,\"innerClientWidth\":1024}"
+    },
+    {
+      "id": "tablet-1024.runtime.clean",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "tablet-1024.requests.local.only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.h1.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.h1.count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.h1.text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.status.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.cta.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.hero.cta.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.resume.absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.status.dot",
+      "pass": true,
+      "detail": "http://127.0.0.1:61027/images/status-dot-mobile.svg"
+    },
+    {
+      "id": "mobile-390.images.loaded",
+      "pass": true,
+      "detail": "[{\"src\":\"/images/status-dot.svg\",\"loaded\":true},{\"src\":\"/images/hero-rahim.png\",\"loaded\":true},{\"src\":\"/images/logo-talent-forge.png\",\"loaded\":true},{\"src\":\"/images/logo-al-habib-habibi.png\",\"loaded\":true},{\"src\":\"/images/logo-talent-forge.png\",\"loaded\":true},{\"src\":\"/images/logo-al-habib-habibi.png\",\"loaded\":true},{\"src\":\"/images/logo-talent-forge.png\",\"loaded\":true}]"
+    },
+    {
+      "id": "mobile-390.logos.count",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "id": "mobile-390.toggle.visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.toggle.aria",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.toggle.initial",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.toggle.controls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.toggle.name",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.menu.links.hidden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.toggle.open",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.menu.open.class",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.menu.open.links",
+      "pass": true,
+      "detail": "[true,true,true,true]"
+    },
+    {
+      "id": "mobile-390.menu.links.order",
+      "pass": true,
+      "detail": "[[\"#work\",\"Work\"],[\"#testimonials\",\"Testimonials\"],[\"#contact\",\"Contact\"],[\"#about\",\"About\"]]"
+    },
+    {
+      "id": "mobile-390.overflow.menu.open",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.menu.link.click.closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.menu.hash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.menu.link.closed.hidden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.keyboard.enter.opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.escape.closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.escape.focus.returns",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.escape.closed.hidden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.hero.stack.photo.above.h1",
+      "pass": true,
+      "detail": "photoTop=107 h1Top=312"
+    },
+    {
+      "id": "mobile-390.hero.tags.hidden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.hero.cta.in.viewport",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.hero.photo.loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.overflow.page",
+      "pass": true,
+      "detail": "{\"scrollWidth\":390,\"innerWidth\":390,\"bodyScrollWidth\":390}"
+    },
+    {
+      "id": "mobile-390.logos.clipped",
+      "pass": true,
+      "detail": "{\"stripOverflow\":\"hidden\",\"innerOverflowX\":\"auto\",\"innerScrollWidth\":1042,\"innerClientWidth\":390}"
+    },
+    {
+      "id": "mobile-390.runtime.clean",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile-390.requests.local.only",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

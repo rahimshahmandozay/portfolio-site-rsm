@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "system": "codewithnabi-engineering-system",
+  "generatedAtUtc": "2026-12-29T19:11:49.440Z",
+  "projectRoot": "C:\\Users\\rahim\\Desktop\\Portolio",
+  "specId": "0001-rahim-shah-portfolio-astro",
+  "itemId": "0001-02",
+  "itemRelPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/02-header-pinned-nav.md",
+  "profile": "general",
+  "architecturePreset": "modular",
+  "riskTier": 2,
+  "testScope": {
+    "requestedScope": "focused",
+    "effectiveScope": "focused",
+    "relatedTestPaths": [
+      "tests/unit/header.test.mjs"
+    ],
+    "command": "node --test tests/unit/header.test.mjs"
+  },
+  "verdict": "PASS",
+  "gates": [
+    {
+      "gate": "static_analysis",
+      "required": true,
+      "verdict": "PASS",
+      "command": "npm run check",
+      "exitCode": 0,
+      "durationMs": 50603,
+      "reason": "Static analysis passed",
+      "evidencePath": null,
+      "stdoutPreview": "> rahim-shah-portfolio@1.0.0 check\n> astro check\n\n23:41:25 [types] Generated 458ms\n23:41:25 [check] Getting diagnostics for Astro files in C:\\Users\\rahim\\Desktop\\Portolio...\nResult (29 files): \n- 0 errors\n- 0 warnings\n- 0 hints",
+      "stderrPreview": ""
+    },
+    {
+      "gate": "automated_tests",
+      "required": true,
+      "verdict": "PASS",
+      "command": "node --test tests/unit/header.test.mjs",
+      "exitCode": 0,
+      "durationMs": 744,
+      "reason": "Automated tests (scope=focused) passed",
+      "evidencePath": null,
+      "stdoutPreview": "✔ built header renders status, ordered desktop nav links, CTA, and no menu controls (16.6002ms)\n✔ green dot asset matches the export and old status-dot assets are removed and unreferenced (11.8826ms)\n✔ emitted CSS hides nav links at <=768px, sizes header/padding, and offsets anchors (22.7027ms)\n✔ Header.astro contains a vanilla pinned-state script evaluating load, rAF scroll, and resize (6.4042ms)\n✔ pinned CSS fixes the header to a white light surface without shifting layout (13.666ms)\n✔ hover, focus-visible, and reduced-motion styles cover dark and pinned-light states (15.3575ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 390.2974",
+      "stderrPreview": ""
+    }
+  ],
+  "acCheckedOff": true,
+  "acSummary": {
+    "total": 6,
+    "checked": 6
+  },
+  "evidenceDir": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-02",
+  "reportJsonPath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-02/report.json",
+  "reportMdPath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-02/report.md",
+  "suggestedRetroCommand": null,
+  "safetyBoundaries": {
+    "autoPush": false,
+    "autoMerge": false,
+    "autoModifyGlobalStandards": false
+  }
+}

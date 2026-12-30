@@ -1,0 +1,141 @@
+---
+import { site } from "../data/site";
+
+const { about } = site;
+---
+
+<section id="about" class="container">
+  <div class="about">
+    <h2 class="title">More about me</h2>
+    <p class="about__experience">{about.experience}</p>
+    <div class="about__profile">
+      <div class="about__media">
+        <img
+          class="about__photo"
+          src={about.photo}
+          alt={about.photoAlt}
+          width="148"
+          height="148"
+          loading="lazy"
+        />
+      </div>
+      <div class="about__body">
+        <h3 class="about__name">{about.name}</h3>
+        <p class="about__bio">{about.bio}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #about {
+    margin-top: var(--sp-section);
+  }
+
+  .about {
+    max-width: 640px;
+  }
+
+  .about__experience {
+    margin-top: 4px;
+    font-size: 32px;
+    font-weight: 350;
+    color: var(--c-muted);
+  }
+
+  .about__profile {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .about__media {
+    flex: none;
+    width: 148px;
+    height: 148px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--c-soft);
+  }
+
+  .about__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+  }
+
+  @media (hover: hover) {
+    .about__media:hover .about__photo,
+    .about__photo:hover {
+      transform: scale(1.03);
+    }
+  }
+
+  .about__name {
+    font-size: 24px;
+    font-weight: 500;
+  }
+
+  .about__bio {
+    margin-top: 6px;
+    font-size: 20px;
+    font-weight: 350;
+    color: var(--c-muted);
+  }
+
+  @media (max-width: 1024px) {
+    .about__experience {
+      font-size: 24px;
+    }
+
+    .about__name {
+      font-size: 20px;
+    }
+
+    .about__bio {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .about__experience {
+      margin-top: 9px;
+      font-size: 20px;
+      font-weight: 350;
+    }
+
+    .about__profile {
+      margin-top: 27px;
+    }
+
+    .about__media {
+      width: 74px;
+      height: 74px;
+    }
+
+    .about__name {
+      font-size: 20px;
+      font-weight: 350;
+    }
+
+    .about__bio {
+      margin-top: 8px;
+      font-size: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about__photo {
+      transition: none;
+    }
+
+    .about__media:hover .about__photo,
+    .about__photo:hover {
+      transform: none;
+    }
+  }
+</style>

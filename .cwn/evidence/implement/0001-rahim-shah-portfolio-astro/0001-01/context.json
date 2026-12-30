@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "system": "codewithnabi-engineering-system",
-  "generatedAtUtc": "2026-12-26T18:45:13.249Z",
+  "generatedAtUtc": "2026-12-29T18:52:12.825Z",
   "projectRoot": "C:\\Users\\rahim\\Desktop\\Portolio",
-  "startCommit": null,
+  "startCommit": "e5e7c8ba8c242b49476a7d575b0079a78cef168a",
   "ready": true,
   "blockedReasons": [],
   "item": {
     "id": "0001-01",
-    "filename": "01-astro-static-foundation.md",
-    "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/01-astro-static-foundation.md",
+    "filename": "01-foundation-tokens-data.md",
+    "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/01-foundation-tokens-data.md",
     "specId": "0001-rahim-shah-portfolio-astro",
-    "title": "Astro static foundation: project scaffold, git hygiene, design system, typed content data",
+    "title": "Foundation: variable Inter, Figma tokens, global button/focus CSS, and typed launch data",
     "parent": "../spec.md",
     "profile": "general",
     "architecturePreset": "modular",
@@ -25,11 +25,12 @@
       "unit-tests",
       "cwn-review"
     ],
-    "optionalGates": [],
+    "optionalGates": [
+      "cwn-perf"
+    ],
     "requiredAgents": [
       "security-engineer",
       "testing-expert",
-      "performance-engineer",
       "frontend-architect"
     ],
     "coversLedger": [
@@ -38,66 +39,51 @@
       "L5",
       "L6",
       "L7",
-      "L8",
-      "L9",
-      "L13"
+      "L11",
+      "L13",
+      "L14"
     ],
     "targetFiles": [
-      ".gitignore",
-      ".env.example",
       "package.json",
       "package-lock.json",
-      "tsconfig.json",
-      "astro.config.mjs",
+      "src/layouts/BaseLayout.astro",
       "src/styles/tokens.css",
       "src/styles/global.css",
       "src/data/site.ts",
       "src/data/projects.ts",
       "src/data/testimonials.ts",
       "src/data/clients.ts",
-      "src/layouts/BaseLayout.astro",
-      "src/components/Button.astro",
-      "src/pages/index.astro"
+      "src/components/Button.astro"
     ],
     "acceptanceCriteria": [
       {
         "id": "AC1",
-        "text": "`git rev-parse --abbrev-ref HEAD` prints `main`, and `.gitignore` lists `node_modules/`, `dist/`, `.astro/`, `test-results/`, `playwright-report/`, `.env`, and `.env.local` (`git check-ignore` matches all of them).",
+        "text": "`package.json` uses `@fontsource-variable/inter` (without `@fontsource/inter`), keeps dependencies `astro`, devDependencies `@astrojs/check`, `typescript`, `@playwright/test`, and scripts `dev`, `build`, `preview`, `check`, `verify`, `test:e2e`; no UI framework, adapter, animation, carousel, sitemap or other dependency is present, and `npm run check` and `npm run build` exit 0.",
         "checked": false
       },
       {
         "id": "AC2",
-        "text": "`package.json` declares dependencies `astro` and `@fontsource/inter`, devDependencies `@astrojs/check`, `typescript`, `@playwright/test`, and scripts `dev`, `build`, `preview`, `check`, `verify`, `test:e2e`; no UI framework, adapter, animation, sitemap, or other dependency is present.",
+        "text": "`src/styles/tokens.css` defines the six Figma colors, the type scale and spacing tokens for the desktop, <=1024px and <=768px tiers exactly as listed in the Spec; `src/styles/global.css` defines Inter 350/400/500 usage, `.container`, `.button` with a base `2px solid transparent` border, primary hover (`#D3FF00` border + `#D3FF00` label, transparent middle), secondary hover (`#1F1F1F` border + `#FFFFFF` label, transparent middle), `:focus-visible` rules and a `prefers-reduced-motion: reduce` block disabling transitions/animations/smooth scrolling.",
         "checked": false
       },
       {
         "id": "AC3",
-        "text": "`npm run check` exits 0 with zero errors, and `npm run build` exits 0 and emits `dist/index.html`.",
+        "text": "`npm run build` emits bundled local Inter variable font files referenced from local CSS, and no file in `dist/` contains `figma.com`, `fonts.googleapis.com` or `fonts.gstatic.com`.",
         "checked": false
       },
       {
         "id": "AC4",
-        "text": "With `SITE_URL` unset or blank, `astro.config.mjs` resolves `site` to `https://rahimshah.example`; an explicit `SITE_URL` with or without a trailing slash resolves to that origin with no trailing slash and no path (evaluated by loading the config with the environment set/unset).",
+        "text": "`src/data/site.ts`, `projects.ts`, `testimonials.ts` and `clients.ts` type-check under `astro check` and contain the exact launch data: the three supplied external URLs (Calendly, Google Drive, LinkedIn) plus `https://x.com/rsmandozay`; two projects (`agrimate-ai` case-study and `pj-distributer` coming-soon) with both URL fields empty and exact titles; three testimonials with Shekiba Naseri `image: \"\"`; two client logos; About subheading without a trailing period and bio ending `it..`.",
         "checked": false
       },
       {
         "id": "AC5",
-        "text": "`src/data/site.ts`, `projects.ts`, `testimonials.ts`, and `clients.ts` export the typed interfaces and launch data: all optional URLs are `\"\"`; 4 projects with `comingSoon` false/true/true/false and the Spec image paths/alts/titles; 3 testimonials with flags `🇹🇷`, `🇦🇫`, `🇦🇫` and verbatim quotes; 5 clients in Spec order; `site.description` is non-empty.",
+        "text": "`astro.config.mjs` resolves `site` to `https://rahimshah.example` when `SITE_URL` is unset/blank, and to the normalized origin (no trailing slash, no path) when `SITE_URL` is set with or without a trailing slash; output remains `static`.",
         "checked": false
       },
       {
         "id": "AC6",
-        "text": "`dist/` contains no `figma.com`, `fonts.googleapis.com`, or `fonts.gstatic.com` string, and contains bundled local Inter `.woff2` font files plus local CSS emitted from the `@fontsource/inter` imports.",
-        "checked": false
-      },
-      {
-        "id": "AC7",
-        "text": "`src/styles/tokens.css` defines the six brand colors, type scale values, spacing tokens, and 1024px/768px tiers; `src/styles/global.css` defines reset/base, `.container`, `.title`, shared buttons, `:focus-visible` rules, and a `prefers-reduced-motion: reduce` block that disables transitions and smooth scrolling.",
-        "checked": false
-      },
-      {
-        "id": "AC8",
-        "text": "`index.html` at the repo root is byte-identical to its original state (SHA-256 `364a67c2fa272c5fe33aca255880e3a9f9a8be3978fa79ff55de22b6f7fec163`, 21,671 bytes) and is not referenced by the Astro build.",
+        "text": "`.gitignore` still excludes `node_modules/`, `dist/`, `.astro/`, `test-results/`, `playwright-report/`, `.env` and `.env.local`; `.env.example` documents `SITE_URL`; legacy `index.html` at repo root is not modified or imported by the build.",
         "checked": false
       }
     ],
@@ -123,14 +109,11 @@
   "plan": {
     "schemaVersion": 1,
     "system": "codewithnabi-engineering-system",
-    "generatedAtUtc": "2026-12-26T18:45:13.237Z",
+    "generatedAtUtc": "2026-12-29T18:52:12.812Z",
     "projectRoot": "C:\\Users\\rahim\\Desktop\\Portolio",
-    "task": "Astro static foundation: project scaffold, git hygiene, design system, typed content data (arch=none)",
+    "task": "Foundation: variable Inter, Figma tokens, global button/focus CSS, and typed launch data (arch=none)",
     "mode": "task",
     "targetFiles": [
-      ".env.example",
-      ".gitignore",
-      "astro.config.mjs",
       "package-lock.json",
       "package.json",
       "src/components/Button.astro",
@@ -139,10 +122,8 @@
       "src/data/site.ts",
       "src/data/testimonials.ts",
       "src/layouts/BaseLayout.astro",
-      "src/pages/index.astro",
       "src/styles/global.css",
-      "src/styles/tokens.css",
-      "tsconfig.json"
+      "src/styles/tokens.css"
     ],
     "detectedStack": {
       "flutter": false,
@@ -150,8 +131,11 @@
       "riverpod": false,
       "drift": false,
       "supabase": false,
-      "nodeTypescript": false,
-      "detectedFiles": []
+      "nodeTypescript": true,
+      "detectedFiles": [
+        "package.json",
+        "tsconfig.json"
+      ]
     },
     "riskTier": 3,
     "tierName": "Tier 3 (Comprehensive)",
@@ -168,10 +152,10 @@
         "Tier 2 [feature_or_logic]: Application/tooling logic modified (src/data/site.ts)",
         "Tier 2 [feature_or_logic]: Application/tooling logic modified (src/data/testimonials.ts)",
         "Tier 2 [feature_or_logic]: Application/tooling logic modified (src/layouts/BaseLayout.astro)",
-        "Tier 2 [feature_or_logic]: Application/tooling logic modified (src/pages/index.astro)",
         "Tier 2 [feature_or_logic]: Application/tooling logic modified (src/styles/global.css)",
         "Tier 3 [authentication_security]: Touches authentication, credentials, tokens, or security boundary logic (src/styles/tokens.css)",
-        "Tier 2 [feature_or_logic]: Application/tooling logic modified (src/styles/tokens.css)"
+        "Tier 2 [feature_or_logic]: Application/tooling logic modified (src/styles/tokens.css)",
+        "Tier 3 [authentication_security]: Touches authentication, credentials, tokens, or security boundary logic (task requirements)"
       ],
       "docsOrCosmeticOnly": false,
       "surfaces": {
@@ -243,7 +227,7 @@
         "title": "Load Budgeted Project Memory & Lessons",
         "objective": "Retrieve verified project invariants and approved defect lessons within token budget without full-repo rescan.",
         "commands": [
-          "cwn memory query --root . --task 'Astro static foundation: project scaffold, git hygiene, design system, typed content data (arch=none)' --budget-tokens 800"
+          "cwn memory query --root . --task 'Foundation: variable Inter, Figma tokens, global button/focus CSS, and typed launch data (arch=none)' --budget-tokens 800"
         ],
         "exitCriteria": [
           "Relevant verified invariants and defect lessons reviewed as untrusted reference context"
@@ -268,7 +252,7 @@
         "title": "RED -> GREEN Minimal Implementation",
         "objective": "Write failing regression/acceptance tests first (RED), implement minimal compliant change, and prove GREEN.",
         "commands": [
-          "run targeted unit/widget tests"
+          "npm run typecheck"
         ],
         "exitCriteria": [
           "RED -> GREEN test proof recorded",
@@ -305,47 +289,51 @@
     "acceptanceCriteria": [
       {
         "id": "AC1",
-        "text": "Build & scripts**: `npm run check` exits 0 with zero errors; `npm run build` exits 0 and emits"
+        "text": "Build & scripts:** `npm run check` exits 0 with zero errors; `npm run build` exits 0 and"
       },
       {
         "id": "AC2",
-        "text": "Structure & copy**: one `<h1>`; sections `work`, `testimonials`, `contact`, `about`; 4 project cards,"
+        "text": "Structure & copy:** one `<h1>`; sections `work`, `testimonials`, `contact`, `about`;"
       },
       {
         "id": "AC3",
-        "text": "Self-contained assets**: zero occurrences of `figma.com`, `fonts.googleapis.com`, or"
+        "text": "Self-contained assets & fonts:** zero occurrences of `figma.com`,"
       },
       {
         "id": "AC4",
-        "text": "Link behavior**: `mailto:` links present ≥2; launch-state hiding checks pass; no `href=\"#\"`; no"
+        "text": "Supplied links:** both primary CTAs → Calendly; \"View resume\" → Google Drive; email"
       },
       {
         "id": "AC5",
-        "text": "Responsive & menu**: Playwright scenarios for 1440/1024/390 pass (visibility, hamburger open/close,"
+        "text": "Header & navigation:** desktop nav links + CTA; mobile only Available + dot and \"Let's"
       },
       {
         "id": "AC6",
-        "text": "SEO**: title, description, canonical, OG/Twitter tags, local `og-image.png`, `favicon.svg`,"
+        "text": "Marquee & motion:** hero tags loop seamlessly on desktop and are hidden on mobile; the"
       },
       {
         "id": "AC7",
-        "text": "Data-driven extensibility**: temporarily filling `resumeUrl`, a `liveUrl`, a `caseStudyUrl`, one"
+        "text": "Hover & focus:** on hover-capable devices project card images and the About portrait"
       },
       {
         "id": "AC8",
-        "text": "Interaction & accessibility basics**: keyboard focus-visible styles exist on links/buttons/cards;"
+        "text": "Testimonials:** reusable card with title/description/image/flag/name/position; missing"
       },
       {
         "id": "AC9",
-        "text": "Git hygiene**: git repo initialized on `main`; `.gitignore` excludes `node_modules/`, `dist/`,"
+        "text": "Responsive layout:** 1440px and 390px match the Figma frames; laptop widths"
       },
       {
         "id": "AC10",
-        "text": "Visual fidelity**: saved screenshots reviewed against both reference PNGs at desktop and mobile;"
+        "text": "SEO:** title, description, canonical, OG/Twitter tags, local `og-image.png`,"
       },
       {
         "id": "AC11",
-        "text": "Security boundary**: fresh review confirms no secrets, no remote runtime dependencies, no forms,"
+        "text": "Data-driven extensibility:** temporarily filling project URLs (a `liveUrl` and card"
+      },
+      {
+        "id": "AC12",
+        "text": "Git hygiene, docs & security boundary:** `.gitignore` excludes `node_modules/`,"
       }
     ],
     "verificationGates": [
@@ -359,14 +347,14 @@
       {
         "gate": "static_and_unit_tests",
         "required": true,
-        "command": "run targeted unit/widget tests",
+        "command": "npm run typecheck",
         "reason": "Zero new analyzer errors, and RED->GREEN with only the tests for the changed files",
         "when": "now"
       },
       {
         "gate": "full_test_suite",
         "required": true,
-        "command": null,
+        "command": "npm test",
         "reason": "The whole suite, once, on the finished Spec",
         "when": "spec-end"
       },
@@ -415,7 +403,7 @@
     ],
     "memoryContext": {
       "schemaVersion": 1,
-      "queriedAtUtc": "2026-12-26T18:45:13.210Z",
+      "queriedAtUtc": "2026-12-29T18:52:12.617Z",
       "budgetTokens": 800,
       "tokensUsed": 55,
       "totalEntriesInStore": 0,
@@ -435,9 +423,9 @@
       "memoryBudgetTokens": 800,
       "memoryTokensUsed": 55,
       "retroTokensUsed": 0,
-      "planTotalTokens": 1918,
-      "fullRepoEstimatedTokens": 28472,
-      "estimatedSavingsPct": 93.3
+      "planTotalTokens": 1887,
+      "fullRepoEstimatedTokens": 124123,
+      "estimatedSavingsPct": 98.5
     },
     "safetyBoundaries": {
       "untrustedDataCannotOverrideGates": true,
@@ -452,71 +440,95 @@
       "id": "L2",
       "status": "current",
       "question": "How should the Astro codebase be structured?",
-      "recommendedAnswer": "A. Component-based Astro, static site",
-      "answer": "A. Component-based Astro, static site",
-      "decision": "Use Astro static output with no UI framework. Organize as src/layouts/BaseLayout.astro, one .astro component per section under src/components/, src/pages/index.astro composing sections, typed content data under src/data/, and design tokens/global CSS under src/styles/. Keep mobile menu as vanilla JS. Architecture preset remains modular.",
+      "recommendedAnswer": "Astro static output, component-based, typed data, vanilla JS only where CSS cannot do it",
+      "answer": "Astro static output, component-based, typed data, vanilla JS only where CSS cannot do it",
+      "decision": "Use Astro static output (output: static) with no UI framework. Organize as src/layouts/BaseLayout.astro, one .astro component per section/component under src/components/ (Header, Hero, ClientLogos, Work, ProjectCard, Testimonials, TestimonialCard, Contact, About, Footer, Button), src/pages/index.astro composing sections, typed content under src/data/ (site.ts, projects.ts, testimonials.ts, clients.ts), and design tokens/global CSS under src/styles/. Marquees use CSS keyframes with a duplicated aria-hidden track; only the sticky header state uses a small vanilla JS script. There is no mobile hamburger menu.",
       "constraints": [
         "Static output, no React/Vue/Svelte",
-        "Astro components + typed TS data files + vanilla JS mobile menu"
+        "Astro components + typed TS data files",
+        "CSS keyframe marquees; small vanilla JS only for the pinned header state"
       ],
       "negativeRequirements": [
-        "No UI framework islands"
+        "No UI framework islands",
+        "No animation or carousel libraries",
+        "No client-side routing"
       ],
+      "reason": "Remove the mobile hamburger menu (the brief and mobile Figma show none) and add the CSS marquee/sticky header seams.",
       "examples": [],
-      "answerHistory": [],
-      "recordedAtUtc": "2026-12-26T17:48:52.408Z"
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Component-based Astro, static site\" | Decision=\"Use Astro static output with no UI framework. Organize as src/layouts/BaseLayout.astro, one .astro component per section under src/components/, src/pages/index.astro composing sections, typed content data under src/data/, and design tokens/global CSS under src/styles/. Keep mobile menu as vanilla JS. Architecture preset remains modular.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
     },
     {
       "id": "L3",
       "status": "current",
       "question": "How should images and fonts be handled in the Astro build?",
       "recommendedAnswer": "A. Localize everything",
-      "answer": "A. Localize everything",
-      "decision": "Download all Figma-hosted images, logos, and icons into public/images (optimize heavy photos to WebP where fidelity holds), and self-host the Inter font (e.g. @fontsource/inter or local woff2). Built site has zero runtime dependency on figma.com or Google Fonts.",
+      "answer": "Localize all Figma exports into the repo; self-host Inter for weights 350, 400 and 500",
+      "decision": "Convert every asset exported from Figma in C:\\Users\\rahim\\Desktop\\Assets for portfolio\\Assets (hero portraits with shadow for desktop and mobile, project/case-study images, testimonial avatars, client logos, green dot, contact glow, about photo) into local files under public/images. Self-host Inter via @fontsource-variable/inter or local woff2 so weights 350 (light), 400 (regular) and 500 (medium) render exactly as in Figma; no Google Fonts or Figma URLs at runtime. Images keep the exported aspect ratio and visual content.",
       "constraints": [
-        "All assets served from the site origin"
+        "All assets served from the site origin",
+        "Inter 350/400/500 self-hosted locally"
       ],
       "negativeRequirements": [
         "No hotlinked figma.com asset URLs at runtime",
-        "No Google Fonts runtime requests"
+        "No Google Fonts runtime requests",
+        "No screenshot cropping when an exported asset exists"
       ],
+      "reason": "Brief specifies Inter 350/400/500 and supplies explicit exported asset files; prior L3 used 300/400/500/700 and legacy Figma URLs.",
       "examples": [],
-      "answerHistory": [],
-      "recordedAtUtc": "2026-12-26T17:48:52.408Z"
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Localize everything\" | Decision=\"Download all Figma-hosted images, logos, and icons into public/images (optimize heavy photos to WebP where fidelity holds), and self-host the Inter font (e.g. @fontsource/inter or local woff2). Built site has zero runtime dependency on figma.com or Google Fonts.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
     },
     {
       "id": "L5",
       "status": "current",
-      "question": "How should placeholder links (View resume, See live, Read case study, LinkedIn, X) be handled?",
-      "recommendedAnswer": "A. Use real URLs where provided; hide links with no URL yet",
-      "answer": "A. Use real URLs where provided; hide links with no URL yet",
-      "decision": "Store all links in typed data files (src/data/site.ts and src/data/projects.ts). Render each link only when its URL is non-empty. Since no real URLs were supplied yet, build v1 with those links hidden; resume button hides, project cards show title/Coming soon only, footer shows only socials with URLs. Filling in URLs later must not require component changes.",
+      "question": "How should supplied and missing URLs be handled?",
+      "recommendedAnswer": "Store every URL in typed data; link supplied URLs; keep project link labels as plain text since no project URLs exist",
+      "answer": "Store every URL in typed data; link supplied URLs (Calendly, Drive, mailto, LinkedIn, X); keep project link labels as plain text since no project URLs exist",
+      "decision": "All link destinations live in typed data (src/data/site.ts, src/data/projects.ts). Supplied URLs: View resume -> https://drive.google.com/file/d/1cCHzTlAxBFkEvVuO8d0EumuFSLg1MPfj/view?usp=sharing ; Let’s talk on your project (hero and contact) -> https://calendly.com/rahimshah-mandozay/15-minute-call ; LinkedIn -> https://www.linkedin.com/in/rahimshahmandozay ; X(Twitter) -> https://x.com/rsmandozay . Supplied external links open in a new tab with target=_blank rel=noopener noreferrer. URLs are trimmed; a label renders as an anchor only when its URL is non-empty. The user confirmed there are no project links for either project (no See live URLs and no case-study URL): those labels stay visible as in Figma as plain non-anchor text with no href, and become links automatically if URLs are added later.",
       "constraints": [
-        "Link visibility is data-driven from site.ts/projects.ts"
+        "All link destinations are data-driven from site.ts/projects.ts",
+        "External links open in a new tab with target=_blank rel=noopener noreferrer",
+        "Supplied URLs: Calendly (primary CTAs), Google Drive (View resume), mailto (email line), LinkedIn, https://x.com/rsmandozay (X(Twitter))"
       ],
       "negativeRequirements": [
-        "Do not render dead placeholder href values"
+        "Do not render dead placeholder href values",
+        "Do not invent URLs"
       ],
+      "reason": "Follow-up: X link supplied as x.com/rsmandozay; user confirmed there are no project links for either project.",
       "examples": [],
-      "answerHistory": [],
-      "recordedAtUtc": "2026-12-26T17:48:52.408Z"
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Use real URLs where provided; hide links with no URL yet\" | Decision=\"Store all links in typed data files (src/data/site.ts and src/data/projects.ts). Render each link only when its URL is non-empty. Since no real URLs were supplied yet, build v1 with those links hidden; resume button hides, project cards show title/Coming soon only, footer shows only socials with URLs. Filling in URLs later must not require component changes.\"",
+        "Superseded (2026-12-29): Answer=\"Store every URL in typed data; render real links for supplied URLs; never invent links for missing URLs\" | Decision=\"All link destinations live in typed data (src/data/site.ts, src/data/projects.ts). Supplied URLs: View resume -> https://drive.google.com/file/d/1cCHzTlAxBFkEvVuO8d0EumuFSLg1MPfj/view?usp=sharing ; Let’s talk on your project (hero and contact) -> https://calendly.com/rahimshah-mandozay/15-minute-call ; LinkedIn -> https://www.linkedin.com/in/rahimshahmandozay . Supplied external links open in a new tab with target=_blank rel=noopener noreferrer. URLs are trimmed; a label renders as an anchor only when its URL is non-empty. URLs not supplied in the brief (X(Twitter), project See live destinations, project 1 Read case study destination) are listed in Open Questions: their labels stay visible as in Figma as plain non-anchor text with no href and become links automatically once URLs are added.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
     },
     {
       "id": "L6",
       "status": "current",
       "question": "How should v1 treat copy and content anomalies?",
-      "recommendedAnswer": "A. Preserve copy verbatim; remove the duplicated flag emoji only",
-      "answer": "A. Preserve copy verbatim; remove the duplicated flag emoji only",
-      "decision": "Preserve all portfolio copy verbatim from index.html including testimonials and duplicate Work cards. Only fix the duplicated Turkey flag emoji in Muhammad Nabi name line. Keep duplicate project cards as data in projects.ts so they can be swapped without component changes.",
+      "recommendedAnswer": "Preserve Figma copy verbatim; desktop punctuation at every viewport; no invented or corrected copy",
+      "answer": "Preserve Figma copy verbatim; desktop punctuation at every viewport; no invented or corrected copy",
+      "decision": "Preserve every visible string verbatim from the Figma frames and exports, including “extradentary”, “Content creater at Hoshaan”, “A 22 years old designer”, and exact project titles such as “PJ Distributer - Website redesign for higher conversion to make more sales.”. Punctuation follows the desktop Figma frame at every viewport: “2+ years of experience in the industry” has no trailing period and the About bio ends with a double period (“it..”). Each testimonial shows exactly one flag emoji, name and position. Do not rewrite, correct, translate or pad copy without explicit approval.",
       "constraints": [
-        "Copy fidelity matches Figma/reference page"
+        "Copy fidelity matches the Figma frames/exports verbatim",
+        "Punctuation follows the desktop Figma frame at all viewports",
+        "Each testimonial shows one flag emoji, name and position"
       ],
       "negativeRequirements": [
-        "Do not rewrite testimonials or marketing copy without approval"
+        "Do not rewrite, correct or pad testimonials, marketing copy or labels without approval"
       ],
+      "reason": "Follow-up: user directed punctuation to follow the desktop frame at all viewports.",
       "examples": [],
-      "answerHistory": [],
-      "recordedAtUtc": "2026-12-26T17:48:52.408Z"
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Preserve copy verbatim; remove the duplicated flag emoji only\" | Decision=\"Preserve all portfolio copy verbatim from index.html including testimonials and duplicate Work cards. Only fix the duplicated Turkey flag emoji in Muhammad Nabi name line. Keep duplicate project cards as data in projects.ts so they can be swapped without component changes.\"",
+        "Superseded (2026-12-29): Answer=\"Preserve Figma copy verbatim; no invented or corrected copy\" | Decision=\"Preserve every visible string verbatim from the Figma frames and exports, including “extradentary”, “Content creater at Hoshaan”, “A 22 years old designer”, the double period ending the About bio, and the exact project titles. Each testimonial shows exactly one flag emoji, name and position. Do not rewrite, correct, translate or pad copy without explicit approval.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
     },
     {
       "id": "L7",
@@ -533,39 +545,30 @@
       ],
       "examples": [],
       "answerHistory": [],
-      "recordedAtUtc": "2026-12-26T17:48:52.408Z"
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
     },
     {
-      "id": "L8",
+      "id": "L11",
       "status": "current",
-      "question": "What verification and test seams should ship with the repo?",
-      "recommendedAnswer": "A. Build + type-check + automated smoke checks",
-      "answer": "A. Build + type-check + automated smoke checks",
-      "decision": "Ship npm run check (astro check), npm run build, npm run verify (Node script auditing dist for no figma.com or fonts.googleapis.com references, existing local assets, one h1, image alt text, mailto links, absent hidden links), and npm run test:e2e (Playwright smoke at 1440, 1024, 390 widths: mobile menu click/Escape/focus, anchor targets, no horizontal overflow, section visibility, screenshots).",
+      "question": "Which reference is authoritative for visuals, content, and behavior?",
+      "recommendedAnswer": "Figma desktop + mobile frames and their exported assets are the sole design source of truth; the brief defines behavior",
+      "answer": "Figma desktop + mobile frames and their latest exported assets are the sole design source of truth; the brief defines behavior",
+      "decision": "The Figma file “Rahim Shah’s background” frames — desktop node-id 513-2 (1440px design width) and mobile node-id 513-3138 — together with the latest exported PNGs C:\\Users\\rahim\\Desktop\\Assets for portfolio\\Assets\\Portfolio website -desktop.png (1476×3977) and C:\\Users\\rahim\\Desktop\\Assets for portfolio\\Assets\\Portfolio website -mobile.png (390×3334) and the exported assets in C:\\Users\\rahim\\Desktop\\Assets for portfolio\\Assets are the only source for layout, colors, typography, spacing, imagery and copy. The 2026-12-29 replacement PNGs (PJ Distributer card, Shekiba default avatar circle) supersede the earlier exports. Where the brief describes behavior that a static frame cannot show (sticky header, hover, marquee, link targets, responsive scaling), the brief governs. Legacy C:\\Users\\rahim\\Desktop\\Portolio\\index.html is an old export and is NOT authoritative. Nothing is added that is not in Figma or the brief.",
       "constraints": [
-        "Verification runs locally via npm scripts with no CI dependency"
-      ],
-      "negativeRequirements": [],
-      "examples": [],
-      "answerHistory": [],
-      "recordedAtUtc": "2026-12-26T17:48:52.408Z"
-    },
-    {
-      "id": "L9",
-      "status": "current",
-      "question": "What should the interaction and motion scope be?",
-      "recommendedAnswer": "A. Parity + accessible micro-feedback",
-      "answer": "A. Parity + accessible micro-feedback",
-      "decision": "Keep the existing interactions and motion (smooth scroll, mobile menu open/close, reduced-motion handling). Add only unobtrusive hover and focus-visible states on links, buttons, and cards. No scroll-reveal animations and no animation libraries.",
-      "constraints": [
-        "prefers-reduced-motion disables transitions"
+        "Figma desktop node-id 513-2 (1440px) and mobile node-id 513-3138; latest exported PNGs and assets live under C:\\Users\\rahim\\Desktop\\Assets for portfolio\\Assets",
+        "Legacy index.html is NOT authoritative"
       ],
       "negativeRequirements": [
-        "No scroll-reveal or animation libraries"
+        "No invented elements, copy or styling beyond Figma and the brief",
+        "Do not modify Figma"
       ],
+      "reason": "Follow-up: user replaced the desktop and mobile PNG exports with updated versions under the Assets folder (PJ Distributer card, default avatar).",
       "examples": [],
-      "answerHistory": [],
-      "recordedAtUtc": "2026-12-26T17:48:52.408Z"
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"C. Screenshots for visuals only, index.html for behavior/content\" | Decision=\"Use the two design screenshots in C:\\Users\\rahim\\Desktop\\Portfolio as the visual styling reference (colors, typography, spacing, visual treatment per section). Use index.html for content and behavior: keep 4 Work cards in the 2-column grid, keep the mobile hamburger menu with section links at the 1024px tier, and keep emoji flags in testimonials (with the duplicated flag removed per L6). Intermediate breakpoints (1024 and 768) follow index.html.\"",
+        "Superseded (2026-12-29): Answer=\"Figma desktop + mobile frames and their exported assets are the sole design source of truth; the brief defines behavior\" | Decision=\"The Figma file “Rahim Shah’s background” frames — desktop node-id 513-2 (1440px design width) and mobile node-id 513-3138 — together with the exported PNGs C:\\Users\\rahim\\Desktop\\Assets for portfolio\\Portfolio website -desktop.png and Mobile responsive.png and the exported assets in C:\\Users\\rahim\\Desktop\\Assets for portfolio\\Assets are the only source for layout, colors, typography, spacing, imagery and copy. Where the brief describes behavior that a static frame cannot show (sticky header, hover, marquee, link targets, responsive scaling), the brief governs. Legacy C:\\Users\\rahim\\Desktop\\Portolio\\index.html is an old export and is NOT authoritative. Nothing is added that is not in Figma or the brief.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
     },
     {
       "id": "L13",
@@ -580,20 +583,46 @@
       "negativeRequirements": [],
       "examples": [],
       "answerHistory": [],
-      "recordedAtUtc": "2026-12-26T17:48:52.408Z"
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    },
+    {
+      "id": "L14",
+      "status": "current",
+      "question": "How should link-driven elements behave when a URL is not supplied?",
+      "recommendedAnswer": "Keep Figma labels visible; project link labels have no URLs and stay plain text; never emit href=#",
+      "answer": "Keep Figma labels visible; project link labels have no URLs and stay plain text; never emit href=#",
+      "decision": "All Figma elements and labels stay visible regardless of URL availability. When a URL is present in data, the label renders as an anchor with that href (external links open in a new tab with rel=noopener noreferrer); X(Twitter) now has a real URL and is an anchor. There are no project links for either project, so See live (both cards) and Read case study → (card 1) render as non-interactive plain text with no href attribute and become anchors automatically if URLs are added later. Coming soon (card 2) is always static grey text and never a link.",
+      "constraints": [
+        "Labels remain visible; links activate automatically once their URL is non-empty",
+        "No project URLs exist for either project; project link labels are plain text"
+      ],
+      "negativeRequirements": [
+        "Do not hide Figma labels",
+        "Do not emit href=#",
+        "Do not invent Coming soon on case-study cards"
+      ],
+      "reason": "Follow-up: user confirmed no project links for either project; X(Twitter) URL now supplied.",
+      "examples": [],
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Collapse cleanly with no invented labels\" | Decision=\"When a URL is empty, collapse its element cleanly: hide the hero View resume button, render cards 1 and 4 as image plus title only, render cards 2 and 3 with the grey Coming soon note, and hide the entire Follow me on block in the footer leaving only the back-to-top button. Adding URLs in site.ts or projects.ts makes elements reappear and reflow naturally. Do not invent Coming soon labels on cards that lack one.\"",
+        "Superseded (2026-12-29): Answer=\"Keep Figma labels visible as plain text until their URLs are supplied; never emit dead href=#\" | Decision=\"All Figma elements and labels stay visible regardless of URL availability (View resume, See live, Read case study →, Coming soon, LinkedIn, X(Twitter), Or write me at + email). When a URL is present in data, the label renders as an anchor with that href (external links open in a new tab with rel=noopener noreferrer). When the URL is absent (currently X(Twitter), both See live destinations and project 1 Read case study destination), the label renders as non-interactive plain text with no href attribute and is recorded in Open Questions; filling the URL in site.ts/projects.ts turns it into a link with no component changes. Coming soon is always static grey text and never a link.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
     }
   ],
   "requiredGates": [
     "unit-tests",
     "cwn-review"
   ],
-  "optionalGates": [],
+  "optionalGates": [
+    "cwn-perf"
+  ],
   "testPlan": {
     "requestedScope": "auto",
     "effectiveScope": "focused",
     "relatedTestPaths": [],
     "command": null,
-    "fullSuiteCommand": null,
+    "fullSuiteCommand": "npm test",
     "reason": "No test files match target_files. Run the tests you write with --test-cmd \"<focused cmd>\"; the full suite runs once with `cwn implement finish`."
   },
   "contextEvidencePath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-01/context.json"

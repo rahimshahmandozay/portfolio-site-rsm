@@ -1,0 +1,14 @@
+SAMPLE_BUILD_EXIT: 0
+SAMPLE_CARD_1_LINKS: [{"href":"https://example.com/agrimate-live","target":"_blank","rel":"noopener noreferrer","label":"See live"},{"href":"https://example.com/agrimate-case","target":"_blank","rel":"noopener noreferrer","label":"Read case study →"}]
+SAMPLE_CARD_2_LINKS: [{"href":"https://example.com/agrimate-demo","target":"_blank","rel":"noopener noreferrer","label":"See live"}]
+SAMPLE_CARD_3_LINKS: [{"href":"https://example.com/agrimate-study","target":"_blank","rel":"noopener noreferrer","label":"Read case study →"}]
+SAMPLE_CARD_4_LINKS: []
+SAMPLE_CARD_1_LINK_HTML: <div class="case__links" data-astro-cid-y2vllrex><a class="case__link" href="https://example.com/agrimate-live" target="_blank" rel="noopener noreferrer" data-astro-cid-y2vllrex>See live</a><a class="case__link" href="https://example.com/agrimate-case" target="_blank" rel="noopener noreferrer" data-astro-cid-y2vllrex>Read case study →</a></div>
+RESTORED_BUILD_EXIT: 0
+RESTORED_ALL_CARDS_LINK_COUNT: [0,0,0,0]
+RESTORED_HAS_SEE_LIVE: false
+RESTORED_HAS_READ_CASE_STUDY: false
+RESTORED_CARDS_WITH_DATA_COMING_SOON: 2
+PROJECTS_TS_RESTORED_SHA256_MATCH: true
+ASTRO_COMPONENT_HASHES_UNCHANGED: true
+ASTRO_FILES_SHA256: {"src/components/Work.astro":"2323ad01df53e27112cfcdc307175f704861584d521d01904f555ba30a740656","src/components/ProjectCard.astro":"81fd1ec323d4494800b1d3ba09042d649f765d794452589a34257979f85d03ce","src/pages/index.astro":"d492b28400be94a1153d672174eeea713ceb9d609cca6fa321780176a7263e00"}

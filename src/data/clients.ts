@@ -2,35 +2,23 @@ export interface ClientLogo {
   name: string;
   logo: string;
   alt: string;
-  wide?: boolean;
+  width: number;
+  height: number;
 }
 
 export const clients: ClientLogo[] = [
   {
     name: "Talent Forge",
-    logo: "/images/logo-talent-forge.png",
+    logo: "/images/logo-talent-forge.svg",
     alt: "Talent Forge logo",
+    width: 116,
+    height: 40,
   },
   {
     name: "Al Habib Habibi",
-    logo: "/images/logo-al-habib-habibi.png",
+    logo: "/images/logo-al-habib-habibi.svg",
     alt: "Al Habib Habibi logo",
-    wide: true,
-  },
-  {
-    name: "Talent Forge",
-    logo: "/images/logo-talent-forge.png",
-    alt: "Talent Forge logo",
-  },
-  {
-    name: "Al Habib Habibi",
-    logo: "/images/logo-al-habib-habibi.png",
-    alt: "Al Habib Habibi logo",
-    wide: true,
-  },
-  {
-    name: "Talent Forge",
-    logo: "/images/logo-talent-forge.png",
-    alt: "Talent Forge logo",
+    width: 161,
+    height: 40,
   },
 ];

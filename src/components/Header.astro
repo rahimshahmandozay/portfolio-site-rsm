@@ -1,0 +1,232 @@
+---
+import { site } from "../data/site";
+---
+
+<script is:inline>
+  (() => {
+    const init = () => {
+      const header = document.querySelector(".header");
+      const work = document.getElementById("work");
+      if (!header || !work) return;
+
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const headerHeight = header.offsetHeight;
+        const pinned = work.getBoundingClientRect().top <= headerHeight;
+        if (pinned) {
+          header.setAttribute("data-pinned", "true");
+        } else {
+          header.removeAttribute("data-pinned");
+        }
+      };
+      const schedule = () => {
+        if (frame) return;
+        frame = requestAnimationFrame(update);
+      };
+
+      update();
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      window.addEventListener("load", schedule);
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init, { once: true });
+    } else {
+      init();
+    }
+  })();
+</script>
+
+<header class="header">
+  <nav class="nav" aria-label="Main">
+    <p class="nav__status">
+      <img
+        class="nav__dot"
+        src="/images/green-dot.svg"
+        alt=""
+        aria-hidden="true"
+        width="10"
+        height="10"
+      />
+      {site.availability}
+    </p>
+    <ul class="nav__list">
+      {
+        site.nav.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="nav__cta" href={site.headerCta.href}>{site.headerCta.label}</a>
+  </nav>
+</header>
+
+<style>
+  .header {
+    position: relative;
+    min-height: 72px;
+    background: #141414;
+    color: #ffffff;
+  }
+
+  .header[data-pinned="true"] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: #ffffff;
+    color: #141414;
+  }
+
+  .nav {
+    max-width: 1440px;
+    min-height: 72px;
+    margin: 0 auto;
+    padding: 0 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-24);
+  }
+
+  .nav__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 102px;
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  .nav__dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-32);
+    font-size: 16px;
+  }
+
+  .nav__list a,
+  .nav__cta {
+    font-size: 16px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+
+  .nav__list a:focus-visible,
+  .nav__cta:focus-visible {
+    outline: 2px solid #d3ff00;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  .header[data-pinned="true"] .nav__list a,
+  .header[data-pinned="true"] .nav__cta {
+    color: #141414;
+  }
+
+  .header[data-pinned="true"] .nav__list a:focus-visible,
+  .header[data-pinned="true"] .nav__cta:focus-visible {
+    outline-color: #141414;
+  }
+
+  @media (hover: hover) {
+    .nav__list a:hover,
+    .nav__cta:hover {
+      color: #d3ff00;
+    }
+
+    .header[data-pinned="true"] .nav__list a:hover,
+    .header[data-pinned="true"] .nav__cta:hover {
+      color: #141414;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .nav__cta {
+    min-width: 87px;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1025px) and (max-width: 1439px) {
+    .nav {
+      padding: 0 var(--sp-64);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .nav {
+      padding: 0 32px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header,
+    .nav {
+      min-height: 83px;
+    }
+
+    .nav {
+      padding: 0 24px;
+    }
+
+    .nav__list {
+      display: none;
+    }
+
+    .nav__status {
+      gap: 4px;
+      min-width: 0;
+      font-size: 16px;
+    }
+
+    .nav__dot {
+      width: 7px;
+      height: 7px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav__list a,
+    .nav__cta {
+      transition: none;
+    }
+  }
+</style>
+
+<style is:global>
+  #work,
+  #testimonials,
+  #contact,
+  #about {
+    scroll-margin-top: 72px;
+  }
+
+  .header[data-pinned="true"] + main {
+    padding-top: 72px;
+  }
+
+  @media (max-width: 768px) {
+    #work,
+    #testimonials,
+    #contact,
+    #about {
+      scroll-margin-top: 83px;
+    }
+
+    .header[data-pinned="true"] + main {
+      padding-top: 83px;
+    }
+  }
+</style>

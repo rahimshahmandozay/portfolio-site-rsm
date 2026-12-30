@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "system": "codewithnabi-engineering-system",
+  "generatedAtUtc": "2026-12-29T20:52:51.901Z",
+  "projectRoot": "C:\\Users\\rahim\\Desktop\\Portolio",
+  "specId": "0001-rahim-shah-portfolio-astro",
+  "itemId": "0001-10",
+  "itemRelPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/10-dist-audit-script.md",
+  "profile": "general",
+  "architecturePreset": "modular",
+  "riskTier": 3,
+  "testScope": {
+    "requestedScope": "auto",
+    "effectiveScope": "focused",
+    "relatedTestPaths": [],
+    "command": "npm run build && npm run verify"
+  },
+  "verdict": "PASS",
+  "gates": [
+    {
+      "gate": "static_analysis",
+      "required": true,
+      "verdict": "PASS",
+      "command": "npm run check",
+      "exitCode": 0,
+      "durationMs": 17711,
+      "reason": "Static analysis passed",
+      "evidencePath": null,
+      "stdoutPreview": "> rahim-shah-portfolio@1.0.0 check\n> astro check\n\n01:22:32 [types] Generated 152ms\n01:22:32 [check] Getting diagnostics for Astro files in C:\\Users\\rahim\\Desktop\\Portolio...\nResult (30 files): \n- 0 errors\n- 0 warnings\n- 0 hints",
+      "stderrPreview": ""
+    },
+    {
+      "gate": "automated_tests",
+      "required": true,
+      "verdict": "PASS",
+      "command": "npm run build && npm run verify",
+      "exitCode": 0,
+      "durationMs": 9845,
+      "reason": "Automated tests (scope=focused) passed",
+      "evidencePath": null,
+      "stdoutPreview": "01:22:49 [vite] ✓ built in 133ms\n01:22:49 [build] Rearranging server assets...\n\n generating static routes \n01:22:49   ├─ /index.html (+46ms) \n01:22:49 ✓ Completed in 82ms.\n\n01:22:49 [build] ✓ Completed in 1.48s.\n01:22:49 [build] 1 page(s) built in 1.80s\n01:22:49 [build] Complete!\n\n> rahim-shah-portfolio@1.0.0 verify\n> node scripts/verify-dist.mjs\n\nDist audit - C:\\Users\\rahim\\Desktop\\Portolio\\dist\n[PASS] 1. Required files exist\n[PASS] 2. No banned asset hosts in dist HTML/CSS/JS\n[PASS] 3. Local asset references resolve\n[PASS] 4. No external stylesheet, script or font assets\n[PASS] 5. Single h1 with expected text and html lang=en\n[PASS] 6. Image alt attributes and decorative glow\n[PASS] 7. Anchors, desktop nav, mobile header and back-to-top\n[PASS] 8. Project cards, testimonial count, plain labels and marquees\n[PASS] 9. Supplied links, target/rel, no dead href and no forms\n[PASS] 10. Copy invariants present verbatim\n[PASS] 11. Testimonials flags, names, positions and avatars\n[PASS] 12. Local Inter fonts, weight 350 usage and no Google Fonts hosts\n[PASS] 13. SEO metadata and effective origin\n\nPASS: dist audit passed (13/13 checks) - origin https://rahimshah.example",
+      "stderrPreview": ""
+    }
+  ],
+  "acCheckedOff": true,
+  "acSummary": {
+    "total": 5,
+    "checked": 5
+  },
+  "evidenceDir": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-10",
+  "reportJsonPath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-10/report.json",
+  "reportMdPath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-10/report.md",
+  "suggestedRetroCommand": null,
+  "safetyBoundaries": {
+    "autoPush": false,
+    "autoMerge": false,
+    "autoModifyGlobalStandards": false
+  }
+}

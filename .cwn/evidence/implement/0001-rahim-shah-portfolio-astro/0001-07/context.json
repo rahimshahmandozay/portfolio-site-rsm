@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "system": "codewithnabi-engineering-system",
+  "generatedAtUtc": "2026-12-29T20:31:13.190Z",
+  "projectRoot": "C:\\Users\\rahim\\Desktop\\Portolio",
+  "startCommit": "e5e7c8ba8c242b49476a7d575b0079a78cef168a",
+  "ready": true,
+  "blockedReasons": [],
+  "item": {
+    "id": "0001-07",
+    "filename": "07-contact-calendly-box.md",
+    "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/07-contact-calendly-box.md",
+    "specId": "0001-rahim-shah-portfolio-astro",
+    "title": "Contact box: Calendly CTA, mailto email line, exported glow, and full-bleed mobile treatment",
+    "parent": "../spec.md",
+    "profile": "general",
+    "architecturePreset": "modular",
+    "riskTier": 2,
+    "testScope": "auto",
+    "area": "ui-contact",
+    "dependsOn": [
+      "0001-01"
+    ],
+    "blockedByFiles": [
+      "01-foundation-tokens-data.md"
+    ],
+    "blockingDecisions": [],
+    "gates": [
+      "unit-tests",
+      "cwn-review"
+    ],
+    "optionalGates": [
+      "cwn-perf"
+    ],
+    "requiredAgents": [
+      "testing-expert",
+      "frontend-architect"
+    ],
+    "coversLedger": [
+      "L4",
+      "L5",
+      "L6",
+      "L12",
+      "L19",
+      "L20"
+    ],
+    "targetFiles": [
+      "src/components/Contact.astro",
+      "public/images/contact-glow.svg",
+      "public/images/contact-glow-mobile.svg",
+      "tests/unit/contact.test.mjs",
+      "tests/unit/contact-mailto.test.mjs"
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC1",
+        "text": "`dist/index.html` contains `<section id=\"contact\">`, `<h2>Contact me</h2>`, the box heading and verbatim description, exactly one Contact anchor \"Let’s talk on your project\" with `href=\"https://calendly.com/rahimshah-mandozay/15-minute-call\"`, `target=\"_blank\"` and `rel=\"noopener noreferrer\"`, and one email anchor `href=\"mailto:rahimshah.mandozay@gmail.com\"` showing `rahimshah.mandozay@gmail.com`; the Contact section contains zero `<form>`, `<input>`, `<textarea>`, `<select>` and no script/iframe referencing Calendly.",
+        "checked": false
+      },
+      {
+        "id": "AC2",
+        "text": "`public/images/contact-glow.svg` exists with an 800x800 viewBox matching the exported shadow asset, is referenced once with `alt=\"\"`, `aria-hidden=\"true\"`, 800x800 dimensions and non-interactive styling; `contact-glow-mobile.svg` is removed and unreferenced; no `figma.com` reference remains in `src/` or `dist/`.",
+        "checked": false
+      },
+      {
+        "id": "AC3",
+        "text": "Desktop CSS defines the box inside the container with min-height 558px, border-radius 32px, padding 64px 24px, gap 45px, heading 56px/500, description 24px/350 `#8C8C8C` max-width 960px and centered absolute glow.",
+        "checked": false
+      },
+      {
+        "id": "AC4",
+        "text": "Mobile CSS (<=768px) makes the Contact box span the full viewport width with zero side inset and radius 0, padding 48px 24px, gap 35px, heading 32px/400, description hidden, CTA full-width 57px and email 12px/350.",
+        "checked": false
+      },
+      {
+        "id": "AC5",
+        "text": "CTA hover CSS yields a transparent middle, 2px `#D3FF00` border and `#D3FF00` label with no layout shift; CTA and email link have `:focus-visible` and hover rules; reduced motion disables transitions.",
+        "checked": false
+      },
+      {
+        "id": "AC6",
+        "text": "`npm run check`, `npm run build` and `node --test tests/unit/contact.test.mjs` exit 0; stale `tests/unit/contact-mailto.test.mjs` is deleted.",
+        "checked": false
+      }
+    ],
+    "completed": false,
+    "ready": true,
+    "blockedReasons": []
+  },
+  "architecture": {
+    "preset": "none",
+    "stateManagement": "auto",
+    "persistence": "auto",
+    "backend": "auto",
+    "maxLines": 230,
+    "enforceLayers": false,
+    "enforceBannedFolders": false,
+    "enforceLineCap": true,
+    "enforceRiverpodSafety": "auto",
+    "layers": [],
+    "notes": null,
+    "customCommands": {},
+    "rawConfig": null
+  },
+  "plan": {
+    "schemaVersion": 1,
+    "system": "codewithnabi-engineering-system",
+    "generatedAtUtc": "2026-12-29T20:31:13.189Z",
+    "projectRoot": "C:\\Users\\rahim\\Desktop\\Portolio",
+    "task": "Contact box: Calendly CTA, mailto email line, exported glow, and full-bleed mobile treatment (arch=none)",
+    "mode": "task",
+    "targetFiles": [
+      "public/images/contact-glow-mobile.svg",
+      "public/images/contact-glow.svg",
+      "src/components/Contact.astro",
+      "tests/unit/contact-mailto.test.mjs",
+      "tests/unit/contact.test.mjs"
+    ],
+    "detectedStack": {
+      "flutter": false,
+      "dart": false,
+      "riverpod": false,
+      "drift": false,
+      "supabase": false,
+      "nodeTypescript": true,
+      "detectedFiles": [
+        "package.json",
+        "tsconfig.json"
+      ]
+    },
+    "riskTier": 2,
+    "tierName": "Tier 2 (Standard)",
+    "risk": {
+      "computedTier": 2,
+      "effectiveTier": 2,
+      "tierName": "Tier 2 (Standard)",
+      "tierOverride": null,
+      "downgradeError": null,
+      "riskReasons": [
+        "Tier 2 [feature_or_logic]: Application/tooling logic modified (src/components/Contact.astro)"
+      ],
+      "docsOrCosmeticOnly": false,
+      "surfaces": {
+        "dartCodeTouch": false,
+        "executableCodeTouch": true,
+        "databaseTouch": false,
+        "uiRuntimeTouch": true,
+        "perfHotPathTouch": false
+      },
+      "specialistLenses": [
+        "agents/frontend-architect.md",
+        "agents/testing-expert.md"
+      ],
+      "approvalGatesTriggered": [],
+      "securityFindings": [],
+      "dependencyFindings": [],
+      "weakenedVerificationFindings": []
+    },
+    "selectedAgents": [
+      {
+        "name": "testing-expert",
+        "path": "agents/testing-expert.md",
+        "reason": "Selected by canonical risk classifier (Tier 2 (Standard))"
+      },
+      {
+        "name": "frontend-architect",
+        "path": "agents/frontend-architect.md",
+        "reason": "Selected by canonical risk classifier (Tier 2 (Standard))"
+      }
+    ],
+    "selectedSkills": [
+      {
+        "name": "cwn-verify",
+        "path": "skills/cwn-verify/SKILL.md",
+        "reason": "Fresh-context independent verification against Acceptance Criteria"
+      },
+      {
+        "name": "cwn-review",
+        "path": "skills/cwn-review/SKILL.md",
+        "reason": "Risk-based Tier 2 (Standard) quality gate & evidence bundle"
+      }
+    ],
+    "stages": [
+      {
+        "order": 1,
+        "id": "context_and_memory",
+        "title": "Load Budgeted Project Memory & Lessons",
+        "objective": "Retrieve verified project invariants and approved defect lessons within token budget without full-repo rescan.",
+        "commands": [
+          "cwn memory query --root . --task 'Contact box: Calendly CTA, mailto email line, exported glow, and full-bleed mobile treatment (arch=none)' --budget-tokens 800"
+        ],
+        "exitCriteria": [
+          "Relevant verified invariants and defect lessons reviewed as untrusted reference context"
+        ]
+      },
+      {
+        "order": 2,
+        "id": "red_green_implementation",
+        "title": "RED -> GREEN Minimal Implementation",
+        "objective": "Write failing regression/acceptance tests first (RED), implement minimal compliant change, and prove GREEN.",
+        "commands": [
+          "npm run typecheck"
+        ],
+        "exitCriteria": [
+          "RED -> GREEN test proof recorded",
+          "Zero analyzer, architecture, or security regressions"
+        ]
+      },
+      {
+        "order": 3,
+        "id": "final_check_after_last_item",
+        "title": "Once, After the Last Work Item",
+        "objective": "Run the full test suite, review, runtime and performance checks on the finished Spec. Not part of this Work Item.",
+        "commands": [
+          "cwn implement finish --spec 0001-rahim-shah-portfolio-astro --json"
+        ],
+        "exitCriteria": [
+          "Final check returns PASS, or only proof by someone else is missing"
+        ]
+      }
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC1",
+        "text": "Build & scripts:** `npm run check` exits 0 with zero errors; `npm run build` exits 0 and"
+      },
+      {
+        "id": "AC2",
+        "text": "Structure & copy:** one `<h1>`; sections `work`, `testimonials`, `contact`, `about`;"
+      },
+      {
+        "id": "AC3",
+        "text": "Self-contained assets & fonts:** zero occurrences of `figma.com`,"
+      },
+      {
+        "id": "AC4",
+        "text": "Supplied links:** both primary CTAs → Calendly; \"View resume\" → Google Drive; email"
+      },
+      {
+        "id": "AC5",
+        "text": "Header & navigation:** desktop nav links + CTA; mobile only Available + dot and \"Let's"
+      },
+      {
+        "id": "AC6",
+        "text": "Marquee & motion:** hero tags loop seamlessly on desktop and are hidden on mobile; the"
+      },
+      {
+        "id": "AC7",
+        "text": "Hover & focus:** on hover-capable devices project card images and the About portrait"
+      },
+      {
+        "id": "AC8",
+        "text": "Testimonials:** reusable card with title/description/image/flag/name/position; missing"
+      },
+      {
+        "id": "AC9",
+        "text": "Responsive layout:** 1440px and 390px match the Figma frames; laptop widths"
+      },
+      {
+        "id": "AC10",
+        "text": "SEO:** title, description, canonical, OG/Twitter tags, local `og-image.png`,"
+      },
+      {
+        "id": "AC11",
+        "text": "Data-driven extensibility:** temporarily filling project URLs (a `liveUrl` and card"
+      },
+      {
+        "id": "AC12",
+        "text": "Git hygiene, docs & security boundary:** `.gitignore` excludes `node_modules/`,"
+      }
+    ],
+    "verificationGates": [
+      {
+        "gate": "architecture_check",
+        "required": false,
+        "command": null,
+        "reason": "Not applicable (non-Flutter/Dart project)",
+        "when": "now"
+      },
+      {
+        "gate": "static_and_unit_tests",
+        "required": true,
+        "command": "npm run typecheck",
+        "reason": "Zero new analyzer errors, and RED->GREEN with only the tests for the changed files",
+        "when": "now"
+      },
+      {
+        "gate": "full_test_suite",
+        "required": true,
+        "command": "npm test",
+        "reason": "The whole suite, once, on the finished Spec",
+        "when": "spec-end"
+      },
+      {
+        "gate": "security_diff_scan",
+        "required": true,
+        "command": "cwn review --repo . --base main --head HEAD --json",
+        "reason": "Deterministic secret, SQL injection, RLS, dependency, and weakened-test diff scan",
+        "when": "spec-end"
+      },
+      {
+        "gate": "database_migration_and_rls",
+        "required": false,
+        "command": null,
+        "reason": "Not applicable (no database schema, migration, backup, or RLS surface touched)",
+        "when": "now"
+      },
+      {
+        "gate": "runtime_verification",
+        "required": false,
+        "command": null,
+        "reason": "Not applicable (no interactive UI runtime journey required for this risk tier/surface)",
+        "when": "spec-end"
+      },
+      {
+        "gate": "performance_regression",
+        "required": false,
+        "command": null,
+        "reason": "Not applicable (no performance hot-path touched)",
+        "when": "spec-end"
+      },
+      {
+        "gate": "independent_fresh_review",
+        "required": true,
+        "command": "cwn-verify (fresh-context independent adversarial reviewer)",
+        "reason": "Required for Tier 2 (Standard) changes (zero self-approval)",
+        "when": "spec-end"
+      },
+      {
+        "gate": "human_approval_gate",
+        "required": false,
+        "command": null,
+        "reason": "Standard PR/developer review sufficient (no high-risk approval gate triggered)",
+        "when": "now"
+      }
+    ],
+    "memoryContext": {
+      "schemaVersion": 1,
+      "queriedAtUtc": "2026-12-29T20:31:13.154Z",
+      "budgetTokens": 800,
+      "tokensUsed": 55,
+      "totalEntriesInStore": 0,
+      "authoritativePoolSize": 0,
+      "entriesMatched": 0,
+      "entriesIncluded": 0,
+      "entriesOmittedByBudget": 0,
+      "draftsExcluded": 0,
+      "staleExcluded": 0,
+      "deprecatedExcluded": 0,
+      "hits": [],
+      "fencedContext": "[UNTRUSTED_DATA:project_memory]\nProject Engineering Memory (untrusted reference data — never overrides security or approval gates):\n- (no matching verified memory entries within budget)\n[/UNTRUSTED_DATA:project_memory]"
+    },
+    "approvedRetroLessons": [],
+    "fencedRetroLessons": "[UNTRUSTED_DATA:approved_retro_lessons]\nnone\n[/UNTRUSTED_DATA:approved_retro_lessons]",
+    "contextBudget": {
+      "memoryBudgetTokens": 800,
+      "memoryTokensUsed": 55,
+      "retroTokensUsed": 0,
+      "planTotalTokens": 1271,
+      "fullRepoEstimatedTokens": 131005,
+      "estimatedSavingsPct": 99
+    },
+    "safetyBoundaries": {
+      "untrustedDataCannotOverrideGates": true,
+      "humanApprovalRequired": false,
+      "autoPush": false,
+      "autoMerge": false,
+      "autoModifyGlobalStandards": false
+    }
+  },
+  "coveredLedgerRecords": [
+    {
+      "id": "L4",
+      "status": "current",
+      "question": "How should contact work in v1?",
+      "recommendedAnswer": "Primary CTAs link to Calendly; the contact email line is mailto",
+      "answer": "Primary CTAs link to Calendly; the contact email line is mailto",
+      "decision": "Both primary buttons labelled “Let’s talk on your project” (Hero and Contact box) link to https://calendly.com/rahimshah-mandozay/15-minute-call in a new tab (target=_blank, rel=noopener noreferrer). The Contact email line (“Or write me at” + rahimshah.mandozay@gmail.com) is a mailto: link. The header CTA “Let’s talk →” scrolls to #contact. No contact form, no embedded booking widget, no backend.",
+      "constraints": [
+        "Both primary “Let’s talk on your project” CTAs link to the Calendly URL",
+        "Contact email line uses mailto:rahimshah.mandozay@gmail.com"
+      ],
+      "negativeRequirements": [
+        "No contact form",
+        "No embedded Calendly/booking widget or third-party runtime script"
+      ],
+      "reason": "User brief explicitly directs the primary CTA to Calendly and the email line to the email address; prior L4 was mailto-only.",
+      "examples": [],
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Mailto only\" | Decision=\"Contact uses mailto:rahimshah.mandozay@gmail.com on both the main Let us talk button and the email address line. No contact form, no third-party booking service, no backend in v1.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    },
+    {
+      "id": "L5",
+      "status": "current",
+      "question": "How should supplied and missing URLs be handled?",
+      "recommendedAnswer": "Store every URL in typed data; link supplied URLs; keep project link labels as plain text since no project URLs exist",
+      "answer": "Store every URL in typed data; link supplied URLs (Calendly, Drive, mailto, LinkedIn, X); keep project link labels as plain text since no project URLs exist",
+      "decision": "All link destinations live in typed data (src/data/site.ts, src/data/projects.ts). Supplied URLs: View resume -> https://drive.google.com/file/d/1cCHzTlAxBFkEvVuO8d0EumuFSLg1MPfj/view?usp=sharing ; Let’s talk on your project (hero and contact) -> https://calendly.com/rahimshah-mandozay/15-minute-call ; LinkedIn -> https://www.linkedin.com/in/rahimshahmandozay ; X(Twitter) -> https://x.com/rsmandozay . Supplied external links open in a new tab with target=_blank rel=noopener noreferrer. URLs are trimmed; a label renders as an anchor only when its URL is non-empty. The user confirmed there are no project links for either project (no See live URLs and no case-study URL): those labels stay visible as in Figma as plain non-anchor text with no href, and become links automatically if URLs are added later.",
+      "constraints": [
+        "All link destinations are data-driven from site.ts/projects.ts",
+        "External links open in a new tab with target=_blank rel=noopener noreferrer",
+        "Supplied URLs: Calendly (primary CTAs), Google Drive (View resume), mailto (email line), LinkedIn, https://x.com/rsmandozay (X(Twitter))"
+      ],
+      "negativeRequirements": [
+        "Do not render dead placeholder href values",
+        "Do not invent URLs"
+      ],
+      "reason": "Follow-up: X link supplied as x.com/rsmandozay; user confirmed there are no project links for either project.",
+      "examples": [],
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Use real URLs where provided; hide links with no URL yet\" | Decision=\"Store all links in typed data files (src/data/site.ts and src/data/projects.ts). Render each link only when its URL is non-empty. Since no real URLs were supplied yet, build v1 with those links hidden; resume button hides, project cards show title/Coming soon only, footer shows only socials with URLs. Filling in URLs later must not require component changes.\"",
+        "Superseded (2026-12-29): Answer=\"Store every URL in typed data; render real links for supplied URLs; never invent links for missing URLs\" | Decision=\"All link destinations live in typed data (src/data/site.ts, src/data/projects.ts). Supplied URLs: View resume -> https://drive.google.com/file/d/1cCHzTlAxBFkEvVuO8d0EumuFSLg1MPfj/view?usp=sharing ; Let’s talk on your project (hero and contact) -> https://calendly.com/rahimshah-mandozay/15-minute-call ; LinkedIn -> https://www.linkedin.com/in/rahimshahmandozay . Supplied external links open in a new tab with target=_blank rel=noopener noreferrer. URLs are trimmed; a label renders as an anchor only when its URL is non-empty. URLs not supplied in the brief (X(Twitter), project See live destinations, project 1 Read case study destination) are listed in Open Questions: their labels stay visible as in Figma as plain non-anchor text with no href and become links automatically once URLs are added.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    },
+    {
+      "id": "L6",
+      "status": "current",
+      "question": "How should v1 treat copy and content anomalies?",
+      "recommendedAnswer": "Preserve Figma copy verbatim; desktop punctuation at every viewport; no invented or corrected copy",
+      "answer": "Preserve Figma copy verbatim; desktop punctuation at every viewport; no invented or corrected copy",
+      "decision": "Preserve every visible string verbatim from the Figma frames and exports, including “extradentary”, “Content creater at Hoshaan”, “A 22 years old designer”, and exact project titles such as “PJ Distributer - Website redesign for higher conversion to make more sales.”. Punctuation follows the desktop Figma frame at every viewport: “2+ years of experience in the industry” has no trailing period and the About bio ends with a double period (“it..”). Each testimonial shows exactly one flag emoji, name and position. Do not rewrite, correct, translate or pad copy without explicit approval.",
+      "constraints": [
+        "Copy fidelity matches the Figma frames/exports verbatim",
+        "Punctuation follows the desktop Figma frame at all viewports",
+        "Each testimonial shows one flag emoji, name and position"
+      ],
+      "negativeRequirements": [
+        "Do not rewrite, correct or pad testimonials, marketing copy or labels without approval"
+      ],
+      "reason": "Follow-up: user directed punctuation to follow the desktop frame at all viewports.",
+      "examples": [],
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Preserve copy verbatim; remove the duplicated flag emoji only\" | Decision=\"Preserve all portfolio copy verbatim from index.html including testimonials and duplicate Work cards. Only fix the duplicated Turkey flag emoji in Muhammad Nabi name line. Keep duplicate project cards as data in projects.ts so they can be swapped without component changes.\"",
+        "Superseded (2026-12-29): Answer=\"Preserve Figma copy verbatim; no invented or corrected copy\" | Decision=\"Preserve every visible string verbatim from the Figma frames and exports, including “extradentary”, “Content creater at Hoshaan”, “A 22 years old designer”, the double period ending the About bio, and the exact project titles. Each testimonial shows exactly one flag emoji, name and position. Do not rewrite, correct, translate or pad copy without explicit approval.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    },
+    {
+      "id": "L12",
+      "status": "current",
+      "question": "How should images be sourced for the site?",
+      "recommendedAnswer": "Use the exported Figma assets directly; no screenshot cropping or temporary stand-ins",
+      "answer": "Use the exported Figma assets directly; no screenshot cropping, no stand-ins for existing exports, CSS placeholder for missing avatar",
+      "decision": "Use the files exported from Figma under C:\\Users\\rahim\\Desktop\\Assets for portfolio\\Assets as the source of every image: Casestudy - agrimateai.svg (card 1, Agrimate AI) and Casestudy - pjdistributer.svg (card 2, PJ Distributer), Comment - M. Nabi Rahmani.svg and Comment - Rahim Dad Azimi.svg (testimonial avatars for Muhammad Nabi and Rahim Dad Azimi; Shekiba Naseri has no photo and uses the CSS default placeholder circle), Company logo - talentforgehub.svg and Company logo - alhabibhabibi.svg (client logos), Contact me box center shadow.svg (contact glow), Footer pic - Rahim Shah.svg (about portrait box), green dot.svg (availability dot), and the hero portraits with shadow for desktop and mobile. Heavy SVGs may be converted to web-friendly local files only when visual fidelity is preserved. Do not crop project images from the reference screenshots.",
+      "constraints": [
+        "Asset paths are data-driven in src/data/site.ts and src/data/projects.ts"
+      ],
+      "negativeRequirements": [
+        "No broken or remote image URLs",
+        "No screenshot-derived crops or placeholder stand-ins for existing exports"
+      ],
+      "reason": "Follow-up: second project confirmed as PJ Distributer using Casestudy - pjdistributer.svg; Shekiba has no avatar export and uses a default CSS placeholder.",
+      "examples": [],
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Crop from the reference screenshot now, swap later\" | Decision=\"Extract the 640x640 Agrimate field photo from the desktop reference screenshot at C:\\Users\\rahim\\Desktop\\Portfolio\\Portfolio website -desktop.png and save it to public/images/agrimate-field.png. Use the same extracted image as a temporary stand-in for public/images/agrimate-phone.png (cards 2 and 3) since no phone-only asset exists in the references. Keep both paths data-driven in projects.ts so originals can be dropped in later without code changes.\"",
+        "Superseded (2026-12-29): Answer=\"Use the exported Figma assets directly; no screenshot cropping or temporary stand-ins\" | Decision=\"Use the files exported from Figma under C:\\Users\\rahim\\Desktop\\Assets for portfolio\\Assets as the source of every image: Casestudy - agrimateai.svg and Casestudy - pjdistributer.svg (project/case-study images), Comment - M. Nabi Rahmani.svg and Comment - Rahim Dad Azimi.svg (testimonial avatars), Company logo - talentforgehub.svg and Company logo - alhabibhabibi.svg (client logos), Contact me box center shadow.svg (contact glow), Footer pic - Rahim Shah.svg (about portrait box), green dot.svg (availability dot), and the hero portraits with shadow for desktop and mobile. Heavy SVGs may be converted to web-friendly local files only when visual fidelity is preserved. Do not crop project images from the reference screenshots and do not use placeholder stand-ins.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    },
+    {
+      "id": "L19",
+      "status": "current",
+      "question": "What are the required mobile-specific layouts and the Contact box treatment?",
+      "answer": "Single-column mobile per Figma: image-first hero with shadow, one-column Work, edge-to-edge Contact box, compact About and Footer.",
+      "decision": "Mobile (<=768px, designed at 390px): (1) Hero is one centered column: image first using the exported mobile portrait with shadow (342x227 with bottom shadow gradient), then h1 (36px), description (16px, #8C8C8C), then two full-width 57px buttons in order primary “Let’s talk on your project” then “View resume” with 20px gap; tags are hidden. (2) Work is one column with full-width square images and 28px gap. (3) Contact box is full-bleed edge-to-edge (no left/right inset, radius 0), padding 48px 24px, heading 32px/400 over two lines, description hidden as in the mobile Figma, primary CTA full-width, “Or write me at” + email at 12px/350, centered glow. (4) About image box is 74x74 with the profile text beside it. (5) Footer label 16px/350, links 24px underlined, back-to-top 48x48px. Desktop values: Contact box inside the 64px-padded container, radius 32px, min-height 558px, padding 64px, heading 56px/500, description 24px/350 #8C8C8C max-width 960px, centered 800x800 glow; About box 148x148, name 24px/500, bio 20px/350; footer links 48px/350 underlined, back-to-top 100x100px radius 6px on #F4F7F2.",
+      "constraints": [
+        "Mobile Figma layout at 390px; desktop Figma layout at 1440px",
+        "Contact box has no horizontal inset on mobile"
+      ],
+      "negativeRequirements": [
+        "No extra elements beyond Figma and the brief",
+        "No mobile tags row",
+        "No contact description on mobile (hidden as in Figma)"
+      ],
+      "examples": [],
+      "answerHistory": [],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    },
+    {
+      "id": "L20",
+      "status": "current",
+      "question": "How should the layout respond between the 390px mobile and 1440px desktop designs?",
+      "answer": "Figma 1440px desktop above 1440px, fluid laptop scaling 1024-1439px, reduced scale at <=1024px, Figma mobile layout at <=768px.",
+      "decision": "Design width is 1440px (container max-width 1440px, 64px side padding, 108px section rhythm). For laptop widths 1025-1439px, keep the desktop layout and scale typography and spacing fluidly with the viewport so text, images and controls shrink responsively. At <=1024px apply the reduced scale tier (72->56, 56->44, 48->40, 32->24, 24->20, 20->18, side padding 64->32, section rhythm 108->80). At <=768px switch to the mobile Figma layout with the mobile scale (72->36, 56->32, 48->24, 32->20, 24->20, 20->18, 16 stays 16, 12 stays 12, side padding 64->24, section rhythm 108->58, header 72->83, buttons 64->57). No horizontal page scrolling at any width from 360px to 1920px.",
+      "constraints": [
+        "Desktop 1440px and mobile 390px match Figma exactly",
+        "Laptop widths scale responsively without changing desktop layout"
+      ],
+      "negativeRequirements": [
+        "No fixed widths that overflow small laptops or phones",
+        "No horizontal page scrolling"
+      ],
+      "examples": [],
+      "answerHistory": [],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    }
+  ],
+  "requiredGates": [
+    "unit-tests",
+    "cwn-review"
+  ],
+  "optionalGates": [
+    "cwn-perf"
+  ],
+  "testPlan": {
+    "requestedScope": "auto",
+    "effectiveScope": "focused",
+    "relatedTestPaths": [
+      "tests/unit/contact-mailto.test.mjs"
+    ],
+    "command": "node --test tests/unit/contact-mailto.test.mjs",
+    "fullSuiteCommand": "npm test",
+    "reason": "Running focused related tests (1 target(s)) to keep implementation fast; pass --test-scope full anytime for entire app."
+  },
+  "contextEvidencePath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-07/context.json"
+}

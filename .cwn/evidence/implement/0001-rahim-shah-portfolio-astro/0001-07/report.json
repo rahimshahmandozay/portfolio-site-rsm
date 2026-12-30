@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "system": "codewithnabi-engineering-system",
+  "generatedAtUtc": "2026-12-29T20:35:08.481Z",
+  "projectRoot": "C:\\Users\\rahim\\Desktop\\Portolio",
+  "specId": "0001-rahim-shah-portfolio-astro",
+  "itemId": "0001-07",
+  "itemRelPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/07-contact-calendly-box.md",
+  "profile": "general",
+  "architecturePreset": "modular",
+  "riskTier": 2,
+  "testScope": {
+    "requestedScope": "focused",
+    "effectiveScope": "focused",
+    "relatedTestPaths": [
+      "tests/unit/contact.test.mjs"
+    ],
+    "command": "node --test tests/unit/contact.test.mjs"
+  },
+  "verdict": "PASS",
+  "gates": [
+    {
+      "gate": "static_analysis",
+      "required": true,
+      "verdict": "PASS",
+      "command": "npm run check",
+      "exitCode": 0,
+      "durationMs": 45109,
+      "reason": "Static analysis passed",
+      "evidencePath": null,
+      "stdoutPreview": "> rahim-shah-portfolio@1.0.0 check\n> astro check\n\n01:04:45 [types] Generated 366ms\n01:04:45 [check] Getting diagnostics for Astro files in C:\\Users\\rahim\\Desktop\\Portolio...\nResult (30 files): \n- 0 errors\n- 0 warnings\n- 0 hints",
+      "stderrPreview": ""
+    },
+    {
+      "gate": "automated_tests",
+      "required": true,
+      "verdict": "PASS",
+      "command": "node --test tests/unit/contact.test.mjs",
+      "exitCode": 0,
+      "durationMs": 1535,
+      "reason": "Automated tests (scope=focused) passed",
+      "evidencePath": null,
+      "stdoutPreview": "✔ AC1: contact section renders Calendly CTA, mailto line, verbatim copy and no form or booking embed (41.1661ms)\n✔ AC2: exported 800x800 glow, single decorative img, no mobile glow and no figma.com references (301.1602ms)\n✔ AC3: desktop CSS matches Figma box sizing, typography and centered absolute glow (14.8761ms)\n✔ AC4: <=768px contact box is full-bleed with mobile typography and hidden description (8.4081ms)\n✔ AC5: shared CTA hover is no-shift, email/CTA have hover and focus-visible, reduced motion disables transitions (11.7445ms)\n✔ AC6: stale contact-mailto test is deleted and Contact is wired with data-driven values (1.6762ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 870.8414",
+      "stderrPreview": ""
+    }
+  ],
+  "acCheckedOff": true,
+  "acSummary": {
+    "total": 6,
+    "checked": 6
+  },
+  "evidenceDir": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-07",
+  "reportJsonPath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-07/report.json",
+  "reportMdPath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-07/report.md",
+  "suggestedRetroCommand": null,
+  "safetyBoundaries": {
+    "autoPush": false,
+    "autoMerge": false,
+    "autoModifyGlobalStandards": false
+  }
+}

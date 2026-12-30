@@ -8,8 +8,8 @@ stack:
   - Astro (static output, no UI framework)
   - TypeScript (strict)
   - Vanilla CSS (design tokens + component styles)
-  - Vanilla JS (mobile menu only)
-  - "@fontsource/inter"
+  - Vanilla JS (pinned-header state only)
+  - "@fontsource-variable/inter"
   - "@playwright/test"
   - Node.js >= 20.3 (verified locally on Node 24.11.1)
 risk_tier: 3
@@ -27,191 +27,385 @@ cwn_schema: 1
 
 ## Problem
 
-Rahim Shah's portfolio currently exists only as a single Figma-exported `index.html` at the repo root. It has
-inline CSS, a small inline menu script, **hotlinked `figma.com/api/mcp/asset/...` images and icons**, a runtime
-`fonts.googleapis.com` request, placeholder `#` links, and references to `images/agrimate-field.png` and
-`images/agrimate-phone.png` that **do not exist** in the repository. It cannot be maintained or deployed as-is.
+Rahim Shah's portfolio is a single-page Astro site whose visual truth is a Figma file,
+"Rahim Shah's background":
 
-The real design references are two exported PNGs outside the repo:
+- Desktop frame (1440px design width): `https://www.figma.com/design/fjjyeQH8c0dnRssFp5HNsS/Rahim-Shah-s-background?node-id=513-2`
+- Mobile frame: `https://www.figma.com/design/fjjyeQH8c0dnRssFp5HNsS/Rahim-Shah-s-background?node-id=513-3138`
+- Latest exported reference PNGs (2026-12-29 replacements): `C:\Users\rahim\Desktop\Assets for portfolio\Assets\Portfolio website -desktop.png` (1476×3977, i.e. a 1440px frame with 18px side gutters) and `C:\Users\rahim\Desktop\Assets for portfolio\Assets\Portfolio website -mobile.png` (390×3334). Earlier exports (`Portfolio website -desktop.png` / `Mobile responsive.png` in the parent folder) are superseded.
+- Exported assets: `C:\Users\rahim\Desktop\Assets for portfolio\Assets\*.svg`.
 
-- `C:\Users\rahim\Desktop\Portfolio\Portfolio website -desktop.png` (1476×4089)
-- `C:\Users\rahim\Desktop\Portfolio\Mobile responsive.png` (390×3384)
+The repository currently contains a first Astro implementation (components, tests, scripts) and an
+earlier specification that were derived from a legacy root `index.html` export. That earlier pass
+drifted from the Figma design and the brief in material ways: it rendered 4 duplicate project cards
+instead of 2, hid the resume/project/social links instead of using the supplied URLs, sent the
+"Let's talk on your project" buttons to `mailto:` instead of Calendly, added a hamburger menu that
+does not exist in the mobile Figma, omitted the moving tag/logo marquees, omitted the nav that
+pins itself in white at "My recent showcase", and omitted the specified hover behaviors. The
+latest Figma exports and follow-up answers resolve the remaining content questions: the second
+project is PJ Distributer with the `Casestudy - pjdistributer.svg` image, Shekiba Naseri has no
+photo and uses a default avatar placeholder, the X(Twitter) link is `https://x.com/rsmandozay`,
+there are no project links for either project, button hover borders use each button's own fill
+color, and punctuation follows the desktop copy at all viewports. [L1] [L4] [L5] [L6] [L9] [L11]
+[L12] [L14] [L15] [L16] [L17] [L18]
 
-The goal is to rebuild the portfolio as a clean, static Astro site with local assets, self-hosted Inter,
-data-driven content/links, and local automated verification, while preserving the design and the behavior of
-`index.html` where the two references disagree. [L1] [L2] [L3] [L11]
+The goal is to have a single, unambiguous, testable specification that matches the Figma frames,
+the exported assets and the user's brief exactly, with no invented content or styling. [L6] [L11]
 
 ## Proposed Outcome
 
-- `npm run check`, `npm run build`, `npm run verify`, and `npm run test:e2e` all pass locally with zero errors. [L8]
-- `dist/` is a self-contained static site: `dist/index.html` plus local `/images/*`, bundled local Inter font
-  files, `favicon.svg`, `og-image.png`, and `robots.txt`. Zero requests to `figma.com` or Google Fonts at runtime. [L3] [L7]
-- The single page renders all seven sections (Header/Hero, Client logos, Work, Testimonials, Contact, About,
-  Footer) matching the visual styling of the reference PNGs, with the resolved content/behavior of `index.html`. [L1] [L11]
-- With the launch data (all optional URLs empty), hidden elements collapse cleanly with no dead `#` links and no
-  invented labels; filling in URLs in `src/data/*.ts` makes them appear with no `.astro` edits. [L5] [L14]
-- Basic SEO metadata is emitted with `SITE_URL`-based canonical/Open Graph URLs (default placeholder
-  `https://rahimshah.example`). [L10] [L13]
+- A single static Astro page whose desktop (1440px) and mobile (390px) renderings match the Figma
+  frames: Header, Hero with shadow-backed portrait, moving tag row (desktop), non-section
+  "Worked with →" logo marquee, Work showcase (2 project cards), Testimonials (3 cards), Contact
+  box, About, and Footer. [L1] [L11]
+- Laptop widths below 1440px scale the Figma desktop layout responsively; at ≤768px the page
+  switches to the Figma mobile layout. No horizontal page scroll from 360px to 1920px. [L19] [L20]
+- Header sits in flow (dark) over the hero, then pins to the top in white from the moment
+  "My recent showcase" reaches the top zone, on both desktop and mobile; the mobile header has no
+  nav links and no hamburger. [L15]
+- The supplied URLs are live: both "Let's talk on your project" primary buttons → Calendly,
+  "View resume" → Google Drive, the contact email line → `mailto:`, LinkedIn → the LinkedIn
+  profile, X(Twitter) → `https://x.com/rsmandozay`. There are no project links for either
+  project, so "See live" (both cards) and "Read case study →" (card 1) stay visible per Figma as
+  plain text with no `href`, never `href="#"`. [L4] [L5] [L14]
+- Brief-specified motion and hover behavior works and respects `prefers-reduced-motion`:
+  seamless tag/logo marquees, project-card and About-portrait hover scale, and buttons that turn
+  transparent with a 2px border in their own fill color on hover (primary `#D3FF00`, View resume
+  `#1F1F1F`). [L9] [L16] [L17]
+- Shekiba Naseri's testimonial renders the default 56px `#F4F7F2` placeholder circle because no
+  photo exists; Muhammad Nabi and Rahim Dad Azimi use their exported Figma avatars. [L12] [L18]
+- `npm run check`, `npm run build`, `npm run verify` and `npm run test:e2e` all pass locally, and
+  the built `dist/` is self-contained with local assets, self-hosted Inter (350/400/500) and SEO
+  metadata. [L3] [L8] [L10] [L13]
 
 ## User Stories
 
-1. As a visitor, I see a fast, self-contained single-page portfolio (hero, client logos, work, testimonials,
-   contact, about, footer) that looks like the Figma design on desktop, tablet, and mobile. [L1] [L11]
-2. As a mobile visitor, I can open the section menu, jump to a section, close it with Escape (focus returns to
-   the toggle), and never encounter horizontal scrolling. [L8] [L9] [L11]
-3. As a visitor, I can contact Rahim through the `mailto:` CTA button or the email address line. [L4]
-4. As Rahim, I can edit copy, links, projects, testimonials, and images by editing typed files in `src/data/`
-   and dropping files into `public/images/` — without touching `.astro` components. [L2] [L5] [L12] [L14]
-5. As Rahim, I can deploy the static `dist/` folder to any static host and set one `SITE_URL` environment
-   variable to make canonical/social URLs correct. [L7] [L10] [L13]
-6. As a reviewer, I can run local scripts that prove the build is clean (no remote assets, valid local assets,
-   correct structure, link visibility, responsive behavior) and inspect saved screenshots. [L8]
+1. As a visitor, I see a single-page portfolio that matches the Figma desktop and mobile frames
+   and stays responsive on smaller laptop screens. [L1] [L11] [L20]
+2. As a visitor, I can book a 15-minute call through Calendly from either primary button, open
+   Rahim's resume in Google Drive, email him from the contact email line, and visit his LinkedIn
+   and X(Twitter) profiles. [L4] [L5]
+3. As a visitor, I see the tag row and client logos moving horizontally, the header turning white
+   and pinning once I reach "My recent showcase", cards and the About portrait scaling slightly on
+   hover, buttons outlining with a 2px border in their own fill color on hover, a neutral default
+   avatar for testimonials without a photo, and testimonials paging horizontally on mobile with no
+   visible scrollbar. [L9] [L15] [L16] [L17] [L18]
+4. As Rahim, I can change links, project entries, testimonials and logos by editing typed files in
+   `src/data/`; adding more project objects stacks them in new rows, and filling a missing URL
+   turns the matching label into a link without touching `.astro` components. [L1] [L2] [L5] [L14]
+5. As Rahim, I can deploy the static `dist/` folder to any host and set `SITE_URL` to fix
+   canonical and social URLs. [L7] [L13]
+6. As a reviewer, I can run local commands that prove the build has no remote dependencies, has
+   the correct links, structure, copy and responsive behavior, and saves reference screenshots. [L8]
 
 ## Requirements
 
 ### Functional Requirements
 
-1. **Single-page scope** — v1 is one landing page composed of Hero + client logo strip, Work grid (4 project
-   cards), Testimonials (3 cards), Contact, About, and Footer, plus the header/nav. No additional pages. [L1]
-2. **Static component architecture** — Astro static output (`output: 'static'`), no React/Vue/Svelte or other UI
-   framework. Layout `src/layouts/BaseLayout.astro`; one `.astro` component per section in `src/components/`
-   (Header, Hero, ClientLogos, Work, Testimonials, Contact, About, Footer; small presentational sub-components
-   such as Button/ProjectCard are allowed); `src/pages/index.astro` composes the sections; typed content data
-   in `src/data/`; design tokens and global CSS in `src/styles/`. Mobile menu behavior is vanilla JS. [L2]
-3. **Local assets and fonts** — Download every Figma-hosted image/icon into `public/images/` (heavy photos may
-   be converted to WebP where visual fidelity holds) and self-host Inter (weights 300/400/500/700, e.g. via
-   `@fontsource/inter`). The built site must have **zero runtime dependency** on `figma.com` or Google Fonts. [L3]
-4. **Contact is mailto-only** — Both the main contact CTA button and the email address line use
-   `mailto:rahimshah.mandozay@gmail.com`. No contact form, no booking service, no third-party script. [L4]
-5. **Data-driven links** — All optional links live in typed data (`src/data/site.ts`, `src/data/projects.ts`).
-   A link renders only when its URL is a non-empty string after trimming; empty URLs render nothing. v1 ships
-   with all optional URLs empty (except the `mailto:` contact address and internal `#` anchors), so resume,
-   live-project, case-study, LinkedIn and X links are hidden. Adding a URL later must not require component
-   changes. Do not render dead placeholder `href` values. [L5]
-6. **Copy fidelity** — All visible copy is preserved verbatim from `index.html` (including "extradentary",
-   "Content creater at Hoshaan", testimonial wording, and duplicate project entries). The **only** copy/markup
-   fix is removing the duplicated 🇹🇷 flag in Muhammad Nabi's name line, leaving exactly one flag per
-   testimonial name. Testimonials and marketing copy must not be rewritten without approval. [L6] [L11]
-7. **Host-agnostic static output + git** — `npm run build` emits `dist/` with no host-specific adapter or deploy
-   config. Initialize a git repository (`main`) with `.gitignore` covering `node_modules/`, `dist/`, `.astro/`
-   (plus local test output and `.env`). [L7]
-8. **Verification scripts** — Provide `npm run check` (`astro check`), `npm run build`, `npm run verify` (Node
-   dist audit, zero extra runtime dependencies), and `npm run test:e2e` (Playwright smoke at 1440, 1024, 390
-   widths). All run locally through npm scripts with no CI dependency. [L8]
-9. **Interactions and motion** — Preserve existing interactions: smooth scrolling, mobile menu open/close
-   animation, menu closes on link click and on Escape with focus returned to the toggle, and
-   `prefers-reduced-motion: reduce` disables transitions and smooth scrolling. Add only unobtrusive
-   hover/focus-visible feedback on links, buttons, and cards. No scroll-reveal animations and no animation
-   libraries. [L9]
-10. **SEO basics** — Emit `<title>`, `<meta name="description">`, canonical link from `SITE_URL`, Open Graph
-    (`og:type`, `og:title`, `og:description`, `og:url`, `og:image`) and Twitter card tags using a local
-    `public/og-image.png` (composed from the hero photo and brand colors), `lang="en"`, a local
-    `public/robots.txt` allowing crawling, and a local SVG "R" monogram favicon (`public/favicon.svg`, colors
-    `#141414` and `#d3ff00`). No sitemap package. [L10]
-11. **Reference precedence** — The two PNGs in `C:\Users\rahim\Desktop\Portfolio` are the **visual styling
-    reference** (colors, typography, spacing, visual treatment per section). `index.html` is authoritative for
-    **content and behavior**: 4 Work cards in the 2-column grid, mobile hamburger menu with section links at
-    the `max-width: 1024px` tier, emoji flags in testimonials (minus the duplicate in L6), and the existing
-    1024px and 768px breakpoint tiers. [L11]
-12. **Project images** — Extract the 640×640 Agrimate field photo from the desktop reference PNG into
-    `public/images/agrimate-field.png` (cards 1 and 4) and use the same extracted image as the temporary
-    stand-in for `public/images/agrimate-phone.png` (cards 2 and 3). Both paths stay data-driven in
-    `projects.ts` so originals can replace them with no code changes. No broken or remote project image URLs. [L12]
-13. **`SITE_URL` default** — No production domain exists yet. `astro.config.mjs` sets `site` from the
-    `SITE_URL` environment variable, falling back to the reserved placeholder `https://rahimshah.example`.
-    Document the override in `.env.example` and `README.md`. Canonical and Open Graph URLs are **always**
-    emitted from the effective site origin; setting `SITE_URL` at deploy time updates them with no code
-    change. [L10] [L13]
-14. **Empty-link collapse** — When a URL is empty, its element is omitted cleanly: hero shows only the yellow
-    "Let's talk on your project" CTA (no "View resume"); Work cards 1 and 4 show image + title only; cards 2
-    and 3 show the grey "Coming soon" note; the footer hides the entire "Follow me on" block and shows only
-    the right-aligned back-to-top button. Do not invent "Coming soon" labels on cards 1 and 4. Adding URLs in
-    `site.ts`/`projects.ts` makes each element reappear and reflow naturally. [L5] [L14]
+1. **Single-page scope.** One page: Header, Hero, non-section client-logo strip, Work,
+   Testimonials, Contact, About, Footer. Four navigation anchors: Work (`#work`), Testimonials
+   (`#testimonials`), Contact (`#contact`), About (`#about`). Five sections: Home/hero, Work,
+   Testimonials, Contact, About; the logo strip and footer are not sections. Launch data has
+   exactly 2 project cards and 3 testimonial cards. More projects append as additional rows
+   (vertical growth); they do not change the card component. [L1] [L11]
+2. **Figma is the sole design source of truth.** Layout, colors, typography, spacing, imagery and
+   copy come only from the Figma frames and their exported assets/PNGs; behavior described in the
+   brief governs where a static frame cannot show it (sticky header, hover, marquee, link targets,
+   responsive scaling). The legacy root `index.html` is not authoritative. Nothing is added that is
+   not in Figma or the brief. [L6] [L11]
+3. **Static Astro architecture.** Astro static output, no UI framework or islands. One `.astro`
+   component per section/reusable card under `src/components/`; `src/pages/index.astro` composes
+   them; content lives in typed modules under `src/data/`; design tokens/global CSS live under
+   `src/styles/`. Marquees are CSS animations; only the pinned-header state uses a small vanilla
+   JS script. No hamburger menu or mobile menu state. [L2] [L15]
+4. **Local assets and fonts.** Every image/icon is a local file derived from the Figma exports
+   under `public/images/`. Inter is self-hosted for weights 350 (light), 400 (regular) and 500
+   (medium) — e.g. `@fontsource-variable/inter` so 350 renders exactly. Zero runtime requests to
+   `figma.com`, Google Fonts or any other third-party host. [L3] [L12]
+5. **Header and navigation.** See "Header behavior" and "Content Inventory → Header / Nav".
+   Desktop shows Available + green dot, the four nav links, and "Let's talk →"; mobile shows only
+   Available + green dot on the left and "Let's talk →" on the right. Initially the header is in
+   normal flow over the dark hero and scrolls away; when the top of `#work` reaches the header's
+   pinned zone at the top of the viewport, the header becomes fixed to the top with a white
+   background and dark text, and returns to its in-flow dark state when scrolling back above
+   `#work`. No layout shift at pin/unpin; anchor targets offset by the header height. [L9] [L15]
+6. **Hero.** Left column desktop: moving tag pills, `h1`, description, "View resume" and primary
+   "Let's talk on your project". Right: portrait with shadow background from the exported desktop
+   asset. Primary button → Calendly; "View resume" → Google Drive; both external links open in a
+   new tab with `rel="noopener noreferrer"`. Mobile: one centered column with the exported mobile
+   with-shadow portrait on top, then headline, description, then the two full-width buttons in the
+   order primary "Let's talk on your project" followed by "View resume"; tags hidden. [L4] [L5]
+   [L12] [L17] [L19]
+7. **Client logo strip.** "Worked with →" stays fixed at the left while the exported Talent Forge
+   and Al Habib Habibi logos loop horizontally. Label hidden on mobile as in the mobile Figma. The
+   strip is not a section. [L12] [L17]
+8. **Work showcase.** Reusable `ProjectCard` with two types. Both types show "See live" and the
+   title and image. Type `case-study` shows "Read case study →"; type `coming-soon` shows static
+   grey text "Coming soon" instead. Desktop: 2-column grid with full-width square card images;
+   mobile: 1 column. Launch data follows the latest Figma desktop export:
+
+   | # | id | Image | Title | Type | Links |
+   |---|---|---|---|---|---|
+   | 1 | `agrimate-ai` | `Casestudy - agrimateai.svg` → `/images/work-agrimate-ai.*` | Agrimate AI - AI-powered mobile app to manage crops easier and specific. | `case-study` | "See live" and "Read case study →" labels, both plain text (no URLs) |
+   | 2 | `pj-distributer` | `Casestudy - pjdistributer.svg` → `/images/work-pj-distributer.*` | PJ Distributer - Website redesign for higher conversion to make more sales. | `coming-soon` | "See live" plain text (no URL) + static grey "Coming soon" |
+
+   There are no project links for either project: every project link label renders as
+   non-interactive plain text (`<span>`, no `href`) and activates as an external anchor only if a
+   URL is added to data later. [L1] [L5] [L6] [L12] [L14] [L18] [L19]
+9. **Testimonials.** Reusable `TestimonialCard` receiving `{ title, description, image, imageAlt,
+   flag, name, position }`; three entries exactly as in Figma. `image` is optional: when it is
+   empty the card renders a default 56px circular `#F4F7F2` placeholder (`data-avatar-placeholder`,
+   no `<img>`, `aria-hidden="true"`), which is the launch state for Shekiba Naseri. Desktop: three
+   equal columns. Mobile: one horizontally scrollable snap strip (one card per snap, next card
+   peeking) with the scrollbar hidden; no page-level horizontal overflow. [L12] [L18] [L19]
+10. **Contact box.** Section heading "Contact me", then a `#141414` rounded box containing the
+    title "A simple way is to book a call", the description, the primary "Let's talk on your
+    project" button → Calendly, and "Or write me at" + the email address as a `mailto:` link;
+    centered white glow from the exported "Contact me box center shadow" asset. On mobile the box
+    is full-bleed (no left/right inset, square corners), the description is hidden as in Figma,
+    and the CTA is full-width. [L4] [L5] [L12] [L19]
+11. **About.** "More about me", "2+ years of experience in the industry" (no trailing period),
+    the exported About portrait box (`#F4F7F2`, rounded 16px), "A 22 years old designer", and the
+    bio verbatim ending in a double period ("it.."). The About portrait scales slightly on hover.
+    [L6] [L12] [L16] [L19]
+12. **Footer.** "Follow me on" with underlined black "LinkedIn" (→
+    `https://www.linkedin.com/in/rahimshahmandozay`) and "X(Twitter)" (→
+    `https://x.com/rsmandozay`), both external links opening in a new tab with
+    `rel="noopener noreferrer"`; back-to-top box with the up-arrow icon linking to `#top`; same
+    top spacing as sections. [L5] [L19]
+13. **Link policy.** All URLs live in typed data and are trimmed. Supplied external links are
+    anchors with `target="_blank" rel="noopener noreferrer"`. A missing URL never produces
+    `href="#"` or an invented destination; the label remains visible as non-interactive plain
+    text and becomes a link automatically once its URL is filled. There are currently no project
+    URLs for either project, so all project link labels are plain text. "Coming soon" is always
+    static text. [L5] [L14]
+14. **Hover, focus and motion.** On hover-capable devices: the primary buttons ("Let's talk on
+    your project") turn their middle transparent with a 2px solid `#D3FF00` border and `#D3FF00`
+    label (border = fill color `#D3FF00`); "View resume" turns its middle transparent with a 2px
+    solid `#1F1F1F` border (border = its fill color `#1F1F1F`) and white `#FFFFFF` label; no
+    layout shift in either case. Project card images and the About portrait scale slightly. All
+    interactive elements have `:focus-visible` outlines. Anchor scrolling is smooth with header
+    offset. Under `prefers-reduced-motion: reduce`, marquees stop and transitions/smooth scroll
+    are disabled. [L9] [L16]
+15. **Copy fidelity.** Every visible string matches the Figma frames verbatim, including
+    "extradentary", "Content creater at Hoshaan", "A 22 years old designer", "PJ Distributer -
+    Website redesign for higher conversion to make more sales." (spelling "Distributer" as in
+    Figma), and the double period at the end of the About bio. Punctuation follows the desktop
+    Figma frame at every viewport: "2+ years of experience in the industry" has no trailing period
+    and the bio ends "it..". Each testimonial shows one flag emoji, name and position. [L6] [L11]
+16. **Responsive scaling.** Desktop frame is 1440px. Laptop widths 1025–1439px keep the desktop
+    layout and scale type/spacing fluidly; ≤1024px applies the reduced scale tier; ≤768px switches
+    to the mobile Figma layout and scale. No horizontal page overflow from 360px to 1920px. [L19]
+    [L20]
+17. **SEO basics.** `<title>`, meta description, canonical from `SITE_URL`, Open Graph and
+    Twitter card tags, local `public/og-image.png` (1200×630 composed from the hero portrait and
+    brand colors), `lang="en"`, `public/robots.txt`, and a local `public/favicon.svg` "R" monogram
+    in `#141414`/`#D3FF00`. No sitemap package. [L10] [L13]
+18. **Verification scripts.** `npm run check` (`astro check`), `npm run build`, `npm run verify`
+    (Node-only `scripts/verify-dist.mjs`) and `npm run test:e2e` (Playwright Chromium) run locally
+    with no CI dependency and enforce the checks in Testing Strategy. [L8]
 
 ### Non-Goals / Negative Requirements
 
-- No CMS, no blog, no backend, no auth, no multi-language in v1. [L1]
-- No UI framework islands (React/Vue/Svelte/Solid). [L2]
-- No hotlinked `figma.com` URLs or Google Fonts requests in the built site. [L3]
-- No contact form, no booking/Calendly integration, no third-party form service. [L4]
-- No dead placeholder links (`href="#"`) rendered to users. [L5]
-- No rewriting of testimonials or marketing copy. [L6]
-- No host-specific adapter or deploy configuration (no Netlify/Vercel/Cloudflare/GitHub Pages files). [L7]
-- No scroll-reveal animation and no animation libraries. [L9]
+- No CMS, blog, backend, authentication, database, multi-language, extra pages or client-side
+  routing. [L1] [L2]
+- No UI framework islands (React/Vue/Svelte/Solid) and no animation/carousel/marquee libraries. [L2]
+  [L9] [L18]
+- No hotlinked Figma URLs, Google Fonts requests or other third-party runtime assets/scripts. [L3]
+- No contact form, no embedded Calendly/booking widget, no backend endpoint. [L4]
+- No dead `href="#"` placeholders and no invented URLs. [L5] [L14]
+- No rewriting, correcting, translating or padding Figma copy without explicit approval. [L6]
+- No invented sections, elements, labels or styling beyond Figma and the brief; do not modify
+  Figma. [L11]
+- No screenshot-cropped project images or temporary stand-ins when an exported asset exists. [L12]
+- No hiding of Figma labels when a URL is missing, and no "Coming soon" on a `case-study` card. [L14]
+- No mobile hamburger menu, no mobile nav links, and no header that stays pinned over the hero. [L15]
+- No visible testimonial scrollbar and no vertical stacking of testimonials on mobile. [L18]
+- No hover scale on elements other than project card images and the About portrait. [L16]
+- No host-specific adapter or deploy configuration (Netlify/Vercel/Cloudflare/GitHub Pages). [L7]
 - No `@astrojs/sitemap` or other sitemap package. [L10]
-- No invented "Coming soon" labels for cards 1 and 4. [L14]
-- No broken or remote project image URLs. [L12]
 
-### Content Inventory (verbatim source of truth: `index.html`)
+### Header Behavior (pinned white state)
 
-**Header / Nav**
-- Status: "Available" with green dot (local SVG icon; separate mobile source ≤768px). [L11]
-- Links in order: "Work" → `#work`, "Testimonials" → `#testimonials`, "Contact" → `#contact`,
-  "About" → `#about`. CTA: "Let’s talk →" → `#contact`.
-- Hamburger toggle (`aria-controls="menu"`, `aria-expanded`) shown at `≤1024px`; menu id `menu`. [L11]
+| Page state | Header state |
+|---|---|
+| Top of page / over hero | In normal flow at the top of the hero; background `#141414`, white text; scrolls away with the hero. Height 72px desktop / 83px mobile. |
+| Between hero and `#work` (logo strip zone) | Not visible (it scrolled away with the hero). |
+| `#work` ("My recent showcase") top reaches the top zone of the viewport | Visible, `position: fixed; top: 0; left: 0; right: 0`, full-width white `#FFFFFF` background, dark `#141414` text and links, same items as the in-flow header for the current breakpoint. |
+| Scrolling through Work, Testimonials, Contact, About, Footer | Stays fixed in the white state. |
+| Scrolling back up so `#work` top is below the header zone | Returns to the in-flow dark header over the hero; unpinned. |
 
-**Hero** (`h1`)
-- Tags: "UI UX design", "Product design", "Design system", "UX research" (fading edge strip).
+- Items: desktop = "Available" + green dot, nav links Work / Testimonials / Contact / About, CTA
+  "Let's talk →" (`#contact`). Mobile (≤768px) = "Available" + green dot and "Let's talk →"
+  (`#contact`) only; no nav links, no hamburger. [L15]
+- Implementation contract: a single `<header>` element with class/state toggle (e.g.
+  `data-pinned="true"`); the script evaluates the condition on load, on scroll (rAF-throttled) and
+  on resize; the condition is `workSection.getBoundingClientRect().top <= headerHeight` where
+  `headerHeight` is the current header height (72px desktop, 83px mobile). Anchored sections use
+  `scroll-margin-top` equal to the header height so a nav jump never hides the section heading
+  under the pinned header. Pinning/unpinning must not change document height or shift content. [L9]
+  [L15]
+- With JavaScript disabled the header simply remains in flow at the top of the page (usable
+  limitation); all other content and anchor links remain functional. [L2] [L15]
+
+### Content Inventory (verbatim from Figma frames and exports)
+
+**Header / Nav** [L15]
+- Left: green dot icon (exported `green dot.svg`, 10×10; about 7px on mobile) + "Available".
+- Center links (desktop only): "Work" → `#work`, "Testimonials" → `#testimonials`, "Contact" →
+  `#contact`, "About" → `#about`.
+- Right CTA: "Let's talk →" (with a right arrow) → `#contact`.
+- Mobile: "Available" + dot on the left, "Let's talk →" on the right. Nothing else.
+
+**Hero** [L17] [L19]
+- Tags (desktop only; marquee): "UI UX design", "Product design", "Design system",
+  "UX research".
 - `h1`: "I’m Rahim Shah, I think before design."
-- Text: "Think, sketch, and me + AI = extradentary result. Logical right?"
-- Actions: "View resume" (hidden while `resumeUrl` empty — v1 hidden) and "Let’s talk on your project"
-  (accent button → `#contact`). Mobile shows only the accent CTA when resume URL is empty. [L5] [L14]
+- Description: "Think, sketch, and me + AI = extradentary result. Logical right?"
+- Secondary button: "View resume" → `https://drive.google.com/file/d/1cCHzTlAxBFkEvVuO8d0EumuFSLg1MPfj/view?usp=sharing` (new tab).
+- Primary button: "Let’s talk on your project" → `https://calendly.com/rahimshah-mandozay/15-minute-call` (new tab).
+- Desktop portrait: exported `Rahim Shah's pic - with shadow background.svg` (752×621) at the
+  right/bottom of the hero, including its shadow background. Mobile portrait: exported `Mobile
+  responsive landing - Rahim Shah pic with shadow.svg` (342×227) at the top of the column, with
+  its bottom shadow gradient.
 - Photo alt: "Portrait of Rahim Shah in a black T-shirt, looking to the side".
 
-**Client logos**
-- Label: "Worked with →". Items in order (5): Talent Forge, Al Habib Habibi, Talent Forge, Al Habib Habibi,
-  Talent Forge. Logo alts: "Talent Forge logo", "Al Habib Habibi logo".
+**Client logo strip (not a section)** [L17]
+- Label: "Worked with →" (desktop; hidden on mobile per Figma mobile export).
+- Logos in loop: Talent Forge (`Company logo - talentforgehub.svg`) and Al Habib Habibi
+  (`Company logo - alhabibhabibi.svg`). The marquee repeats these logos in two identical tracks;
+  `src/data/clients.ts` stores each logo once.
 
-**Work** (`#work`)
-- `h2`: "My recent showcase". 4 cards in a 2-column grid (1 column ≤768px), in this order:
+**Work (`#work`)** [L14] [L18]
+- `h2`: "My recent showcase".
+- Card types and link row rules:
+  - `case-study`: "Read case study →" plus "See live".
+  - `coming-soon`: static grey text "Coming soon" plus "See live".
+  - Both types always show "See live". There are **no project links for either project** (user
+    confirmed): every label is rendered as plain non-anchor text (`<span>`, no `href`); if a URL
+    is ever added to `liveUrl` / `caseStudyUrl`, the matching label becomes an external anchor
+    (`target="_blank" rel="noopener noreferrer"`) with no component change. [L5] [L14]
+- Launch entries (from the latest exported Figma desktop/mobile PNGs):
 
-| # | Image (local) | Image alt | Title | liveUrl | caseStudyUrl | comingSoon |
+| # | id | Image (local) | Title | Type | liveUrl | caseStudyUrl |
 |---|---|---|---|---|---|---|
-| 1 | `/images/agrimate-field.png` | Farmer using the Agrimate AI app in a crop field | Agrimate AI - AI-powered mobile app to manage crops easier and specific. | "" | "" | false |
-| 2 | `/images/agrimate-phone.png` | Agrimate AI home screen on a phone | Agrimate AI - AI-powered mobile app to manage crops easier and specific. | "" | "" | true |
-| 3 | `/images/agrimate-phone.png` | Agrimate AI home screen on a phone | Agrimate AI - AI-powered mobile app to manage crops easier and specific. | "" | "" | true |
-| 4 | `/images/agrimate-field.png` | Farmer using the Agrimate AI app in a crop field | Agrimate AI - AI-powered mobile app to manage crops easier and specific. | "" | "" | false |
+| 1 | `agrimate-ai` | `/images/work-agrimate-ai.*` from `Casestudy - agrimateai.svg` | Agrimate AI - AI-powered mobile app to manage crops easier and specific. | `case-study` | "" (plain text) | "" (plain text) |
+| 2 | `pj-distributer` | `/images/work-pj-distributer.*` from `Casestudy - pjdistributer.svg` | PJ Distributer - Website redesign for higher conversion to make more sales. | `coming-soon` | "" (plain text) | not applicable (static grey "Coming soon") |
 
-- Link row rendering: `liveUrl` non-empty → "See live" link; `caseStudyUrl` non-empty → "Read case study →"
-  link; `comingSoon: true` → grey "Coming soon" text. v1 launch state therefore shows no link row on cards
-  1 and 4, and only the "Coming soon" note on cards 2 and 3. [L5] [L14]
+- Preserve the "PJ Distributer" spelling exactly as in Figma. [L6] [L12]
 
-**Testimonials** (`#testimonials`)
-- `h2`: "People interested in my work". 3 cards:
+**Testimonials (`#testimonials`)** [L18]
 
-| # | Flag | Name | Role | Heading | Quote |
-|---|---|---|---|---|---|
-| 1 | 🇹🇷 | Muhammad Nabi | Founder of codewithnabi.dev | “Impressed by his work!” | “Rahim Shah has a different way of looking at design. He always focus on how things work. He is very attention to detail. I enjoy working with him as he pays attention to the details.” |
-| 2 | 🇦🇫 | Shekiba Naseri | CEO of Talentforge hub | “Easy to work with!” | “What I appreciate about him is how he understands an idea and turns it into something clear. He listens, asks the right questions, and brings logical solutions to the table.” |
-| 3 | 🇦🇫 | Rahim Dad Azimi | Content creater at Hoshaan | “My honest thought” | “Working with Rahim Shah has been a great experience. He has a good eye for details and simple way of solving problems. Pushing every pixel by logic is what he does.” |
+| # | Flag | Name | Position | Title | Description | Avatar |
+|---|---|---|---|---|---|---|
+| 1 | 🇹🇷 | Muhammad Nabi | Founder of codewithnabi.dev | “Impressed by his work!” | “Rahim Shah has a different way of looking at design. He always focus on how things work. He is very attention to detail. I enjoy working with him as he pays attention to the details.” | `Comment - M. Nabi Rahmani.svg` |
+| 2 | 🇦🇫 | Shekiba Naseri | CEO of Talentforge hub | “Easy to work with!” | “What I appreciate about him is how he understands an idea and turns it into something clear. He listens, asks the right questions, and brings logical solutions to the table.” | None → default placeholder circle |
+| 3 | 🇦🇫 | Rahim Dad Azimi | Content creater at Hoshaan | “My honest thought” | “Working with Rahim Shah has been a great experience. He has a good eye for details and simple way of solving problems. Pushing every pixel by logic is what he does.” | `Comment - Rahim Dad Azimi.svg` |
 
-- Avatar images (local) with alts "Portrait of Muhammad Nabi", "Portrait of Shekiba Naseri", "Portrait of Rahim Dad Azimi".
-- Name line = single flag followed by name: "🇹🇷 Muhammad Nabi", "🇦🇫 Shekiba Naseri", "🇦🇫 Rahim Dad Azimi".
-  Exactly one 🇹🇷 in the built page. [L6] [L11]
+- Avatar area: circular 56×56. Image avatars use alts "Portrait of Muhammad Nabi" and "Portrait of
+  Rahim Dad Azimi". Shekiba Naseri has no photo; her card renders the default placeholder: a plain
+  56×56 circle filled `#F4F7F2`, no `<img>`, no initials/icon (matches the updated Figma export),
+  marked with `data-avatar-placeholder` and `aria-hidden="true"`. Any testimonial with an empty
+  `image` gets the same placeholder. [L12] [L18]
+- Name line = single flag emoji + name (one flag each, as in Figma).
 
-**Contact** (`#contact`)
+**Contact (`#contact`)** [L19]
 - `h2`: "Contact me".
-- Card heading: "A simple way is to book a call".
-- Card text (hidden on mobile per existing CSS): "In this call, we will discuss on how some small fixes and
-  tweaks could make a big impact on your product. A short 15 min call, big impact."
-- CTA button: "Let’s talk on your project" → `mailto:rahimshah.mandozay@gmail.com`.
-- Email line: "Or write me at" + link `rahimshah.mandozay@gmail.com` → `mailto:rahimshah.mandozay@gmail.com`. [L4]
-- Decorative glow image (local; separate desktop/mobile `<source>`), `alt=""` and `aria-hidden="true"`.
+- Box title: "A simple way is to book a call".
+- Box description: "In this call, we will discuss on how some small fixes and tweaks could make a
+  big impact on your product. A short 15 min call, big impact." (hidden on mobile per Figma).
+- Primary CTA: "Let’s talk on your project" → `https://calendly.com/rahimshah-mandozay/15-minute-call` (new tab).
+- Email line: "Or write me at" + link `rahimshah.mandozay@gmail.com` → `mailto:rahimshah.mandozay@gmail.com`.
+- Decorative glow: exported `Contact me box center shadow.svg` (800×800, white radial at 15%),
+  centered in the box, `alt=""`, `aria-hidden="true"`, non-interactive.
 
-**About** (`#about`)
+**About (`#about`)** [L16] [L19]
 - `h2`: "More about me".
-- Subheading: "2+ years of experience in the industry".
-- Photo alt: "Rahim Shah in a white T-shirt" (local asset).
+- Subheading: "2+ years of experience in the industry" (no trailing period — desktop punctuation
+  used at every viewport).
+- Portrait: exported `Footer pic - Rahim Shah.svg` (148×148 `#F4F7F2` rounded-16 box with the
+  white-T-shirt photo 148×140). Alt: "Rahim Shah in a white T-shirt".
 - Name: "A 22 years old designer".
-- Bio: "UI/UX designer since 2024. During my university time, I believed in myself and wanted to be a designer
-  instead of developer. Before becoming designer, I was building mobile apps. Design is a problem-solving skill
-  that’s why I like it.." (double period preserved).
+- Bio: "UI/UX designer since 2024. During my university time, I believed in myself and wanted to
+  be a designer instead of developer. Before becoming designer, I was building mobile apps.
+  Design is a problem-solving skill that’s why I like it.." (double period preserved at every
+  viewport; the mobile frame's single-period/period variants are not used). [L6]
 
-**Footer**
-- Label "Follow me on" with links "LinkedIn" and "X(Twitter)" (`href` from `socials[].url`, currently ""):
-  when no social URL is set, hide the whole block (label + links). [L5] [L14]
-- Back-to-top anchor: `href="#top"`, `aria-label="Back to top"`, local up-arrow icon (desktop/mobile sources);
-  body (or top-level wrapper) carries `id="top"`.
+**Footer** [L19]
+- Label: "Follow me on".
+- Links line: "LinkedIn, X(Twitter)" — "LinkedIn" → `https://www.linkedin.com/in/rahimshahmandozay`
+  (new tab, `rel="noopener noreferrer"`); "X(Twitter)" → `https://x.com/rsmandozay` (new tab,
+  `rel="noopener noreferrer"`). Black underlined text, desktop 48px/350, mobile 24px/350.
+- Back-to-top: square button (`#F4F7F2`, radius 6px, 100×100 desktop / 48×48 mobile) with the
+  up-arrow SVG, `href="#top"`, `aria-label="Back to top"`.
+
+### Design Tokens & Sizing (Figma truth)
+
+**Colors** [L11]
+
+| Token | Value | Usage |
+|---|---|---|
+| `--c-accent` | `#D3FF00` | Primary button fill; primary button hover border + label; focus accents on dark surfaces |
+| `--c-dark` | `#141414` | Hero/header background, primary text, Contact box background, pinned-header text |
+| `--c-surface` | `#1F1F1F` | Tag pill background, "View resume" button fill; also the View resume hover border (border matches its fill) |
+| `--c-muted` | `#8C8C8C` | Description text, "Worked with →" label, "Coming soon", footer label, About bio |
+| `--c-soft` | `#F4F7F2` | Testimonial card border, default testimonial avatar placeholder, footer back-to-top box, About portrait box |
+| `--c-white` | `#FFFFFF` | Page background, text on dark surfaces, pinned-header background |
+| green dot | `#00FF26` in `green dot.svg` | Availability dot (use exported SVG as-is) |
+
+**Typography** — Inter only, weights 350 / 400 / 500. [L3] [L11]
+
+| Element | Size / line-height | Weight | Notes |
+|---|---|---|---|
+| Hero `h1` | 72px / 80px desktop; 56px @≤1024; 36px mobile | 350 | letter-spacing -2px desktop, 0 mobile |
+| Section `h2`, footer links | 48px; 40px @≤1024; 24px mobile | 350 | letter-spacing -2px desktop |
+| Contact box title | 56px; 44px @≤1024; 32px mobile | 500 desktop, 400 mobile | letter-spacing -2px desktop, 0 mobile |
+| Project title | 32px; 24px @≤1024; 20px mobile | 400 | |
+| About experience | 32px; 24px @≤1024; 20px mobile | 350 | color `#8C8C8C` |
+| Testimonial title | 24px; 20px @≤1024 & mobile | 400 | |
+| Testimonial body | 20px; 18px @≤1024 & mobile | 350 | |
+| Project links / "Coming soon" | 24px; 20px @≤1024; 16px mobile | 400 | "Coming soon" color `#8C8C8C` |
+| Contact description | 24px; 20px @≤1024 | 350 | color `#8C8C8C`, max-width 960px, hidden ≤768px |
+| Footer label | 24px; 20px @≤1024; 16px mobile | 350 | color `#8C8C8C` |
+| About name | 24px; 20px @≤1024 & mobile | 500 desktop, 350 mobile | |
+| About bio | 20px; 18px @≤1024; 16px mobile | 350 | color `#8C8C8C` |
+| Hero description | 20px; 18px @≤1024; 16px mobile | 350 | color `#8C8C8C` |
+| Body/buttons/nav status/logos label/pills | 20px desktop; 18px @≤1024; 16px ≤768 | 400 | buttons 20px desktop |
+| Nav links, tags, testimonial name/position, project meta | 16px | 400 | |
+| Contact email line | 16px desktop; 12px mobile | 350 mobile | email address color `#FFFFFF` |
+| Logo wordmarks | 12px | 500 | baked into exported logo assets |
+
+**Spacing, radii and component sizes** (desktop 1440px design; mobile 390px design) [L11] [L19]
+
+| Property | Desktop | Mobile (≤768px) |
+|---|---|---|
+| Page container | max-width 1440px, side padding 64px | side padding 24px |
+| Vertical rhythm between sections | 108px | 58px |
+| Header height / side padding | 72px / 64px | 83px / 24px |
+| Hero | 728px tall below header; content padding 166px top, 64px left; content width ≤822px | centered single column, image first; padding 24px side |
+| Hero portrait | 752×621, right 65px, bottom 0 | 342×227 asset, top of column |
+| Tag strip | 528px wide, 40px pills, gap 10px, padding 0 20px, radius 99px, 100px edge fades | hidden |
+| Logo strip | 100px tall; label 20px; logo height 40px; gap 120px; label left fixed | label hidden; logo height 40px; gap 40px; full-bleed |
+| Buttons | 64px tall, padding 0 32px, 20px, radius 0; primary width 296px | full-width, 57px tall; gap 20px |
+| Work grid | 2 columns, gap 32px, margin-top 36px; images 640×640 (1:1) | 1 column, gap 28px, margin-top 26px; images full-width 1:1 |
+| Card title / link row spacing | margin-top 19px (title 25px on coming-soon card) | margin-top 12px |
+| Testimonial grid/strip | 3 columns, gap 32px, margin-top 36px | horizontal scroll strip, gap 16px, margin-top 26px |
+| Testimonial card | min-height 425px, padding 30px, 2px solid `#F4F7F2` border, radius 8px; title→body 22px; avatar 56px circle, margin-bottom 10px; name/role 16px | width 342px at 390px viewport; min-height 425px; same padding/border/radius |
+| Contact section | box margin-top 36px, min-height 558px, radius 32px, padding 64px 24px, gap 45px; glow 800×800 centered | box full-bleed (zero side inset, radius 0), padding 48px 24px, gap 35px; glow centered |
+| About | content max-width 640px; experience margin-top 4px; profile margin-top 40px, gap 16px; photo box 148×148 (photo 148×140), radius 16px; name→bio 6px | experience margin-top 9px; profile margin-top 27px; photo box 74×74; bio margin-top 8px |
+| Footer | margin-top 108px, padding-bottom 124px; back-to-top 100×100, radius 6px, arrow ~38px wide | margin-top 58px, padding-bottom 58px; back-to-top 48×48, arrow ~18px wide |
+
+**Responsive tiers** [L20]
+
+| Viewport | Layout | Type/spacing scale |
+|---|---|---|
+| ≥1440px | Figma desktop, container centered at max 1440px | Desktop values above |
+| 1025–1439px | Same desktop layout | Type and spacing scale fluidly with viewport (e.g. `clamp()` or proportional variables) so text, images and controls shrink without overflow |
+| 769–1024px | Desktop layout, adjusted to fit | 72→56, 56→44, 48→40, 32→24, 24→20, 20→18; side padding 64→32; section rhythm 108→80 |
+| ≤768px | Figma mobile layout (single column hero image-first, 1-column Work, horizontal testimonials, full-bleed Contact, compact About/Footer, no nav links, tags hidden, "Worked with →" hidden) | 72→36, 56→32, 48→24, 32→20, 24→20, 20→18, 16 stays 16, 12 stays 12; header 72→83; buttons 64→57; side padding 64→24; section rhythm 108→58 |
+
+- No horizontal page overflow at 360, 390, 768, 1024, 1280, 1440 or 1920px. Images stay
+  responsive (max-width 100%) and text wraps without clipping. [L20]
 
 ### Data Contracts (`src/data/`)
 
@@ -222,115 +416,161 @@ export interface SocialLink { label: string; url: string }
 
 export const site = {
   title: "Rahim Shah – UI/UX Designer",
-  description: string,             // concise SEO description derived from the page purpose
+  description: string,                 // concise SEO description
   lang: "en",
   email: "rahimshah.mandozay@gmail.com",
   availability: "Available",
-  nav: NavLink[],                  // Work, Testimonials, Contact, About
+  nav: NavLink[],                      // Work #work, Testimonials #testimonials, Contact #contact, About #about
+  headerCta: { label: "Let’s talk →", href: "#contact" },
+  bookingUrl: "https://calendly.com/rahimshah-mandozay/15-minute-call",
   hero: {
-    tags: string[],
-    title: string,
-    text: string,
-    primaryCta: { label: string; href: "#contact" },
-    resumeUrl: "",                 // empty in v1 -> button hidden
-    photo: string, photoAlt: string,
+    tags: ["UI UX design", "Product design", "Design system", "UX research"],
+    title: "I’m Rahim Shah, I think before design.",
+    text: "Think, sketch, and me + AI = extradentary result. Logical right?",
+    primaryCta: { label: "Let’s talk on your project", href: string },   // bookingUrl
+    secondaryCta: {
+      label: "View resume",
+      href: "https://drive.google.com/file/d/1cCHzTlAxBFkEvVuO8d0EumuFSLg1MPfj/view?usp=sharing",
+    },
+    photoDesktop: string,              // exported with-shadow hero asset
+    photoMobile: string,               // exported mobile with-shadow hero asset
+    photoAlt: string,
   },
-  socials: SocialLink[],           // [{ label: "LinkedIn", url: "" }, { label: "X(Twitter)", url: "" }]
-  about: { photo: string, photoAlt: string },
+  contact: {
+    heading: "Contact me",
+    boxTitle: "A simple way is to book a call",
+    boxText: string,
+    cta: { label: "Let’s talk on your project", href: string },          // bookingUrl
+    emailPrefix: "Or write me at",
+    glow: string,                      // exported contact glow asset
+  },
+  about: { experience, name, bio, photo, photoAlt },
+  socials: SocialLink[],               // LinkedIn -> https://www.linkedin.com/in/rahimshahmandozay ; X(Twitter) -> https://x.com/rsmandozay
 } as const;
 
 // src/data/projects.ts
+export type ProjectType = "case-study" | "coming-soon";
 export interface Project {
   id: string;
   title: string;
-  image: string;                   // e.g. "/images/agrimate-field.png"
+  image: string;                       // "/images/work-..."
   imageAlt: string;
-  liveUrl: string;                 // "" -> hidden
-  caseStudyUrl: string;            // "" -> hidden
-  comingSoon: boolean;
+  type: ProjectType;                   // case-study -> "Read case study →"; coming-soon -> grey "Coming soon"
+  liveUrl: string;                     // "" for both launch entries (no project links) -> "See live" rendered as plain text
+  caseStudyUrl: string;                // used only when type === "case-study"; "" for launch entry -> "Read case study →" rendered as plain text
 }
-export const projects: Project[];
+export const projects: Project[];      // launch: [agrimate-ai (case-study), pj-distributer (coming-soon)]; append more to add rows
 
 // src/data/testimonials.ts
 export interface Testimonial {
   id: string;
-  quoteTitle: string;
-  quote: string;
+  title: string;                       // quote heading
+  description: string;                 // quote body
+  image: string;                       // avatar path; "" -> default 56px #F4F7F2 placeholder circle (Shekiba Naseri)
+  imageAlt: string;                    // "" when the default placeholder is used
+  flag: string;                        // emoji, exactly one per card
   name: string;
-  role: string;
-  flag: string;                    // emoji
-  avatar: string;
-  avatarAlt: string;
+  position: string;
 }
-export const testimonials: Testimonial[];
+export const testimonials: Testimonial[];  // exactly 3 entries; Shekiba Naseri has image: ""
 
 // src/data/clients.ts
-export interface ClientLogo { name: string; logo: string; alt: string; wide?: boolean }
-export const clients: ClientLogo[]; // 5 entries: Talent Forge, Al Habib Habibi, Talent Forge, Al Habib Habibi, Talent Forge
+export interface ClientLogo { name: string; logo: string; alt: string; width: number; height: number }
+export const clients: ClientLogo[];    // Talent Forge, Al Habib Habibi (each once; marquee duplicates the track)
 ```
 
-- All URL checks trim whitespace: `url.trim().length > 0` gates rendering. [L5]
-- Optional links use plain `<a>` elements; when external URLs are later added with `target="_blank"`, include
-  `rel="noopener noreferrer"`. In v1, internal anchors and `mailto:` are the only rendered links. [L5] [L14]
+- URL gating: `url.trim().length > 0` decides anchor vs plain text; external anchors always carry
+  `target="_blank" rel="noopener noreferrer"`. Internal anchors (`#work`, `#testimonials`,
+  `#contact`, `#about`, `#top`) stay in-tab. [L5] [L14]
 
-### Asset Manifest (local files under `public/`)
+### Asset Manifest (sources under `C:\Users\rahim\Desktop\Assets for portfolio\Assets\`)
 
-| Local file | Source |
-|---|---|
-| `images/hero-rahim.(webp\|png)` | Figma hero portrait URL in `index.html`; WebP allowed if fidelity holds [L3] |
-| `images/about-rahim.(webp\|png)` | Figma about portrait URL in `index.html` |
-| `images/avatar-muhammad-nabi.(webp\|png)` | Figma avatar URL #1 in `index.html` |
-| `images/avatar-shekiba-naseri.(webp\|png)` | Figma avatar URL #2 in `index.html` |
-| `images/avatar-rahim-dad-azimi.(webp\|png)` | Figma avatar URL #3 in `index.html` |
-| `images/logo-talent-forge.png` | Figma logo URL (`ebed14ded2a324af.png`) in `index.html` |
-| `images/logo-al-habib-habibi.png` | Figma logo URL (`9dbb11f28940a9bf.png`) in `index.html` |
-| `images/status-dot.svg`, `images/status-dot-mobile.svg` | Figma nav dot SVGs in `index.html` |
-| `images/contact-glow.svg`, `images/contact-glow-mobile.svg` | Figma glow SVGs in `index.html` |
-| `images/arrow-up.svg`, `images/arrow-up-mobile.svg` | Figma footer arrow SVGs in `index.html` |
-| `images/agrimate-field.png` | 640×640 crop of card image from `Portfolio website -desktop.png` [L12] |
-| `images/agrimate-phone.png` | Temporary copy of `agrimate-field.png` until original is provided [L12] |
-| `favicon.svg` | New SVG "R" monogram; dark `#141414` + accent `#d3ff00` [L10] |
-| `og-image.png` | New 1200×630 social image composed from hero photo + brand colors [L10] |
-| `robots.txt` | `User-agent: *` / `Allow: /` [L10] |
+| Local target under `public/` | Figma-exported source | Intrinsic size | Usage |
+|---|---|---|---|
+| `images/hero-rahim-with-shadow.svg` (or web-friendly raster of it) | `Rahim Shah's pic - with shadow background.svg` | 752×621 | Desktop hero portrait + shadow background |
+| `images/hero-rahim-mobile.svg` | `Mobile responsive landing - Rahim Shah pic with shadow.svg` | 342×227 | Mobile hero portrait on top with bottom shadow |
+| `images/about-rahim.svg` | `Footer pic - Rahim Shah.svg` | 148×148 | About portrait box |
+| `images/work-agrimate-ai.svg` | `Casestudy - agrimateai.svg` | 640×640 | Work card 1 image (Agrimate AI) |
+| `images/work-pj-distributer.svg` | `Casestudy - pjdistributer.svg` | 640×640 | Work card 2 image (PJ Distributer, `#F4F7F2` background with laptop) |
+| `images/avatar-muhammad-nabi.svg` | `Comment - M. Nabi Rahmani.svg` | 56×56 | Testimonial 1 avatar |
+| `images/avatar-rahim-dad-azimi.svg` | `Comment - Rahim Dad Azimi.svg` | 56×56 | Testimonial 3 avatar |
+| — (no file) | — | 56×56 CSS circle | Testimonial 2 (Shekiba Naseri) default placeholder: `#F4F7F2` circle, no image |
+| `images/logo-talent-forge.svg` | `Company logo - talentforgehub.svg` | 116×40 | Client logo marquee |
+| `images/logo-al-habib-habibi.svg` | `Company logo - alhabibhabibi.svg` | 161×40 | Client logo marquee |
+| `images/green-dot.svg` | `green dot.svg` | 10×10 | Availability dot |
+| `images/contact-glow.svg` | `Contact me box center shadow.svg` | 800×800 | Contact box centered white glow |
+| `images/arrow-up.svg` | Existing local repo SVG derived from Figma | ~38px desktop, ~18px mobile | Back-to-top arrow |
+| `favicon.svg` | New "R" monogram, `#141414` + `#D3FF00` | 32×32 viewBox | Favicon [L10] |
+| `og-image.png` | New 1200×630 image composed from the hero portrait + brand colors | 1200×630 | Open Graph / Twitter card [L10] |
+| `robots.txt` | Static `User-agent: *` / `Allow: /` | — | Crawler policy [L10] |
 
-- Figma URLs are used **only at implementation time** to download assets into the repo; the built HTML/CSS/JS
-  must never reference `figma.com` or Google Fonts. [L3]
-- Font files for Inter 300/400/500/700 are bundled locally (e.g. `@fontsource/inter` imports) and emitted under
-  `dist/`; no `<link>` to `fonts.googleapis.com` or `fonts.gstatic.com`. [L3]
-- Inter is the only webfont; fallback stack stays `Inter, system-ui, sans-serif`.
+- `Rahim shah's pic.svg` (752×621, no shadow) was also exported as the alternative hero
+  portrait; the reference frames use the with-shadow version, so the with-shadow asset is the
+  rendered one. [L12]
+- Heavy SVGs may be converted to WebP/PNG or optimized SVG only if visual fidelity holds; local
+  files must keep the exported proportions. Do not reuse the old screenshot-derived
+  `agrimate-field.png` / `agrimate-phone.png` crops. [L3] [L12]
+- Figma URLs are for extraction only; built HTML/CSS/JS must contain zero `figma.com` or Google
+  Fonts references. Inter files are bundled locally. [L3]
+
+### Link Map (single source of truth)
+
+| Element | Destination | Behavior |
+|---|---|---|
+| Header "Let's talk →" (desktop + mobile) | `#contact` | Smooth scroll in-tab [L4] [L15] |
+| Hero secondary "View resume" | `https://drive.google.com/file/d/1cCHzTlAxBFkEvVuO8d0EumuFSLg1MPfj/view?usp=sharing` | New tab, `rel="noopener noreferrer"` [L5] |
+| Hero primary "Let’s talk on your project" | `https://calendly.com/rahimshah-mandozay/15-minute-call` | New tab, `rel="noopener noreferrer"` [L4] [L5] |
+| Contact box primary "Let’s talk on your project" | `https://calendly.com/rahimshah-mandozay/15-minute-call` | New tab, `rel="noopener noreferrer"` [L4] [L5] |
+| Contact email address | `mailto:rahimshah.mandozay@gmail.com` | Mail client [L4] |
+| Footer "LinkedIn" | `https://www.linkedin.com/in/rahimshahmandozay` | New tab, `rel="noopener noreferrer"` [L5] |
+| Footer "X(Twitter)" | `https://x.com/rsmandozay` | New tab, `rel="noopener noreferrer"` [L5] |
+| Work "See live" (both cards) | no project links | Plain non-anchor text (`<span>`, no `href`) [L14] |
+| Work card 1 "Read case study →" | no project link | Plain non-anchor text (`<span>`, no `href`) [L14] |
+| Nav links | `#work`, `#testimonials`, `#contact`, `#about` | Smooth scroll in-tab with header offset [L15] |
+| Footer back-to-top | `#top` | Smooth scroll to page top in-tab [L9] |
 
 ### Edge Cases & Failure Modes
 
-- **All optional URLs empty (launch state)** — hero shows only the accent CTA; cards 1 & 4 show image + title;
-  cards 2 & 3 add the "Coming soon" note; footer hides the entire "Follow me on" block and right-aligns the
-  back-to-top button; no empty link rows or orphan headings remain. [L5] [L14]
-- **Partially filled URLs later** — only the populated links render (e.g. a `liveUrl` shows "See live" alone;
-  `caseStudyUrl` shows "Read case study →" alone). No component changes required. [L5]
-- **Whitespace-only URL** — treated as empty and hidden. [L5]
-- **SITE_URL unset** — build still succeeds with `https://rahimshah.example`; canonical/OG URLs remain
-  absolute and well-formed. [L13]
-- **SITE_URL set with trailing slash** — URL resolution must not produce double slashes in canonical/OG URLs.
-  [L13]
-- **JavaScript disabled** — page content, links, and desktop navigation remain usable; the mobile menu simply
-  does not open (documented limitation of the vanilla-JS menu). [L2] [L9]
-- **Missing asset** — build/verify fails loudly via the dist audit (local reference not found in `dist/`). [L8]
-- **Reduced motion** — with `prefers-reduced-motion: reduce`, transitions and smooth scrolling are disabled;
-  menu still opens/closes instantly. [L9]
-- **Narrow viewports (390px)** — no horizontal overflow of the page; testimonials scroll horizontally inside
-  their own strip; logo strip overflows inside its clipped container only. [L8] [L11]
+- **Page loaded mid-scroll or scrolled back up:** the header script determines the pinned state
+  on initial load, scroll and resize, so a reload with `#work` already at the top zone shows the
+  fixed white header, and scrolling back above `#work` restores the in-flow dark header. [L15]
+- **Anchor jump from the pinned white header:** `scroll-margin-top` equal to the header height
+  keeps the target heading visible below the fixed bar. [L15]
+- **JavaScript disabled:** header remains in flow (dark over hero); marquees and all content,
+  links and native anchors still work. [L2] [L15]
+- **Missing URL in data:** label renders as non-interactive plain text with no `href`; adding the
+  URL in `site.ts` / `projects.ts` turns it into an anchor on rebuild with no component edits. The
+  launch state intentionally has no project URLs, so both "See live" labels and card 1's "Read
+  case study →" are plain text while remaining visible as in Figma. [L5] [L14]
+- **Whitespace-only URL:** trimmed and treated as missing. [L5]
+- **Missing testimonial image:** `image: ""` renders the default placeholder circle instead of an
+  `<img>` (Shekiba Naseri); no broken image request and no layout shift. [L12] [L18]
+- **Reduced motion:** `prefers-reduced-motion: reduce` stops marquee animation, removes
+  transitions/hover transforms and sets scroll behavior to auto. [L9] [L16] [L17]
+- **Touch / non-hover devices:** hover scale/border effects are not sticky; base states remain. [L16]
+- **Narrow viewports (360–390px):** no page-level horizontal overflow; the testimonial strip
+  scrolls inside its own clipped container with hidden scrollbar; the logo marquee is clipped
+  inside its strip. [L17] [L18] [L20]
+- **Long text/labels:** card titles, testimonial role/name and email wrap (`overflow-wrap:
+  anywhere` where needed) without breaking layout. [L19]
+- **`SITE_URL` unset / trailing slash:** build succeeds with default `https://rahimshah.example`;
+  URL resolution never produces double slashes in canonical/OG URLs. [L13]
+- **Missing local asset:** `npm run verify` fails loudly listing the unresolved reference. [L8]
 
 ### Security & Trust Boundaries (Auth & Security gate)
 
-- The site is fully static: no authentication, authorization, sessions, database, server runtime, forms, or
-  user-submitted input; there is nothing to persist or validate at runtime. [L1] [L4]
-- No secrets or API keys are introduced. `SITE_URL` is a public origin value, documented in `.env.example`;
-  `.env` files and test artifacts are git-ignored. [L7] [L13]
-- No third-party runtime requests (no Figma, Google Fonts, analytics, or embedded widgets), so there is no
-  third-party script or data-leak surface in the browser. [L3] [L4]
-- Outbound contact is limited to the `mailto:` links for `rahimshah.mandozay@gmail.com`. [L4]
-- Future external links added via data should open safely (`rel="noopener noreferrer"` when using a new tab). [L5]
-- Approval gate "Auth & Security" is satisfied when human review confirms: no secrets in the diff, no remote
-  runtime dependencies, `mailto:` link correctness, and `.gitignore` coverage. [L7] [L8]
+- Fully static site: no authentication, authorization, sessions, database, server runtime, forms
+  or user-submitted input; nothing is persisted or validated at runtime. [L1] [L4]
+- No secrets or API keys. `SITE_URL` is a public origin documented in `.env.example`; `.env*` files
+  and test artifacts are git-ignored. [L7] [L13]
+- No third-party runtime assets or scripts (no Figma, Google Fonts, analytics, embedded widgets).
+  Outbound navigation is limited to the Calendly URL, the Google Drive resume URL, the LinkedIn
+  profile URL, `https://x.com/rsmandozay` and the `mailto:` email; all external anchors use
+  `target="_blank"` with `rel="noopener noreferrer"`. [L3] [L4] [L5]
+- Missing URLs are never rendered as `href="#"` or fabricated destinations. [L5] [L14]
+- Approval gate "Auth & Security" is satisfied when human review confirms: no secrets in the
+  diff, no third-party runtime requests, correct outbound URLs, `rel="noopener noreferrer"` on all
+  external links, no forms, and `.gitignore` coverage. [L7] [L8]
 
 ## Technical Decisions
 
@@ -338,251 +578,375 @@ export const clients: ClientLogo[]; // 5 entries: Talent Forge, Al Habib Habibi,
 
 ```text
 /
-├─ astro.config.mjs          # output: 'static'; site from SITE_URL via Vite loadEnv, fallback placeholder [L7][L13]
-├─ package.json              # scripts: dev, build, preview, check, verify, test:e2e
-├─ tsconfig.json             # extends astro/tsconfigs/strict
-├─ playwright.config.ts      # Chromium; webServer builds + previews on 127.0.0.1:4321
-├─ .env.example              # SITE_URL=https://your-domain.example
-├─ .gitignore                # node_modules/, dist/, .astro/, test-results/, playwright-report/, .env
-├─ README.md
-├─ index.html                # untouched legacy reference at repo root; NOT part of the Astro build
+├─ astro.config.mjs              # output: 'static'; site from SITE_URL (fallback https://rahimshah.example) [L7][L13]
+├─ package.json                  # scripts: dev, build, preview, check, verify, test:e2e
+├─ tsconfig.json                 # extends astro/tsconfigs/strict
+├─ playwright.config.ts          # Chromium; webServer builds + previews 127.0.0.1:4321
+├─ .env.example                  # SITE_URL=https://your-domain.example
+├─ .gitignore                    # node_modules/, dist/, .astro/, test-results/, playwright-report/, .env*
+├─ README.md                     # setup, commands, editing data, SITE_URL, deploy notes
+├─ index.html                    # UNTOUCHED legacy export at repo root; NOT part of the Astro build
 ├─ public/
 │  ├─ favicon.svg
 │  ├─ og-image.png
 │  ├─ robots.txt
-│  └─ images/…               # all localized assets from the manifest above
+│  └─ images/…                   # localized Figma assets per Asset Manifest
 ├─ scripts/
-│  └─ verify-dist.mjs        # Node dist audit (zero extra dependencies)
+│  └─ verify-dist.mjs            # Node dist audit (built-ins only) [L8]
 ├─ src/
-│  ├─ layouts/BaseLayout.astro   # html lang, head SEO/meta, fonts, favicon, global CSS, slot
-│  ├─ pages/index.astro          # composes Header, Hero, ClientLogos, Work, Testimonials, Contact, About, Footer
+│  ├─ layouts/BaseLayout.astro   # lang, SEO/meta, fonts, favicon, global CSS, slot
+│  ├─ pages/index.astro          # Header, Hero, ClientLogos, Work, Testimonials, Contact, About, Footer
 │  ├─ components/
-│  │  ├─ Header.astro            # status, nav links, hamburger toggle + menu, CTA; vanilla JS menu
-│  │  ├─ Hero.astro
-│  │  ├─ ClientLogos.astro
-│  │  ├─ Work.astro / ProjectCard.astro
-│  │  ├─ Testimonials.astro
-│  │  ├─ Contact.astro
-│  │  ├─ About.astro
-│  │  ├─ Footer.astro
-│  │  └─ Button.astro
+│  │  ├─ Header.astro            # desktop/mobile nav, CTA, pinned-state script + styles [L15]
+│  │  ├─ Hero.astro              # tag marquee, h1, text, CTAs, desktop/mobile portraits [L17][L19]
+│  │  ├─ ClientLogos.astro       # fixed label + moving logo track [L17]
+│  │  ├─ Work.astro              # section heading + grid/list of ProjectCard [L1]
+│  │  ├─ ProjectCard.astro       # reusable case-study / coming-soon card [L14][L18]
+│  │  ├─ Testimonials.astro      # section heading + desktop grid / mobile scroll strip [L18]
+│  │  ├─ TestimonialCard.astro   # reusable testimonial card (new) [L18]
+│  │  ├─ Contact.astro           # Contact box, glow, Calendly CTA, mailto line [L19]
+│  │  ├─ About.astro             # experience, portrait box, name, bio [L16][L19]
+│  │  ├─ Footer.astro            # Follow me on links + back-to-top [L19]
+│  │  └─ Button.astro            # shared CTA link/button with hover/focus states [L16]
 │  ├─ data/{site,projects,testimonials,clients}.ts
 │  └─ styles/{tokens.css,global.css}
 ├─ tests/
-│  └─ e2e/smoke.spec.ts
+│  ├─ e2e/smoke.spec.ts
+│  └─ unit/*.test.mjs            # Node content/contract checks [L8]
 └─ cwn-spec/0001-rahim-shah-portfolio-astro/…
 ```
 
-- Existing `index.html` stays untouched as a reference artifact. [L1] [L11]
-- `src/pages/index.astro` renders `<BaseLayout>` → `<Header />` → `<main>` sections → `<Footer />`, with
-  `body id="top"` so the back-to-top anchor resolves. [L2]
-- Section components are pure presentation over typed data files; no fetching, no runtime data layer. [L2]
+- Components are pure presentation over typed data files; no fetching, no runtime data layer,
+  no framework islands. `index.html` stays untouched and is never copied to `dist/`. [L2] [L11]
+- Existing components from the earlier pass must be brought into compliance with this spec
+  (Header without hamburger + pinned state, Hero with marquee + real URLs + export assets, 2-card
+  Work data, `TestimonialCard`, Contact Calendly links, Footer socials, new tests/audit rules). [L2]
+  [L11] [L15]
 
 ### Stack, Build & Tooling
 
-- Astro (latest stable at implementation time) with `output: 'static'`, no adapters, no UI framework
+- Astro (latest stable at implementation time), `output: 'static'`, no adapters, no UI framework
   integrations. [L2] [L7]
-- Dependencies: `astro`, `@fontsource/inter`; devDependencies: `@astrojs/check`, `typescript`, `@playwright/test`.
-  No animation, sitemap, CSS framework, or UI libraries. [L2] [L3] [L9] [L10]
-- TypeScript strict mode; data modules export typed interfaces so `astro check` catches content-shape errors. [L2] [L8]
-- `astro.config.mjs` reads `SITE_URL` through Vite `loadEnv` (so `.env` and process env both work) and falls
-  back to `https://rahimshah.example`; `site` is always a valid absolute origin. [L7] [L10] [L13]
-- Package scripts: `dev` (`astro dev`), `build` (`astro build`), `preview` (`astro preview`), `check`
-  (`astro check`), `verify` (`node scripts/verify-dist.mjs`), `test:e2e` (`playwright test`, with Playwright
-  `webServer` running a fresh build + preview). [L7] [L8]
+- Dependencies: `astro`, `@fontsource-variable/inter` (weights 350/400/500 via the variable font;
+  if static files are used they must include an explicit 350 or equivalent light face). Dev
+  dependencies: `@astrojs/check`, `typescript`, `@playwright/test`. No animation, carousel, CSS
+  framework, sitemap or UI libraries. [L2] [L3] [L9] [L10] [L18]
+- TypeScript strict mode; the data modules export the interfaces above so `astro check` catches
+  content-shape errors. [L2] [L8]
+- `astro.config.mjs` reads `SITE_URL` through Vite `loadEnv` and falls back to
+  `https://rahimshah.example`; `site` is always a valid absolute origin. [L7] [L10] [L13]
+- Scripts: `dev`, `build`, `preview`, `check`, `verify` (`node scripts/verify-dist.mjs`),
+  `test:e2e` (`playwright test`; `webServer` runs a fresh build + preview). [L7] [L8]
 
-### Styling, Layout & Motion
+### Styling, Tokens & Responsive Implementation
 
-- `src/styles/tokens.css` carries the existing design tokens from `index.html`: colors `#141414`, `#1f1f1f`,
-  `#8c8c8c`, `#fff`, `#d3ff00`, `#f4f7f2`; type scale 72/56/48/32/24/20/16/12; spacing tokens; breakpoint
-  overrides at `1024px` and `768px` as in `index.html`. [L11]
-- `src/styles/global.css` carries reset/base styles, `.container`, `.title`, shared button styles; section
-  CSS lives in component `<style>` blocks (Astro scoped). Layout, spacing, typography, and imagery follow the
-  reference PNGs at desktop (1476px design width) and mobile (390px), with the 1024/768 tiers from
-  `index.html` for intermediate widths. [L11]
-- Intentional visual deviations from the PNGs, because `index.html` governs content/behavior:
-  4 Work cards in a 2×2 grid instead of 2; hamburger toggle visible at ≤1024px; emoji flags; empty-link
-  collapse; temporary duplicate project image. [L11] [L12] [L14]
-- Hover/focus-visible feedback only: visible focus ring with adequate contrast on both dark and light surfaces
-  (`:focus-visible`), subtle hover changes on links/buttons/cards. No scroll-reveal, no animation libraries. [L9]
-- `@media (prefers-reduced-motion: reduce)` disables transitions/smooth scroll globally (as in `index.html`). [L9]
-- Mobile menu behavior (vanilla JS in `Header.astro`): toggle flips `aria-expanded` and toggles
-  `.nav__menu--open`; link click closes; `Escape` closes and returns focus to the toggle; `aria-controls="menu"`
-  matches the menu container id. [L2] [L8] [L9] [L11]
+- `src/styles/tokens.css` carries the Figma colors, the type scale and spacing values for the
+  desktop, ≤1024px and ≤768px tiers described above; `src/styles/global.css` carries reset/base
+  styles, `.container` (max-width 1440px, responsive side padding), `.title`, shared button styles
+  and focus-visible defaults. Section styles live in component `<style>` blocks (Astro scoped).
+  [L11] [L20]
+- For 1025–1439px, use fluid `clamp()` values (or proportional custom properties) derived from the
+  desktop tokens so typography and spacing shrink smoothly without a separate layout; only the
+  ≤768px tier changes layout. [L20]
+- Buttons: rectangular (radius 0), 64px tall desktop / 57px full-width mobile; base border
+  `2px solid transparent` so hover changes no dimensions. Hover keeps the middle transparent and
+  uses a 2px border in the same color as the button's own fill: primary ("Let's talk on your
+  project") → `border-color: #D3FF00` with `#D3FF00` label; "View resume" → `border-color:
+  #1F1F1F` with `#FFFFFF` label. [L16]
+- Hover scale: wrap card images and the About portrait in `overflow: hidden` frames and apply
+  `transform: scale(1.03)` with a short ease on hover (media `(hover: hover)`), disabled under
+  reduced motion. [L16]
+- Focus: `:focus-visible` outlines with sufficient contrast on both dark and light surfaces
+  (`#D3FF00` on dark, `#141414` on light). [L9] [L16]
+- `@media (prefers-reduced-motion: reduce)` disables marquee animation, transitions and smooth
+  scrolling globally. [L9]
 
-### SEO & Metadata Implementation
+### Motion & Interaction Implementation
 
-- `BaseLayout.astro` props: `title`, `description` (defaults from `site.ts`). Emits charset, viewport,
-  `<title>`, `<meta name="description">`, `<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>`,
-  `og:type=website`, `og:title`, `og:description`, `og:url`, `og:image` (`new URL('/og-image.png', Astro.site)`),
-  `twitter:card=summary_large_image`, `twitter:title`, `twitter:description`, `twitter:image`,
-  `<link rel="icon" type="image/svg+xml" href="/favicon.svg">`, `<html lang="en">`. [L10] [L13]
-- `public/og-image.png` (1200×630) is generated at implementation time from the local hero portrait + brand
-  colors (`#141414`, `#d3ff00`) and committed; `public/favicon.svg` is a simple "R" monogram in the same colors. [L10]
-- No `@astrojs/sitemap`; `robots.txt` is a static `Allow: /` file. [L10]
+- **Marquees (CSS only):** each marquee renders two identical inline tracks side by side inside an
+  `overflow: hidden` viewport and animates `translateX(-50%)` linearly and infinitely; the duplicate
+  track is `aria-hidden="true"` and contains no focusable elements, so screen readers and keyboard
+  users encounter each item once. The hero tag marquee has 100px edge fade masks; the logo marquee
+  keeps its "Worked with →" label outside the moving viewport so only the logos move. Hidden tag
+  strip and hidden label on mobile follow the Figma mobile frame. [L17]
+- **Pinned header (vanilla JS):** add a small inline/module script in `Header.astro` (or a
+  dedicated script file) that measures the header and toggles a pinned state class/attribute when
+  `#work` enters the top zone, using rAF-throttled scroll/resize listeners with an initial call.
+  CSS handles the fixed white appearance and the dark in-flow state; no framework or library. [L2]
+  [L15]
+- **Anchors:** `html { scroll-behavior: smooth; }` plus `scroll-margin-top` on `#work`,
+  `#testimonials`, `#contact`, `#about` equal to the current header height (72px desktop / 83px
+  mobile) so pinned-header anchor jumps land correctly. [L9] [L15]
+- **Testimonial strip:** CSS flex + `overflow-x: auto` + `scroll-snap-type: x mandatory` +
+  `scroll-snap-align: start` at ≤768px, with `scrollbar-width: none` and `::-webkit-scrollbar {
+  display: none }`; the strip is keyboard-scrollable (focusable container with an accessible
+  label or focusable cards) so hiding the scrollbar does not remove keyboard access. [L18]
 
-### Git, Environment & Deploy
+### SEO & Metadata Implementation [L10] [L13]
 
-- `git init -b main`; `.gitignore`: `node_modules/`, `dist/`, `.astro/`, `test-results/`, `playwright-report/`,
-  `.env`, `.env.local` (plus OS junk if desired). `.env.example` documents `SITE_URL`. [L7] [L13]
-- No host config files, adapters, or CI workflows. Any static host can serve `dist/`. [L7]
-- README covers: project overview, requirements (Node ≥ 20.3), install/dev/build/verify/test commands, where
-  content and URLs live (`src/data/*`), how to fill links/resume/socials, where images live and how to replace
-  `agrimate-phone.png`/`agrimate-field.png` with originals, `SITE_URL` setup, and the deploy note ("upload
-  `dist/` or run `npm run build` on your host"). [L5] [L7] [L12] [L13]
+- `BaseLayout.astro` emits charset, viewport, `<title>`, `<meta name="description">`,
+  `<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>`, `og:type=website`,
+  `og:title`, `og:description`, `og:url`, `og:image` (absolute `/og-image.png`), `twitter:card=
+  summary_large_image`, `twitter:title`, `twitter:description`, `twitter:image`,
+  `<link rel="icon" type="image/svg+xml" href="/favicon.svg">`, and `<html lang="en">`.
+- `public/og-image.png` (1200×630) is generated once from the local with-shadow hero portrait and
+  brand colors (`#141414`, `#D3FF00`) and committed; `public/favicon.svg` is a simple "R" monogram
+  in the same colors. No `@astrojs/sitemap`; `robots.txt` is static.
+
+### Git, Environment & Deploy [L7] [L13]
+
+- Git repo on `main`; `.gitignore` covers `node_modules/`, `dist/`, `.astro/`, `test-results/`,
+  `playwright-report/`, `.env`, `.env.local`. `.env.example` documents `SITE_URL`.
+- No host config files, adapters or CI workflows. Any static host can serve `dist/`.
+- README covers: requirements (Node ≥ 20.3), install/dev/build/verify/test commands, where content
+  and links live (`src/data/*`), all supplied links (Calendly, Google Drive, `mailto:`, LinkedIn,
+  X) and the fact that project link labels are intentionally not links, where images live and
+  which Figma export maps to each, the default testimonial avatar placeholder, `SITE_URL` setup,
+  and the deploy note.
 
 ### Risk, Approval & Review
 
-- Risk tier: **3 (Comprehensive)** per the ledger. Approval gate: **Auth & Security** (human approval required
+- Risk tier: **3 (Comprehensive)**; approval gate: **Auth & Security** (human approval required
   after review confirms the security boundary section). [L7] [L8]
-- Recommended minimal specialist lenses: `security-engineer` (secret/remote-runtime review) and
-  `testing-expert` (test seams, Playwright smoke, dist audit), plus `frontend-architect` for the Astro
-  component structure and responsive fidelity. [L2] [L8]
+- Recommended minimal specialist lenses: `security-engineer` (outbound links, no third-party
+  runtime, secrets), `testing-expert` (dist audit, Playwright behavior seams, hidden-scrollbar
+  and pinned-header checks) and `frontend-architect` (Astro component structure, marquee/pinned
+  header implementation, responsive fidelity). [L2] [L8]
 - Independent fresh-context verification (`cwn-verify`) is required for Tier 3 before completion. [L8]
 
 ## Testing Strategy
 
 ### Test Seams
 
-- **Dist audit (primary automated seam)** — `scripts/verify-dist.mjs` inspects `dist/` after `npm run build`
-  using Node built-ins only. It is the deterministic gate for asset locality, structure, copy invariants, link
-  visibility, and SEO tags. [L8] [L10] [L13]
-- **Playwright smoke (behavioral seam)** — `tests/e2e/smoke.spec.ts` runs against `astro preview` of a fresh
-  build at viewports 1440×900, 1024×768, and 390×844; it verifies visibility, menu interactions, anchor
-  targets, overflow, console/network failures, and saves full-page screenshots. [L8] [L9] [L11]
-- **Type checking (data contract seam)** — `astro check` validates `.astro` components and typed data files
-  (`site.ts`, `projects.ts`, `testimonials.ts`, `clients.ts`) with strict TypeScript. [L2] [L8]
-- **Data-driven link verification (manual seam during implementation)** — temporarily set sample URLs in
-  `site.ts`/`projects.ts`, run `npm run build && npm run verify` (or inspect `dist/index.html`) to confirm
-  resume/live/case-study/social links render, then restore empty URLs; evidence captured for the final report. [L5] [L14]
-- **Visual review (human/fresh-review seam)** — compare Playwright full-page screenshots at desktop and
-  mobile against `Portfolio website -desktop.png` / `Mobile responsive.png`, allowing only the documented
-  deviations (4 cards, hamburger, emoji flags, hidden links, temporary project image). [L11] [L12] [L14]
+- **Dist audit (primary automated content seam):** `scripts/verify-dist.mjs` inspects `dist/`
+  after `npm run build` using Node built-ins only; it deterministically checks assets, links,
+  structure, copy invariants, marquees and SEO. [L8] [L10] [L13]
+- **Playwright smoke (behavioral/responsive seam):** `tests/e2e/smoke.spec.ts` runs against a
+  fresh `astro preview` at 1440×900, 1280×800, 1024×768 and 390×844 and verifies runtime behavior,
+  pinned-header transitions, hover colors, default avatar placeholder, hidden-scrollbar scrolling,
+  zero overflow, console/network health and saves screenshots. [L8] [L15] [L18] [L20]
+- **Unit/content tests:** Node-based `tests/unit/*.test.mjs` validate data contracts and built
+  HTML (links, 2 projects including PJ Distributer, 3 testimonials including the default avatar,
+  copy invariants, desktop punctuation). [L2] [L8]
+- **Type checking (data contract seam):** `astro check` validates `.astro` components and the
+  typed data files. [L2] [L8]
+- **Manual visual review:** compare Playwright screenshots at 1440px and 390px (and a laptop
+  width such as 1280px) against the latest exports `Assets\Portfolio website -desktop.png` and
+  `Assets\Portfolio website -mobile.png`; the render must match the Figma frames with no
+  undocumented differences. [L11] [L19] [L20]
 
 ### `npm run verify` — Dist Audit Checks (`scripts/verify-dist.mjs`)
 
-Fails with non-zero exit code and a clear list of violations if any check fails:
+Fails non-zero with a clear violation list if any check fails:
 
 1. `dist/index.html`, `dist/robots.txt`, `dist/favicon.svg`, `dist/og-image.png` exist. [L7] [L10]
-2. No file in `dist/` (`.html`, `.css`, `.js`) contains `figma.com`, `fonts.googleapis.com`, or
+2. No file in `dist/` (`.html`, `.css`, `.js`) contains `figma.com`, `fonts.googleapis.com` or
    `fonts.gstatic.com`. [L3]
-3. Every local `src`/`href`/`srcset` asset reference in `dist/index.html` (and CSS `url(...)`) resolves to an
-   existing file under `dist/` (ignoring `#fragment`, `mailto:`, and external URLs). [L8]
-4. No external stylesheet/script/font `<link>`/`<script src>` to `http(s)://` hosts in `dist/index.html`. [L3]
-5. Exactly one `<h1>`; its text contains "I’m Rahim Shah, I think before design." [L1] [L8]
-6. Every `<img>` has an `alt` attribute; content images have non-empty `alt`; decorative glow has `alt=""`
-   and `aria-hidden="true"`. [L8]
-7. Section anchors exist: `id="work"`, `id="testimonials"`, `id="contact"`, `id="about"`, `id="top"`; nav links
-   target them (`href="#work"`, `#testimonials`, `#contact`, `#about`); back-to-top has `href="#top"` and an
-   accessible name "Back to top". [L8] [L11]
-8. Content structure: 4 elements with `data-project-card`; 3 with `data-testimonial`; exactly 2 elements with
-   `data-coming-soon` ("Coming soon"); logo strip renders 5 logo items; client label "Worked with →" present. [L1] [L6] [L11]
-9. Copy invariants present verbatim: "Think, sketch, and me + AI = extradentary result. Logical right?",
-   "Content creater at Hoshaan", "A 22 years old designer", "A simple way is to book a call",
-   "In this call, we will discuss on how some small fixes and tweaks could make a big impact on your product. A
-   short 15 min call, big impact.". [L6]
-10. Flag fix: the built HTML contains `🇹🇷` exactly once and `🇦🇫` exactly twice; `🇹🇷 Muhammad Nabi` appears as
-    a single name line (normalized whitespace). [L6] [L11]
-11. Contact: `mailto:rahimshah.mandozay@gmail.com` appears at least twice (contact CTA button + email line);
-    no `<form>` elements exist. [L4]
-12. Launch-state link hiding: no `href="#"`; the strings "View resume", "See live", "Read case study", "Follow
-    me on", "LinkedIn", "X(Twitter)" do not appear in `dist/index.html`; card 1 and card 4 regions contain no
-    link row; cards 2 and 3 contain no "See live". [L5] [L14]
-13. SEO: non-empty `<title>` and `<meta name="description">`; `<html lang="en">`; canonical, `og:title`,
-    `og:description`, `og:url`, `og:image`, `twitter:card`, `twitter:title`, `twitter:description`,
-    `twitter:image` present; canonical and `og:url` equal the effective `SITE_URL` origin (`process.env` read
-    by the script) + `/` (default `https://rahimshah.example/`); `og:image`/`twitter:image` are absolute URLs
-    under that origin ending in `/og-image.png`; favicon link points to `/favicon.svg`. [L10] [L13]
-14. Local font evidence: `dist/` contains bundled `.woff2` (or `.woff`) font files referenced from local CSS;
-    no Google Fonts host strings. [L3]
+3. Every local `src`/`href`/`srcset`/CSS `url(...)` asset reference resolves to a file in `dist/`
+   (ignoring `#fragment`, `mailto:` and external `http(s)` links). [L8]
+4. No external stylesheet/script/font `<link>` or `<script src>` to an `http(s)` host in
+   `dist/index.html`. [L3]
+5. Exactly one `<h1>` containing "I’m Rahim Shah, I think before design."; `<html lang="en">`. [L1] [L8]
+6. Every `<img>` has an `alt` attribute; content images have non-empty alt; the decorative glow
+   has `alt=""` and `aria-hidden="true"`. [L8]
+7. Anchors exist: `id="work"`, `id="testimonials"`, `id="contact"`, `id="about"`, `id="top"`; nav
+   links target `#work`, `#testimonials`, `#contact`, `#about` (desktop, and mobile header has
+   only the `#contact` CTA); back-to-top has `href="#top"` and accessible name "Back to top". [L8]
+   [L15]
+8. Structure: exactly 2 elements with `data-project-card`; card 1 title is "Agrimate AI -
+   AI-powered mobile app to manage crops easier and specific." and card 2 title is "PJ Distributer
+   - Website redesign for higher conversion to make more sales."; card 2 image resolves to the
+   local PJ Distributer asset and card 1 to the Agrimate asset; exactly 3 elements with
+   `data-testimonial`; exactly 1 element containing the static "Coming soon" text (inside card
+   2); "See live" text appears inside both cards and "Read case study →" inside card 1; none of
+   those three project link labels is an `<a>` (no project link anchors, no project URLs);
+   "Worked with →" label present; marquee tracks contain two copies (one `aria-hidden="true"`).
+   [L1] [L6] [L12] [L14] [L17] [L18]
+9. Links: both "Let's talk on your project" CTAs and the header "Let's talk →" as specified; both
+   primary CTAs have `href="https://calendly.com/rahimshah-mandozay/15-minute-call"` and
+   `target="_blank" rel="noopener noreferrer"`; "View resume" has the Google Drive URL with
+   `target="_blank" rel="noopener noreferrer"`; LinkedIn anchor has
+   `https://www.linkedin.com/in/rahimshahmandozay` and X(Twitter) anchor has
+   `https://x.com/rsmandozay`, both with `target="_blank" rel="noopener noreferrer"`; exactly one
+   `mailto:rahimshah.mandozay@gmail.com` anchor for the email line; no `href="#"`; no `<form>`
+   elements; header "Let's talk →" links to `#contact`. [L4] [L5] [L14]
+10. Copy invariants verbatim: "Think, sketch, and me + AI = extradentary result. Logical right?",
+    "Content creater at Hoshaan", "A 22 years old designer", "PJ Distributer - Website redesign
+    for higher conversion to make more sales.", "A simple way is to book a call", "In this call,
+    we will discuss on how some small fixes and tweaks could make a big impact on your product. A
+    short 15 min call, big impact.", "2+ years of experience in the industry" not followed by a
+    period, and the About bio ending exactly "...that’s why I like it.." (double period). Desktop
+    punctuation is used in the single built page at every viewport. [L6]
+11. Testimonials: one `🇹🇷` and two `🇦🇫`; names Muhammad Nabi, Shekiba Naseri, Rahim Dad Azimi;
+    positions "Founder of codewithnabi.dev", "CEO of Talentforge hub", "Content creater at
+    Hoshaan"; exactly two avatar `<img>` elements with alts "Portrait of Muhammad Nabi" and
+    "Portrait of Rahim Dad Azimi"; exactly one `[data-avatar-placeholder]` element (Shekiba
+    Naseri's card) containing no `<img>`, with no text/initials, styled as a 56px circle with
+    background `#F4F7F2`. [L6] [L12] [L18]
+12. Fonts: `dist/` contains bundled `.woff2` (or `.woff`) Inter files referenced by local CSS and
+    declares weight 350/400/500 usage; no Google Fonts host strings. [L3]
+13. SEO: non-empty `<title>` and description; canonical/`og:title`/`og:description`/`og:url`/
+    `og:image`/`twitter:card`/`twitter:title`/`twitter:description`/`twitter:image` present;
+    canonical and `og:url` equal the effective `SITE_URL` origin + `/` (default
+    `https://rahimshah.example/`); `og:image` and `twitter:image` are absolute URLs ending in
+    `/og-image.png`; favicon link points to `/favicon.svg`. [L10] [L13]
 
 ### `npm run test:e2e` — Playwright Smoke Scenarios
 
-Config: `playwright.config.ts` with Chromium, `webServer` = fresh `npm run build && npm run preview` on
-`127.0.0.1:4321`, `reuseExistingServer: true`, screenshots saved full-page to
-`test-results/screenshots/{desktop-1440,tablet-1024,mobile-390}.png`. [L8]
+Config: `playwright.config.ts` Chromium only, `webServer` = fresh `npm run build && npm run
+preview` on `127.0.0.1:4321`, `reuseExistingServer: true`; screenshots saved full-page to
+`test-results/screenshots/{desktop-1440,laptop-1280,tablet-1024,mobile-390}.png`. [L8]
 
-For **every viewport** (1440×900, 1024×768, 390×844):
+For **every viewport** (1440×900, 1280×800, 1024×768, 390×844):
 
-- Page loads with no console errors and no failed network requests (status ≥ 400 or request failures); all
-  fonts/images come from the same origin as the page. [L3] [L8]
+- Loads with zero console errors and zero failed (≥400) or failed network requests; all fonts and
+  images are same-origin. [L3] [L8]
 - No horizontal page overflow: `document.documentElement.scrollWidth <= window.innerWidth`. [L8]
-- Hero `h1` is visible with the expected text; `#work`, `#testimonials`, `#contact`, `#about` exist, and each
-  scrolls into view when its nav/anchor is activated. [L8] [L11]
-- 4 project cards and 3 testimonial cards are present; "Coming soon" appears on exactly 2 cards; card 1 has no
-  live/case-study links; no "View resume", "See live", "Read case study →", "Follow me on", "LinkedIn",
-  "X(Twitter)" text is visible/attached. [L5] [L6] [L14]
-- Both `mailto:` links exist with `href="mailto:rahimshah.mandozay@gmail.com"`. [L4]
-- Saved full-page screenshot exists for human visual comparison. [L8]
+  [L20]
+- Hero `h1` visible with "I’m Rahim Shah, I think before design."; `#work`, `#testimonials`,
+  `#contact`, `#about` exist and scroll into view when navigated. [L8] [L11]
+- Exactly 2 project cards and 3 testimonial cards. Card 1 title is "Agrimate AI - AI-powered
+  mobile app to manage crops easier and specific."; card 2 title is "PJ Distributer - Website
+  redesign for higher conversion to make more sales." with the PJ Distributer laptop image
+  loaded. Exactly one "Coming soon" (on card 2); card 1 has no visible "Coming soon"; both cards
+  show "See live" and card 1 shows "Read case study →", and all three labels are plain elements
+  with no `href` (zero project link anchors in the project section).
+- The "View resume" button is visible with the Google Drive href, `target="_blank"` and `rel`
+  containing `noopener noreferrer`; both "Let's talk on your project" CTAs have the Calendly href,
+  `target="_blank"` and `noopener noreferrer`; the email link is
+  `mailto:rahimshah.mandozay@gmail.com`; the LinkedIn link has the LinkedIn href and the
+  X(Twitter) link has `href="https://x.com/rsmandozay"`, both with `target="_blank"` and `rel`
+  containing `noopener noreferrer`; no `a[href="#"]` exists; no `<form>` exists. [L4] [L5] [L14]
+- Testimonials: the Shekiba Naseri card shows a `[data-avatar-placeholder]` element that is
+  visible, 56×56px, has computed `background-color: rgb(244, 247, 242)`, has no text content and
+  contains no `<img>`; the Muhammad Nabi and Rahim Dad Azimi cards each show an `<img>` avatar
+  with non-empty alt text. [L12] [L18]
+- Copy at every viewport: the About subheading is exactly "2+ years of experience in the
+  industry" (no trailing period) and the bio text ends with "it.." (double period). [L6]
+- Header at scroll 0: is in flow (not `position: fixed`), dark background; after scrolling so
+  `#work` reaches the top zone, header is fixed to the top with white background and dark text;
+  after scrolling back near the top, header is no longer fixed. [L15]
+- Reduced-motion check (context with `reducedMotion: 'reduce'`): marquee elements have no running
+  animation and transitions are disabled. [L9] [L17]
 
 Viewport-specific:
 
-- **1440 (desktop)**: nav links Work/Testimonials/Contact/About are visible with correct `href`s; hamburger
-  toggle is hidden; clicking "Work" puts `#work` in the viewport. [L11]
-- **1024 and 390 (hamburger tiers)**: toggle is visible with `aria-expanded="false"` and
-  `aria-controls="menu"`; menu links are not visible initially. Clicking the toggle sets `aria-expanded="true"`
-  and shows the menu links; clicking a menu link closes the menu (`aria-expanded="false"`) and reaches its
-  section target. Reopening and pressing `Escape` closes the menu and returns focus to the toggle. [L8] [L9] [L11]
-- **390 (mobile)**: accent hero CTA "Let’s talk on your project" is visible; "View resume" is absent; Work
-  cards stack in one column; testimonials show one card per snap width in a horizontally scrollable strip
-  without causing page-level overflow. [L5] [L11] [L14]
+- **1440 (desktop):** nav links Work / Testimonials / Contact / About are visible with the right
+  `href`s; no hamburger button exists; desktop hero portrait asset is visible; hero tag strip is
+  visible and its track has a running animation; "Worked with →" label is visible and not
+  animated while the logo track is animated; project grid has 2 columns (card 1 Agrimate and card
+  2 PJ Distributer share a row); testimonials have 3 columns; Contact box has rounded corners and
+  horizontal inset; About portrait box is 148×148. Clicking "Work" lands `#work` visibly below
+  the pinned header. Hovering a card image changes its transform scale; hovering the About
+  portrait changes its transform scale; hovering a primary "Let's talk on your project" button
+  yields a transparent background, a 2px solid `rgb(211, 255, 0)` border and `rgb(211, 255, 0)`
+  label; hovering "View resume" yields a transparent background, a 2px solid `rgb(31, 31, 31)`
+  border and a white label; neither hover changes the button's bounding box. [L16] [L17] [L18]
+  [L19]
+- **1280 (laptop):** desktop layout retained and scaled; no horizontal overflow; header follows
+  the same pin/unpin rule; content sizes shrink with the viewport. [L20]
+- **1024 (tablet tier):** no horizontal overflow; layout intact; header follows the same
+  pin/unpin rule. [L15] [L20]
+- **390 (mobile):** header contains "Available" + green dot and "Let's talk →" only; no nav links
+  and no hamburger; hero order is portrait image → h1 → description → primary "Let's talk on your
+  project" → "View resume", both buttons full-width; tag strip is hidden; "Worked with →" label
+  is hidden while the logo track animates/clips; Work cards stack in one column with card 1
+  Agrimate above card 2 PJ Distributer; testimonials form a horizontal scroll strip
+  (`scrollWidth > clientWidth`) with hidden scrollbar styling, one card per snap, and scrolling
+  the strip moves to the next card without changing page `scrollLeft`/overflow; Contact box spans
+  the full viewport width with zero side inset and hides the description; About portrait box is
+  74×74; back-to-top is 48×48; Shekiba's placeholder circle stays 56×56. [L18] [L19] [L20]
 
 ### Acceptance Criteria
 
-- **AC1 — Build & scripts**: `npm run check` exits 0 with zero errors; `npm run build` exits 0 and emits
-  `dist/index.html`; `npm run verify` exits 0; `npm run test:e2e` exits 0. [L8]
-- **AC2 — Structure & copy**: one `<h1>`; sections `work`, `testimonials`, `contact`, `about`; 4 project cards,
-  3 testimonials, 2 "Coming soon" notes; all copy invariants pass; exactly one 🇹🇷 flag in the Muhammad Nabi
-  line. [L1] [L6] [L11]
-- **AC3 — Self-contained assets**: zero occurrences of `figma.com`, `fonts.googleapis.com`, or
-  `fonts.gstatic.com` in `dist/`; all local asset references resolve; bundled local Inter font files exist. [L3] [L8]
-- **AC4 — Link behavior**: `mailto:` links present ≥2; launch-state hiding checks pass; no `href="#"`; no
-  invented labels; no `<form>`. [L4] [L5] [L14]
-- **AC5 — Responsive & menu**: Playwright scenarios for 1440/1024/390 pass (visibility, hamburger open/close,
-  Escape + focus return, anchor targets, zero horizontal overflow); 3 screenshots saved. [L8] [L9] [L11]
-- **AC6 — SEO**: title, description, canonical, OG/Twitter tags, local `og-image.png`, `favicon.svg`,
-  `robots.txt`, and `lang="en"` verified; `SITE_URL` env override changes canonical/OG origin on rebuild, and
-  default output uses `https://rahimshah.example`. [L10] [L13]
-- **AC7 — Data-driven extensibility**: temporarily filling `resumeUrl`, a `liveUrl`, a `caseStudyUrl`, one
-  social URL, and a project `comingSoon: false` makes the matching elements appear after rebuild with no
-  `.astro` edits (then restored to empty launch state); recorded as implementation evidence. [L5] [L12] [L14]
-- **AC8 — Interaction & accessibility basics**: keyboard focus-visible styles exist on links/buttons/cards;
-  Escape returns focus to toggle; `prefers-reduced-motion` disables transitions/smooth scroll; all `<img>` have
-  alt attributes; one `<h1>`; header/nav/main/footer landmarks exist. [L8] [L9]
-- **AC9 — Git hygiene**: git repo initialized on `main`; `.gitignore` excludes `node_modules/`, `dist/`,
-  `.astro/`, test artifacts, and `.env`; `.env.example` and `README.md` document `SITE_URL`, content editing,
-  asset replacement, and verification commands. [L7] [L13]
-- **AC10 — Visual fidelity**: saved screenshots reviewed against both reference PNGs at desktop and mobile;
-  only the documented deviations differ (4-card grid, hamburger on mobile, emoji flags, hidden empty-URL
-  links, temporary duplicate project image). [L11] [L12] [L14]
-- **AC11 — Security boundary**: fresh review confirms no secrets, no remote runtime dependencies, no forms,
-  correct `mailto:` address, and `.gitignore` coverage; human approval recorded for the Auth & Security gate. [L4] [L7]
+- **AC1 — Build & scripts:** `npm run check` exits 0 with zero errors; `npm run build` exits 0 and
+  emits `dist/index.html`; `npm run verify` exits 0; `npm run test:e2e` exits 0. [L8]
+- **AC2 — Structure & copy:** one `<h1>`; sections `work`, `testimonials`, `contact`, `about`;
+  exactly 2 project cards — card 1 Agrimate AI (`case-study`), card 2 "PJ Distributer - Website
+  redesign for higher conversion to make more sales." (`coming-soon`, one static grey "Coming
+  soon"); 3 testimonials with the exact titles/descriptions/names/positions/flags, with Shekiba
+  Naseri using the default placeholder avatar; all copy invariants verbatim with desktop
+  punctuation at every viewport ("industry" without period; bio ends "it.."). [L1] [L6] [L14]
+  [L18]
+- **AC3 — Self-contained assets & fonts:** zero occurrences of `figma.com`,
+  `fonts.googleapis.com` or `fonts.gstatic.com` in `dist/`; all local asset references resolve;
+  Inter 350/400/500 bundled locally; hero, Agrimate, PJ Distributer, testimonial, logo, dot, glow
+  and About assets derive from the exported Figma files per the Asset Manifest; Shekiba's card
+  has no avatar image request and uses the CSS placeholder circle. [L3] [L12] [L18]
+- **AC4 — Supplied links:** both primary CTAs → Calendly; "View resume" → Google Drive; email
+  line → `mailto:`; LinkedIn → LinkedIn profile; X(Twitter) → `https://x.com/rsmandozay`; all
+  external anchors use `target="_blank" rel="noopener noreferrer"`; no project links exist for
+  either project, so "See live" (both cards) and "Read case study →" (card 1) render as plain
+  text with no `href`; no `href="#"`; no `<form>`; "Coming soon" is static text. [L4] [L5] [L14]
+- **AC5 — Header & navigation:** desktop nav links + CTA; mobile only Available + dot and "Let's
+  talk →" with no hamburger/nav links; in-flow dark over hero, pinned fixed white from `#work`
+  onward, unpinned above; no layout shift; anchor scroll offset works. Verified by Playwright. [L9]
+  [L15]
+- **AC6 — Marquee & motion:** hero tags loop seamlessly on desktop and are hidden on mobile; the
+  logo track loops seamlessly with "Worked with →" fixed on desktop and hidden on mobile;
+  reduced-motion stops animation. [L9] [L17]
+- **AC7 — Hover & focus:** on hover-capable devices project card images and the About portrait
+  scale slightly; primary buttons become transparent with a 2px `#D3FF00` border and `#D3FF00`
+  label; "View resume" becomes transparent with a 2px `#1F1F1F` border and white label (border
+  matches each button's own fill color); focus-visible outlines exist on all interactive
+  elements; no layout shift. [L9] [L16]
+- **AC8 — Testimonials:** reusable card with title/description/image/flag/name/position; missing
+  image falls back to the default 56px `#F4F7F2` placeholder circle (Shekiba Naseri); desktop
+  3-column row; mobile horizontal snap strip showing one card per snap with the next card
+  peeking and no visible scrollbar; no page-level horizontal overflow. [L12] [L18] [L20]
+- **AC9 — Responsive layout:** 1440px and 390px match the Figma frames; laptop widths
+  1025–1439px scale fluidly with no overflow; ≤1024px and ≤768px tiers applied as specified;
+  Contact box full-bleed on mobile; hero image-first on mobile; Work one column on mobile. [L19]
+  [L20]
+- **AC10 — SEO:** title, description, canonical, OG/Twitter tags, local `og-image.png`,
+  `favicon.svg`, `robots.txt`, `lang="en"` verified; `SITE_URL` override changes canonical/OG
+  origin on rebuild; default uses `https://rahimshah.example`. [L10] [L13]
+- **AC11 — Data-driven extensibility:** temporarily filling project URLs (a `liveUrl` and card
+  1's `caseStudyUrl`) and appending a third project object makes the matching project labels
+  become external anchors and adds a new row after rebuild with no `.astro` edits (then restored);
+  recorded as evidence. [L1] [L5] [L14]
+- **AC12 — Git hygiene, docs & security boundary:** `.gitignore` excludes `node_modules/`,
+  `dist/`, `.astro/`, test artifacts and `.env*`; README documents `SITE_URL`, content editing,
+  asset mapping and verification commands; fresh review confirms no secrets, no third-party
+  runtime requests, no forms, correct outbound URLs/`rel` attributes, and human approval recorded
+  for Auth & Security. [L4] [L7] [L8] [L13]
 
 ### Required Verification Gates (Tier 3 — Comprehensive)
 
-- **`static_and_unit_tests` (REQUIRED)**: `npm run check` && `npm run build` && `npm run verify` && `npm run test:e2e`
-  — covers type-checking, build, dist audit, and Playwright smoke (viewports 1440/1024/390). [L8]
-- **`security_diff_scan` (REQUIRED)**: `cwn review --repo . --base main --head HEAD --json` — deterministic
-  secret/injection/weakened-test diff scan once the repo has git history. [L7] [L8]
-- **`independent_fresh_review` (REQUIRED)**: fresh-context verification with saved evidence (command output,
-  audit summary, screenshots + comparison notes against reference PNGs). [L8] [L11]
-- **`human_approval_gate` (REQUIRED)**: mandatory explicit human approval for the Auth & Security gate before
-  completion. [L7] [L8]
-- **Not applicable**: `architecture_check` (non-Flutter; architecture verified structurally by review),
-  `database_migration_and_rls` (no database), `performance_regression` (no performance hot path; static
+- **`static_and_unit_tests` (REQUIRED):** `npm run check` && `npm run build` && `npm run verify` &&
+  `npm run test:e2e` — type checking, build, dist audit and Playwright smoke (1440/1280/1024/390).
+  [L8]
+- **`security_diff_scan` (REQUIRED):** `cwn review --repo . --base main --head HEAD --json` —
+  secret/injection/weakened-test diff scan. [L7] [L8]
+- **`independent_fresh_review` (REQUIRED):** fresh-context verification with saved evidence
+  (command output, audit summary, screenshots at 1440/1280/1024/390 and comparison notes against
+  the Figma reference PNGs). [L8] [L11]
+- **`human_approval_gate` (REQUIRED):** explicit human approval for the Auth & Security gate
+  before completion. [L7] [L8]
+- **Not applicable:** `architecture_check` (non-Flutter; structure verified by review),
+  `database_migration_and_rls` (no database), `performance_regression` (no hot path; static
   assets only). [L1] [L2]
-- Project memory note: `cwn plan` reported 0 verified memory entries / 0 retro lessons at planning time (greenfield). [L8]
+- Project memory note: `cwn plan` reported 0 verified memory entries / 0 retro lessons at
+  planning time (greenfield). [L8]
 
 ## Open Questions
 
-None. All 14 interview decisions (L1–L14) are current, with zero deferred records and zero contradictions.
+None. All previously open items are resolved and reflected in the requirements above:
+X(Twitter) is `https://x.com/rsmandozay`; there are no project links for either project, so the
+"See live" (both cards) and "Read case study →" (card 1) labels stay visible as plain non-anchor
+text [L5] [L14]; the second project is PJ Distributer with title "PJ Distributer - Website
+redesign for higher conversion to make more sales.", the `Casestudy - pjdistributer.svg` image
+and `coming-soon` type [L6] [L12]; Shekiba Naseri has no photo, so missing testimonial images use
+the default 56px `#F4F7F2` circle placeholder [L12] [L18]; button hover keeps the middle
+transparent with a 2px border in each button's own fill color (primary `#D3FF00`, "View resume"
+`#1F1F1F`) [L16]; and punctuation follows the desktop frame at every viewport [L6].
 
 ## Future Inputs (Non-Blocking, No Code Changes Needed)
 
-- Real URLs for: resume (`hero.resumeUrl`), LinkedIn and X(Twitter) (`socials[].url`), project live/case-study
-  links (`projects[].liveUrl`, `caseStudyUrl`), and `comingSoon` flags. [L5]
-- Original 1×/2× exports for `agrimate-field.png` and `agrimate-phone.png` to replace the screenshot extract and
-  temporary stand-in. [L12]
-- Production domain to set as `SITE_URL` at deploy time (replaces `https://rahimshah.example`). [L13]
-- Optional later copy cleanups ("extradentary", "Content creater", testimonial wording, duplicate project
-  entries, double period) — only with explicit approval. [L6]
+- Optional project URLs (currently intentionally none) → `projects[].liveUrl` /
+  `projects[].caseStudyUrl`; the existing labels then become external anchors automatically.
+- Optional photo for Shekiba Naseri → set `image` / `imageAlt` on her testimonial; the default
+  placeholder is replaced automatically.
+- Production domain → set `SITE_URL` at build/deploy time (replaces `https://rahimshah.example`).
+- Optional later copy cleanups (e.g. "extradentary", "Content creater") — only with explicit
+  approval; not part of this spec. [L6]

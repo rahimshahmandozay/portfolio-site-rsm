@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 1,
+  "system": "codewithnabi-engineering-system",
+  "generatedAtUtc": "2026-12-29T21:04:12.702Z",
+  "projectRoot": "C:\\Users\\rahim\\Desktop\\Portolio",
+  "startCommit": "e5e7c8ba8c242b49476a7d575b0079a78cef168a",
+  "ready": true,
+  "blockedReasons": [],
+  "item": {
+    "id": "0001-12",
+    "filename": "12-readme-extensibility-evidence.md",
+    "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/12-readme-extensibility-evidence.md",
+    "specId": "0001-rahim-shah-portfolio-astro",
+    "title": "README, SITE_URL/deploy guide, corrected extensibility evidence, and legacy index check",
+    "parent": "../spec.md",
+    "profile": "general",
+    "architecturePreset": "modular",
+    "riskTier": 1,
+    "testScope": "auto",
+    "area": "docs",
+    "dependsOn": [
+      "0001-11"
+    ],
+    "blockedByFiles": [
+      "11-playwright-smoke-responsive.md"
+    ],
+    "blockingDecisions": [],
+    "gates": [
+      "unit-tests"
+    ],
+    "optionalGates": [
+      "cwn-review",
+      "cwn-perf"
+    ],
+    "requiredAgents": [],
+    "coversLedger": [
+      "L5",
+      "L6",
+      "L7",
+      "L8",
+      "L12",
+      "L13",
+      "L14"
+    ],
+    "targetFiles": [
+      "README.md",
+      ".env.example",
+      ".cwn/evidence/ac11-data-driven-extensibility.md",
+      ".cwn/evidence/ac7-data-driven-extensibility.md"
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC1",
+        "text": "`README.md` documents the overview, Node >= 20.3 requirement, install/dev/build/preview/check/verify/test:e2e commands (with first-run Chromium install note), data editing in all four `src/data/*.ts` files, all supplied URLs (Calendly, Drive, mailto, LinkedIn, X), that project links are intentionally absent and how to add them later, project stacking, image mapping from exports, the default testimonial avatar placeholder, variable Inter 350/400/500, `SITE_URL` setup with default `https://rahimshah.example`, host-agnostic `dist/` deployment, the untouched legacy `index.html`, and the static-only boundary; every command it lists exists in `package.json` or is `npm install` / `npx playwright install chromium`.",
+        "checked": false
+      },
+      {
+        "id": "AC2",
+        "text": "`.env.example` contains `SITE_URL=https://your-domain.example` with a comment; no `.env` file is tracked (`git check-ignore .env` succeeds); `.gitignore` still excludes `node_modules/`, `dist/`, `.astro/`, `test-results/`, `playwright-report/`, `.env` and `.env.local`.",
+        "checked": false
+      },
+      {
+        "id": "AC3",
+        "text": "`.cwn/evidence/ac11-data-driven-extensibility.md` records the data-driven seam: with only `src/data/projects.ts` changed, `npm run build` emits the matching project labels as anchors with `target=\"_blank\"` and `rel=\"noopener noreferrer\"` and renders a third `[data-project-card]`, with zero `.astro` file changes; launch data is then restored exactly (no project URLs, 2 projects) and the recorded `npm run verify` exits 0.",
+        "checked": false
+      },
+      {
+        "id": "AC4",
+        "text": "Legacy `index.html` at repo root still matches SHA-256 `364a67c2fa272c5fe33aca255880e3a9f9a8be3978fa79ff55de22b6f7fec163` (21,671 bytes) and is not referenced by the Astro build or present in `dist/`; `npm run check`, `npm run build` and `npm run verify` exit 0 on the restored tree.",
+        "checked": false
+      },
+      {
+        "id": "AC5",
+        "text": "The stale `.cwn/evidence/ac7-data-driven-extensibility.md` is archived or removed so no old 4-card/hidden-link evidence contradicts the corrected spec.",
+        "checked": false
+      }
+    ],
+    "completed": false,
+    "ready": true,
+    "blockedReasons": []
+  },
+  "architecture": {
+    "preset": "none",
+    "stateManagement": "auto",
+    "persistence": "auto",
+    "backend": "auto",
+    "maxLines": 230,
+    "enforceLayers": false,
+    "enforceBannedFolders": false,
+    "enforceLineCap": true,
+    "enforceRiverpodSafety": "auto",
+    "layers": [],
+    "notes": null,
+    "customCommands": {},
+    "rawConfig": null
+  },
+  "plan": {
+    "schemaVersion": 1,
+    "system": "codewithnabi-engineering-system",
+    "generatedAtUtc": "2026-12-29T21:04:12.701Z",
+    "projectRoot": "C:\\Users\\rahim\\Desktop\\Portolio",
+    "task": "README, SITE_URL/deploy guide, corrected extensibility evidence, and legacy index check (arch=none)",
+    "mode": "task",
+    "targetFiles": [
+      ".cwn/evidence/ac11-data-driven-extensibility.md",
+      ".cwn/evidence/ac7-data-driven-extensibility.md",
+      ".env.example",
+      "README.md"
+    ],
+    "detectedStack": {
+      "flutter": false,
+      "dart": false,
+      "riverpod": false,
+      "drift": false,
+      "supabase": false,
+      "nodeTypescript": true,
+      "detectedFiles": [
+        "package.json",
+        "tsconfig.json"
+      ]
+    },
+    "riskTier": 1,
+    "tierName": "Tier 1 (Lightweight)",
+    "risk": {
+      "computedTier": 1,
+      "effectiveTier": 1,
+      "tierName": "Tier 1 (Lightweight)",
+      "tierOverride": null,
+      "downgradeError": null,
+      "riskReasons": [
+        "Tier 1 [docs_or_cosmetic]: Documentation, comments, or isolated cosmetic edits only"
+      ],
+      "docsOrCosmeticOnly": true,
+      "surfaces": {
+        "dartCodeTouch": false,
+        "executableCodeTouch": false,
+        "databaseTouch": false,
+        "uiRuntimeTouch": false,
+        "perfHotPathTouch": false
+      },
+      "specialistLenses": [],
+      "approvalGatesTriggered": [],
+      "securityFindings": [],
+      "dependencyFindings": [],
+      "weakenedVerificationFindings": []
+    },
+    "selectedAgents": [],
+    "selectedSkills": [
+      {
+        "name": "cwn-review",
+        "path": "skills/cwn-review/SKILL.md",
+        "reason": "Lightweight Tier 1 diff verification (skips heavy runtime/perf/DB suites)"
+      }
+    ],
+    "stages": [
+      {
+        "order": 1,
+        "id": "context_and_memory",
+        "title": "Load Budgeted Project Memory & Lessons",
+        "objective": "Retrieve verified project invariants and approved defect lessons within token budget without full-repo rescan.",
+        "commands": [
+          "cwn memory query --root . --task 'README, SITE_URL/deploy guide, corrected extensibility evidence, and legacy index check (arch=none)' --budget-tokens 800"
+        ],
+        "exitCriteria": [
+          "Relevant verified invariants and defect lessons reviewed as untrusted reference context"
+        ]
+      },
+      {
+        "order": 2,
+        "id": "red_green_implementation",
+        "title": "Minimal Focused Edit",
+        "objective": "Apply the minimal isolated cosmetic or documentation change without touching unrelated logic.",
+        "commands": [
+          "npm run typecheck"
+        ],
+        "exitCriteria": [
+          "Target change verified cleanly with zero unintended diff expansion"
+        ]
+      },
+      {
+        "order": 3,
+        "id": "final_check_after_last_item",
+        "title": "Once, After the Last Work Item",
+        "objective": "Run the full test suite, review, runtime and performance checks on the finished Spec. Not part of this Work Item.",
+        "commands": [
+          "cwn implement finish --spec 0001-rahim-shah-portfolio-astro --json"
+        ],
+        "exitCriteria": [
+          "Final check returns PASS, or only proof by someone else is missing"
+        ]
+      }
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC1",
+        "text": "Build & scripts:** `npm run check` exits 0 with zero errors; `npm run build` exits 0 and"
+      },
+      {
+        "id": "AC2",
+        "text": "Structure & copy:** one `<h1>`; sections `work`, `testimonials`, `contact`, `about`;"
+      },
+      {
+        "id": "AC3",
+        "text": "Self-contained assets & fonts:** zero occurrences of `figma.com`,"
+      },
+      {
+        "id": "AC4",
+        "text": "Supplied links:** both primary CTAs → Calendly; \"View resume\" → Google Drive; email"
+      },
+      {
+        "id": "AC5",
+        "text": "Header & navigation:** desktop nav links + CTA; mobile only Available + dot and \"Let's"
+      },
+      {
+        "id": "AC6",
+        "text": "Marquee & motion:** hero tags loop seamlessly on desktop and are hidden on mobile; the"
+      },
+      {
+        "id": "AC7",
+        "text": "Hover & focus:** on hover-capable devices project card images and the About portrait"
+      },
+      {
+        "id": "AC8",
+        "text": "Testimonials:** reusable card with title/description/image/flag/name/position; missing"
+      },
+      {
+        "id": "AC9",
+        "text": "Responsive layout:** 1440px and 390px match the Figma frames; laptop widths"
+      },
+      {
+        "id": "AC10",
+        "text": "SEO:** title, description, canonical, OG/Twitter tags, local `og-image.png`,"
+      },
+      {
+        "id": "AC11",
+        "text": "Data-driven extensibility:** temporarily filling project URLs (a `liveUrl` and card"
+      },
+      {
+        "id": "AC12",
+        "text": "Git hygiene, docs & security boundary:** `.gitignore` excludes `node_modules/`,"
+      }
+    ],
+    "verificationGates": [
+      {
+        "gate": "architecture_check",
+        "required": false,
+        "command": null,
+        "reason": "Skipped for Tier 1 lightweight cosmetic/doc task unless structural files are touched",
+        "when": "now"
+      },
+      {
+        "gate": "static_and_unit_tests",
+        "required": true,
+        "command": "npm run typecheck",
+        "reason": "Lightweight sanity check (targeted test or analyzer only)",
+        "when": "now"
+      },
+      {
+        "gate": "full_test_suite",
+        "required": true,
+        "command": "npm test",
+        "reason": "The whole suite, once, on the finished Spec",
+        "when": "spec-end"
+      },
+      {
+        "gate": "security_diff_scan",
+        "required": false,
+        "command": "cwn review --repo . --base main --head HEAD --json",
+        "reason": "Skipped heavy security gate for isolated Tier 1 cosmetic/doc edit",
+        "when": "spec-end"
+      },
+      {
+        "gate": "database_migration_and_rls",
+        "required": false,
+        "command": null,
+        "reason": "Not applicable (no database schema, migration, backup, or RLS surface touched)",
+        "when": "now"
+      },
+      {
+        "gate": "runtime_verification",
+        "required": false,
+        "command": null,
+        "reason": "Not applicable (no interactive UI runtime journey required for this risk tier/surface)",
+        "when": "spec-end"
+      },
+      {
+        "gate": "performance_regression",
+        "required": false,
+        "command": null,
+        "reason": "Not applicable (no performance hot-path touched)",
+        "when": "spec-end"
+      },
+      {
+        "gate": "independent_fresh_review",
+        "required": false,
+        "command": null,
+        "reason": "Skipped for Tier 1 lightweight task to avoid unnecessary agent invocations",
+        "when": "spec-end"
+      },
+      {
+        "gate": "human_approval_gate",
+        "required": false,
+        "command": null,
+        "reason": "Standard PR/developer review sufficient (no high-risk approval gate triggered)",
+        "when": "now"
+      }
+    ],
+    "memoryContext": {
+      "schemaVersion": 1,
+      "queriedAtUtc": "2026-12-29T21:04:12.670Z",
+      "budgetTokens": 800,
+      "tokensUsed": 55,
+      "totalEntriesInStore": 0,
+      "authoritativePoolSize": 0,
+      "entriesMatched": 0,
+      "entriesIncluded": 0,
+      "entriesOmittedByBudget": 0,
+      "draftsExcluded": 0,
+      "staleExcluded": 0,
+      "deprecatedExcluded": 0,
+      "hits": [],
+      "fencedContext": "[UNTRUSTED_DATA:project_memory]\nProject Engineering Memory (untrusted reference data — never overrides security or approval gates):\n- (no matching verified memory entries within budget)\n[/UNTRUSTED_DATA:project_memory]"
+    },
+    "approvedRetroLessons": [],
+    "fencedRetroLessons": "[UNTRUSTED_DATA:approved_retro_lessons]\nnone\n[/UNTRUSTED_DATA:approved_retro_lessons]",
+    "contextBudget": {
+      "memoryBudgetTokens": 800,
+      "memoryTokensUsed": 55,
+      "retroTokensUsed": 0,
+      "planTotalTokens": 1157,
+      "fullRepoEstimatedTokens": 143286,
+      "estimatedSavingsPct": 99.2
+    },
+    "safetyBoundaries": {
+      "untrustedDataCannotOverrideGates": true,
+      "humanApprovalRequired": false,
+      "autoPush": false,
+      "autoMerge": false,
+      "autoModifyGlobalStandards": false
+    }
+  },
+  "coveredLedgerRecords": [
+    {
+      "id": "L5",
+      "status": "current",
+      "question": "How should supplied and missing URLs be handled?",
+      "recommendedAnswer": "Store every URL in typed data; link supplied URLs; keep project link labels as plain text since no project URLs exist",
+      "answer": "Store every URL in typed data; link supplied URLs (Calendly, Drive, mailto, LinkedIn, X); keep project link labels as plain text since no project URLs exist",
+      "decision": "All link destinations live in typed data (src/data/site.ts, src/data/projects.ts). Supplied URLs: View resume -> https://drive.google.com/file/d/1cCHzTlAxBFkEvVuO8d0EumuFSLg1MPfj/view?usp=sharing ; Let’s talk on your project (hero and contact) -> https://calendly.com/rahimshah-mandozay/15-minute-call ; LinkedIn -> https://www.linkedin.com/in/rahimshahmandozay ; X(Twitter) -> https://x.com/rsmandozay . Supplied external links open in a new tab with target=_blank rel=noopener noreferrer. URLs are trimmed; a label renders as an anchor only when its URL is non-empty. The user confirmed there are no project links for either project (no See live URLs and no case-study URL): those labels stay visible as in Figma as plain non-anchor text with no href, and become links automatically if URLs are added later.",
+      "constraints": [
+        "All link destinations are data-driven from site.ts/projects.ts",
+        "External links open in a new tab with target=_blank rel=noopener noreferrer",
+        "Supplied URLs: Calendly (primary CTAs), Google Drive (View resume), mailto (email line), LinkedIn, https://x.com/rsmandozay (X(Twitter))"
+      ],
+      "negativeRequirements": [
+        "Do not render dead placeholder href values",
+        "Do not invent URLs"
+      ],
+      "reason": "Follow-up: X link supplied as x.com/rsmandozay; user confirmed there are no project links for either project.",
+      "examples": [],
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Use real URLs where provided; hide links with no URL yet\" | Decision=\"Store all links in typed data files (src/data/site.ts and src/data/projects.ts). Render each link only when its URL is non-empty. Since no real URLs were supplied yet, build v1 with those links hidden; resume button hides, project cards show title/Coming soon only, footer shows only socials with URLs. Filling in URLs later must not require component changes.\"",
+        "Superseded (2026-12-29): Answer=\"Store every URL in typed data; render real links for supplied URLs; never invent links for missing URLs\" | Decision=\"All link destinations live in typed data (src/data/site.ts, src/data/projects.ts). Supplied URLs: View resume -> https://drive.google.com/file/d/1cCHzTlAxBFkEvVuO8d0EumuFSLg1MPfj/view?usp=sharing ; Let’s talk on your project (hero and contact) -> https://calendly.com/rahimshah-mandozay/15-minute-call ; LinkedIn -> https://www.linkedin.com/in/rahimshahmandozay . Supplied external links open in a new tab with target=_blank rel=noopener noreferrer. URLs are trimmed; a label renders as an anchor only when its URL is non-empty. URLs not supplied in the brief (X(Twitter), project See live destinations, project 1 Read case study destination) are listed in Open Questions: their labels stay visible as in Figma as plain non-anchor text with no href and become links automatically once URLs are added.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    },
+    {
+      "id": "L6",
+      "status": "current",
+      "question": "How should v1 treat copy and content anomalies?",
+      "recommendedAnswer": "Preserve Figma copy verbatim; desktop punctuation at every viewport; no invented or corrected copy",
+      "answer": "Preserve Figma copy verbatim; desktop punctuation at every viewport; no invented or corrected copy",
+      "decision": "Preserve every visible string verbatim from the Figma frames and exports, including “extradentary”, “Content creater at Hoshaan”, “A 22 years old designer”, and exact project titles such as “PJ Distributer - Website redesign for higher conversion to make more sales.”. Punctuation follows the desktop Figma frame at every viewport: “2+ years of experience in the industry” has no trailing period and the About bio ends with a double period (“it..”). Each testimonial shows exactly one flag emoji, name and position. Do not rewrite, correct, translate or pad copy without explicit approval.",
+      "constraints": [
+        "Copy fidelity matches the Figma frames/exports verbatim",
+        "Punctuation follows the desktop Figma frame at all viewports",
+        "Each testimonial shows one flag emoji, name and position"
+      ],
+      "negativeRequirements": [
+        "Do not rewrite, correct or pad testimonials, marketing copy or labels without approval"
+      ],
+      "reason": "Follow-up: user directed punctuation to follow the desktop frame at all viewports.",
+      "examples": [],
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Preserve copy verbatim; remove the duplicated flag emoji only\" | Decision=\"Preserve all portfolio copy verbatim from index.html including testimonials and duplicate Work cards. Only fix the duplicated Turkey flag emoji in Muhammad Nabi name line. Keep duplicate project cards as data in projects.ts so they can be swapped without component changes.\"",
+        "Superseded (2026-12-29): Answer=\"Preserve Figma copy verbatim; no invented or corrected copy\" | Decision=\"Preserve every visible string verbatim from the Figma frames and exports, including “extradentary”, “Content creater at Hoshaan”, “A 22 years old designer”, the double period ending the About bio, and the exact project titles. Each testimonial shows exactly one flag emoji, name and position. Do not rewrite, correct, translate or pad copy without explicit approval.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    },
+    {
+      "id": "L7",
+      "status": "current",
+      "question": "Where will the site be deployed and how should deploy config be handled?",
+      "recommendedAnswer": "A. Host-agnostic static build for now",
+      "answer": "A. Host-agnostic static build for now",
+      "decision": "Build host-agnostic static output to dist/ with no host-specific adapter or deploy config. Keep site URL configurable via SITE_URL env with safe default. Initialize a git repository with .gitignore covering node_modules, dist, and .astro.",
+      "constraints": [
+        "Static dist/ output runs on any static host"
+      ],
+      "negativeRequirements": [
+        "No host-specific adapter or deploy configuration in v1"
+      ],
+      "examples": [],
+      "answerHistory": [],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    },
+    {
+      "id": "L8",
+      "status": "current",
+      "question": "What verification and test seams should ship with the repo?",
+      "recommendedAnswer": "A. Build + type-check + automated smoke checks",
+      "answer": "Build + type-check + local automated audit and Playwright smoke checks for the Figma/brief behavior",
+      "decision": "Ship npm run check (astro check), npm run build, npm run verify (Node dist audit: zero figma.com/Google Fonts references; every local asset resolves; bundled local Inter font files; one h1; image alts; exactly 2 [data-project-card] with card 2 titled “PJ Distributer - Website redesign for higher conversion to make more sales.” and exactly 3 [data-testimonial]; exactly one Coming soon; both primary CTAs href to the Calendly URL; View resume hrefs to the Google Drive URL; LinkedIn href; X(Twitter) href https://x.com/rsmandozay; mailto email line; no href=#; See live on both cards and Read case study → on card 1 present as plain non-anchor text with no project URLs; Shekiba testimonial renders the default [data-avatar-placeholder] circle; marquee tracks present with fixed Worked with label; contact glow local; SEO tags) and npm run test:e2e (Playwright Chromium at 1440x900, 1280x800, 1024x768 and 390x844: zero console/failed requests, same-origin assets, no page-level horizontal overflow, anchors scroll into view, header in flow dark at top then fixed white from #work onward and back, mobile header shows only Available + Let’s talk → with no nav links, 2 project cards, 3 testimonials, mobile testimonial strip scrollable with hidden scrollbar, default Shekiba avatar placeholder, hover colors — primary transparent with 2px #D3FF00 border, View resume transparent with 2px #1F1F1F border — desktop punctuation on all viewports, hero and contact CTA hrefs, screenshots saved). All verification runs locally with no CI dependency.",
+      "constraints": [
+        "Verification runs locally via npm scripts with no CI dependency"
+      ],
+      "negativeRequirements": [
+        "No skipped, disabled or external-host-dependent tests"
+      ],
+      "reason": "Follow-up resolutions: X link, no project URLs, PJ Distributer card content, default testimonial avatar, hover border colors, desktop punctuation.",
+      "examples": [],
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Build + type-check + automated smoke checks\" | Decision=\"Ship npm run check (astro check), npm run build, npm run verify (Node script auditing dist for no figma.com or fonts.googleapis.com references, existing local assets, one h1, image alt text, mailto links, absent hidden links), and npm run test:e2e (Playwright smoke at 1440, 1024, 390 widths: mobile menu click/Escape/focus, anchor targets, no horizontal overflow, section visibility, screenshots).\"",
+        "Superseded (2026-12-29): Answer=\"Build + type-check + local automated audit and Playwright smoke checks for the Figma/brief behavior\" | Decision=\"Ship npm run check (astro check), npm run build, npm run verify (Node dist audit: zero figma.com/Google Fonts references; every local asset resolves; bundled local Inter font files; one h1; image alts; exactly 2 [data-project-card] and 3 [data-testimonial]; exactly one Coming soon; both primary CTAs href to the Calendly URL; View resume hrefs to the Google Drive URL; LinkedIn href; mailto email line; no href=#; marquee tracks present with fixed Worked with label; contact glow local; SEO tags) and npm run test:e2e (Playwright Chromium at 1440x900, 1024x768 and 390x844: zero console/failed requests, same-origin assets, no page-level horizontal overflow, anchors scroll into view, header in flow dark at top then fixed white from #work onward and back, mobile header shows only Available + Let’s talk → with no nav links, 2 project cards, 3 testimonials, mobile testimonial strip scrollable with hidden scrollbar, hero and contact CTA hrefs, screenshots saved). All verification runs locally with no CI dependency.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    },
+    {
+      "id": "L12",
+      "status": "current",
+      "question": "How should images be sourced for the site?",
+      "recommendedAnswer": "Use the exported Figma assets directly; no screenshot cropping or temporary stand-ins",
+      "answer": "Use the exported Figma assets directly; no screenshot cropping, no stand-ins for existing exports, CSS placeholder for missing avatar",
+      "decision": "Use the files exported from Figma under C:\\Users\\rahim\\Desktop\\Assets for portfolio\\Assets as the source of every image: Casestudy - agrimateai.svg (card 1, Agrimate AI) and Casestudy - pjdistributer.svg (card 2, PJ Distributer), Comment - M. Nabi Rahmani.svg and Comment - Rahim Dad Azimi.svg (testimonial avatars for Muhammad Nabi and Rahim Dad Azimi; Shekiba Naseri has no photo and uses the CSS default placeholder circle), Company logo - talentforgehub.svg and Company logo - alhabibhabibi.svg (client logos), Contact me box center shadow.svg (contact glow), Footer pic - Rahim Shah.svg (about portrait box), green dot.svg (availability dot), and the hero portraits with shadow for desktop and mobile. Heavy SVGs may be converted to web-friendly local files only when visual fidelity is preserved. Do not crop project images from the reference screenshots.",
+      "constraints": [
+        "Asset paths are data-driven in src/data/site.ts and src/data/projects.ts"
+      ],
+      "negativeRequirements": [
+        "No broken or remote image URLs",
+        "No screenshot-derived crops or placeholder stand-ins for existing exports"
+      ],
+      "reason": "Follow-up: second project confirmed as PJ Distributer using Casestudy - pjdistributer.svg; Shekiba has no avatar export and uses a default CSS placeholder.",
+      "examples": [],
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Crop from the reference screenshot now, swap later\" | Decision=\"Extract the 640x640 Agrimate field photo from the desktop reference screenshot at C:\\Users\\rahim\\Desktop\\Portfolio\\Portfolio website -desktop.png and save it to public/images/agrimate-field.png. Use the same extracted image as a temporary stand-in for public/images/agrimate-phone.png (cards 2 and 3) since no phone-only asset exists in the references. Keep both paths data-driven in projects.ts so originals can be dropped in later without code changes.\"",
+        "Superseded (2026-12-29): Answer=\"Use the exported Figma assets directly; no screenshot cropping or temporary stand-ins\" | Decision=\"Use the files exported from Figma under C:\\Users\\rahim\\Desktop\\Assets for portfolio\\Assets as the source of every image: Casestudy - agrimateai.svg and Casestudy - pjdistributer.svg (project/case-study images), Comment - M. Nabi Rahmani.svg and Comment - Rahim Dad Azimi.svg (testimonial avatars), Company logo - talentforgehub.svg and Company logo - alhabibhabibi.svg (client logos), Contact me box center shadow.svg (contact glow), Footer pic - Rahim Shah.svg (about portrait box), green dot.svg (availability dot), and the hero portraits with shadow for desktop and mobile. Heavy SVGs may be converted to web-friendly local files only when visual fidelity is preserved. Do not crop project images from the reference screenshots and do not use placeholder stand-ins.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    },
+    {
+      "id": "L13",
+      "status": "current",
+      "question": "Do you have a production domain, and how should SITE_URL default?",
+      "recommendedAnswer": "A. No domain yet - placeholder default with documented env override",
+      "answer": "A. No domain yet - placeholder default with documented env override",
+      "decision": "No production domain exists yet. Default SITE_URL to the reserved placeholder https://rahimshah.example in astro.config.mjs, document the override in .env.example and README, and always emit canonical and Open Graph URLs. Replacing the env var at deploy time updates all URL tags without code changes.",
+      "constraints": [
+        "SITE_URL env var overrides the placeholder origin at build time"
+      ],
+      "negativeRequirements": [],
+      "examples": [],
+      "answerHistory": [],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    },
+    {
+      "id": "L14",
+      "status": "current",
+      "question": "How should link-driven elements behave when a URL is not supplied?",
+      "recommendedAnswer": "Keep Figma labels visible; project link labels have no URLs and stay plain text; never emit href=#",
+      "answer": "Keep Figma labels visible; project link labels have no URLs and stay plain text; never emit href=#",
+      "decision": "All Figma elements and labels stay visible regardless of URL availability. When a URL is present in data, the label renders as an anchor with that href (external links open in a new tab with rel=noopener noreferrer); X(Twitter) now has a real URL and is an anchor. There are no project links for either project, so See live (both cards) and Read case study → (card 1) render as non-interactive plain text with no href attribute and become anchors automatically if URLs are added later. Coming soon (card 2) is always static grey text and never a link.",
+      "constraints": [
+        "Labels remain visible; links activate automatically once their URL is non-empty",
+        "No project URLs exist for either project; project link labels are plain text"
+      ],
+      "negativeRequirements": [
+        "Do not hide Figma labels",
+        "Do not emit href=#",
+        "Do not invent Coming soon on case-study cards"
+      ],
+      "reason": "Follow-up: user confirmed no project links for either project; X(Twitter) URL now supplied.",
+      "examples": [],
+      "answerHistory": [
+        "Superseded (2026-12-29): Answer=\"A. Collapse cleanly with no invented labels\" | Decision=\"When a URL is empty, collapse its element cleanly: hide the hero View resume button, render cards 1 and 4 as image plus title only, render cards 2 and 3 with the grey Coming soon note, and hide the entire Follow me on block in the footer leaving only the back-to-top button. Adding URLs in site.ts or projects.ts makes elements reappear and reflow naturally. Do not invent Coming soon labels on cards that lack one.\"",
+        "Superseded (2026-12-29): Answer=\"Keep Figma labels visible as plain text until their URLs are supplied; never emit dead href=#\" | Decision=\"All Figma elements and labels stay visible regardless of URL availability (View resume, See live, Read case study →, Coming soon, LinkedIn, X(Twitter), Or write me at + email). When a URL is present in data, the label renders as an anchor with that href (external links open in a new tab with rel=noopener noreferrer). When the URL is absent (currently X(Twitter), both See live destinations and project 1 Read case study destination), the label renders as non-interactive plain text with no href attribute and is recorded in Open Questions; filling the URL in site.ts/projects.ts turns it into a link with no component changes. Coming soon is always static grey text and never a link.\""
+      ],
+      "recordedAtUtc": "2026-12-29T18:22:57.857Z"
+    }
+  ],
+  "requiredGates": [
+    "unit-tests"
+  ],
+  "optionalGates": [
+    "cwn-review",
+    "cwn-perf"
+  ],
+  "testPlan": {
+    "requestedScope": "auto",
+    "effectiveScope": "focused",
+    "relatedTestPaths": [],
+    "command": null,
+    "fullSuiteCommand": "npm test",
+    "reason": "No test files match target_files. Run the tests you write with --test-cmd \"<focused cmd>\"; the full suite runs once with `cwn implement finish`."
+  },
+  "contextEvidencePath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-12/context.json"
+}

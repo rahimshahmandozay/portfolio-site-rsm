@@ -1,0 +1,52 @@
+---
+import TestimonialCard from "./TestimonialCard.astro";
+import { testimonials } from "../data/testimonials";
+---
+
+<section id="testimonials" class="container">
+  <h2 class="title">People interested in my work</h2>
+  <div class="quotes" tabindex="0" role="region" aria-label="Testimonials">
+    {
+      testimonials.map((testimonial) => <TestimonialCard {...testimonial} />)
+    }
+  </div>
+</section>
+
+<style>
+  #testimonials {
+    margin-top: var(--sp-section);
+  }
+
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-32);
+    margin-top: var(--sp-36);
+  }
+
+  .quotes:focus-visible {
+    outline: 3px solid var(--c-dark);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 768px) {
+    .quotes {
+      display: flex;
+      gap: 16px;
+      margin-top: 26px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .quotes::-webkit-scrollbar {
+      display: none;
+    }
+
+    :global(.quote) {
+      flex: 0 0 342px;
+      scroll-snap-align: start;
+    }
+  }
+</style>

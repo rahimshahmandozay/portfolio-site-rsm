@@ -1,46 +1,46 @@
 export interface Testimonial {
   id: string;
-  quoteTitle: string;
-  quote: string;
-  name: string;
-  role: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
   flag: string;
-  avatar: string;
-  avatarAlt: string;
+  name: string;
+  position: string;
 }
 
 export const testimonials: Testimonial[] = [
   {
     id: "muhammad-nabi",
-    quoteTitle: "“Impressed by his work!”",
-    quote:
+    title: "“Impressed by his work!”",
+    description:
       "“Rahim Shah has a different way of looking at design. He always focus on how things work. He is very attention to detail. I enjoy working with him as he pays attention to the details.”",
+    image: "/images/avatar-muhammad-nabi.svg",
+    imageAlt: "Portrait of Muhammad Nabi",
+    flag: "/images/flag-turkey.svg",
     name: "Muhammad Nabi",
-    role: "Founder of codewithnabi.dev",
-    flag: "🇹🇷",
-    avatar: "/images/avatar-muhammad-nabi.png",
-    avatarAlt: "Portrait of Muhammad Nabi",
+    position: "Founder of codewithnabi.dev",
   },
   {
     id: "shekiba-naseri",
-    quoteTitle: "“Easy to work with!”",
-    quote:
+    title: "“Easy to work with!”",
+    description:
       "“What I appreciate about him is how he understands an idea and turns it into something clear. He listens, asks the right questions, and brings logical solutions to the table.”",
+    image: "",
+    imageAlt: "",
+    flag: "/images/flag-afghanistan.svg",
     name: "Shekiba Naseri",
-    role: "CEO of Talentforge hub",
-    flag: "🇦🇫",
-    avatar: "/images/avatar-shekiba-naseri.png",
-    avatarAlt: "Portrait of Shekiba Naseri",
+    position: "CEO of Talentforge hub",
   },
   {
     id: "rahim-dad-azimi",
-    quoteTitle: "“My honest thought”",
-    quote:
+    title: "“My honest thought”",
+    description:
       "“Working with Rahim Shah has been a great experience. He has a good eye for details and simple way of solving problems. Pushing every pixel by logic is what he does.”",
+    image: "/images/avatar-rahim-dad-azimi.svg",
+    imageAlt: "Portrait of Rahim Dad Azimi",
+    flag: "/images/flag-afghanistan.svg",
     name: "Rahim Dad Azimi",
-    role: "Content creater at Hoshaan",
-    flag: "🇦🇫",
-    avatar: "/images/avatar-rahim-dad-azimi.png",
-    avatarAlt: "Portrait of Rahim Dad Azimi",
+    position: "Content creater at Hoshaan",
   },
 ];

@@ -1,0 +1,286 @@
+---
+import { site } from "../data/site";
+
+const hero = site.hero;
+const resumeUrl = hero.secondaryCta.href.trim();
+const primaryUrl = hero.primaryCta.href.trim();
+---
+
+<section class="hero" data-surface="dark">
+  <div class="hero__inner">
+    <img
+      class="hero__photo hero__photo--desktop"
+      src={hero.photoDesktop}
+      alt={hero.photoAlt}
+      width="752"
+      height="621"
+    />
+    <img
+      class="hero__photo hero__photo--mobile"
+      src={hero.photoMobile}
+      alt={hero.photoAlt}
+      width="342"
+      height="227"
+    />
+    <div class="hero__content">
+      <div class="hero__tags">
+        <div class="hero__tags-track">
+          <ul class="tags">
+            {hero.tags.map((tag) => <li class="tags__item">{tag}</li>)}
+          </ul>
+          <ul class="tags" aria-hidden="true">
+            {hero.tags.map((tag) => <li class="tags__item">{tag}</li>)}
+          </ul>
+        </div>
+      </div>
+      <h1 class="hero__title">{hero.title}</h1>
+      <p class="hero__text">{hero.text}</p>
+      <div class="hero__actions">
+        {
+          resumeUrl.length > 0 ? (
+            <a class="button button--secondary" href={resumeUrl} target="_blank" rel="noopener noreferrer">
+              {hero.secondaryCta.label}
+            </a>
+          ) : (
+            <span class="button button--secondary">{hero.secondaryCta.label}</span>
+          )
+        }
+        {
+          primaryUrl.length > 0 ? (
+            <a class="button button--primary" href={primaryUrl} target="_blank" rel="noopener noreferrer">
+              {hero.primaryCta.label}
+            </a>
+          ) : (
+            <span class="button button--primary">{hero.primaryCta.label}</span>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--c-dark);
+    color: var(--c-white);
+    overflow: hidden;
+  }
+
+  .hero__inner {
+    position: relative;
+    max-width: 1440px;
+    height: 728px;
+    margin: 0 auto;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    width: 822px;
+    max-width: 100%;
+    padding: 166px 0 0 var(--sp-64);
+  }
+
+  .hero__tags {
+    position: relative;
+    width: 528px;
+    max-width: 100%;
+    height: 40px;
+    overflow: hidden;
+  }
+
+  .hero__tags::before,
+  .hero__tags::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    width: 100px;
+    height: 40px;
+    pointer-events: none;
+  }
+
+  .hero__tags::before {
+    left: 0;
+    background: linear-gradient(90deg, #141414 0%, rgba(20, 20, 20, 0) 100%);
+  }
+
+  .hero__tags::after {
+    right: 0;
+    background: linear-gradient(270deg, #141414 0%, rgba(20, 20, 20, 0) 100%);
+  }
+
+  .hero__tags-track {
+    display: flex;
+    width: max-content;
+    animation: hero-tags-marquee 18s linear infinite;
+    will-change: transform;
+  }
+
+  .tags {
+    display: flex;
+    flex: none;
+    gap: 10px;
+    padding-right: 10px;
+  }
+
+  .tags__item {
+    flex: none;
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 99px;
+    background: #1F1F1F;
+    font-size: 16px;
+    font-weight: 350;
+    line-height: 40px;
+    white-space: nowrap;
+  }
+
+  @keyframes hero-tags-marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .hero__title {
+    margin-top: 26px;
+    max-width: 758px;
+    font-size: var(--fs-72);
+    font-weight: 350;
+    line-height: 80px;
+    letter-spacing: -2px;
+  }
+
+  .hero__text {
+    margin-top: 21px;
+    max-width: 528px;
+    font-size: var(--fs-20);
+    font-weight: 350;
+    color: var(--c-muted);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-24);
+    margin-top: 35px;
+  }
+
+  .hero__actions .button:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 4px;
+  }
+
+  .hero__photo {
+    position: absolute;
+    right: 65px;
+    bottom: 0;
+    width: min(752px, 52.22vw);
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 752 / 621;
+    object-fit: contain;
+    object-position: bottom;
+  }
+
+  .hero__photo--mobile {
+    display: none;
+  }
+
+  @media (max-width: 1024px) {
+    .hero__content {
+      padding-top: 120px;
+    }
+
+    .hero__title {
+      line-height: 1.15;
+    }
+
+    .hero__photo {
+      right: var(--sp-24);
+      width: min(620px, 56vw);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: auto;
+      padding: 24px var(--sp-64) 80px;
+    }
+
+    .hero__photo--desktop {
+      display: none;
+    }
+
+    .hero__photo--mobile {
+      display: block;
+      position: static;
+      order: 0;
+      width: min(342px, 100%);
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 342 / 227;
+      margin: 0 auto;
+    }
+
+    .hero__content {
+      order: 1;
+      width: 100%;
+      padding: 0;
+      text-align: center;
+    }
+
+    .hero__tags {
+      display: none;
+    }
+
+    .hero__title {
+      margin-top: 24px;
+      line-height: normal;
+      letter-spacing: 0;
+    }
+
+    .hero__text {
+      margin: 12px auto 0;
+      font-size: 16px;
+      font-weight: 350;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .hero__actions .button {
+      width: 100%;
+    }
+
+    .hero__actions .button--primary {
+      order: 1;
+    }
+
+    .hero__actions .button--secondary {
+      order: 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__tags-track {
+      animation: none;
+    }
+
+    .hero__actions .button {
+      transition: none;
+    }
+  }
+</style>

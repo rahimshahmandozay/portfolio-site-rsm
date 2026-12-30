@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "system": "codewithnabi-engineering-system",
+  "generatedAtUtc": "2026-12-29T19:13:14.721Z",
+  "projectRoot": "C:\\Users\\rahim\\Desktop\\Portolio",
+  "specId": "0001-rahim-shah-portfolio-astro",
+  "itemId": "0001-04",
+  "itemRelPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/04-client-logo-marquee.md",
+  "profile": "general",
+  "architecturePreset": "modular",
+  "riskTier": 2,
+  "testScope": {
+    "requestedScope": "auto",
+    "effectiveScope": "focused",
+    "relatedTestPaths": [
+      "tests/unit/client-logos.test.mjs"
+    ],
+    "command": "npm run build && node --test tests/unit/client-logos.test.mjs"
+  },
+  "verdict": "PASS",
+  "gates": [
+    {
+      "gate": "static_analysis",
+      "required": true,
+      "verdict": "PASS",
+      "command": "npm run check",
+      "exitCode": 0,
+      "durationMs": 20306,
+      "reason": "Static analysis passed",
+      "evidencePath": null,
+      "stdoutPreview": "> rahim-shah-portfolio@1.0.0 check\n> astro check\n\n23:42:54 [types] Generated 155ms\n23:42:54 [check] Getting diagnostics for Astro files in C:\\Users\\rahim\\Desktop\\Portolio...\nResult (29 files): \n- 0 errors\n- 0 warnings\n- 0 hints",
+      "stderrPreview": ""
+    },
+    {
+      "gate": "automated_tests",
+      "required": true,
+      "verdict": "PASS",
+      "command": "npm run build && node --test tests/unit/client-logos.test.mjs",
+      "exitCode": 0,
+      "durationMs": 10762,
+      "reason": "Automated tests (scope=focused) passed",
+      "evidencePath": null,
+      "stdoutPreview": "> rahim-shah-portfolio@1.0.0 build\n> astro build\n\n23:43:12 [types] Generated 206ms\n23:43:12 [build] output: \"static\"\n23:43:12 [build] mode: \"static\"\n23:43:12 [build] directory: C:\\Users\\rahim\\Desktop\\Portolio\\dist\\\n23:43:12 [build] Collecting build info...\n23:43:12 [build] ✓ Completed in 301ms.\n23:43:12 [build] Building static entrypoints...\n23:43:13 [vite] ✓ built in 935ms\n23:43:13 [vite] ✓ built in 157ms\n23:43:13 [build] Rearranging server assets...\n\n generating static routes \n23:43:13   ├─ /index.html (+43ms) \n23:43:13 ✓ Completed in 90ms.\n\n23:43:14 [build] ✓ Completed in 1.51s.\n23:43:14 [build] 1 page(s) built in 1.82s\n23:43:14 [build] Complete!\n✔ client logo SVGs are exported with preserved viewBoxes and legacy PNGs are removed (49.8867ms)\n✔ ClientLogos source is data-driven, CSS-only, and matches the marquee contract (8.6916ms)\n✔ built client logo strip has fixed label, two identical tracks, exact alt text, and local 40px logos (7.0921ms)\n✔ built CSS emits marquee, responsive, and reduced-motion rules; legacy logo PNGs are absent (29.0683ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 347.3746",
+      "stderrPreview": ""
+    }
+  ],
+  "acCheckedOff": true,
+  "acSummary": {
+    "total": 5,
+    "checked": 5
+  },
+  "evidenceDir": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-04",
+  "reportJsonPath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-04/report.json",
+  "reportMdPath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-04/report.md",
+  "suggestedRetroCommand": null,
+  "safetyBoundaries": {
+    "autoPush": false,
+    "autoMerge": false,
+    "autoModifyGlobalStandards": false
+  }
+}

@@ -12,10 +12,11 @@ html {
 }
 
 body {
-  font-family: Inter, system-ui, sans-serif;
+  font-family: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: var(--fs-16);
   font-weight: 400;
-  color: var(--c-text);
-  background: var(--c-white);
+  color: var(--c-dark);
+  background: #FFFFFF;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -42,7 +43,7 @@ ul {
 
 .title {
   font-size: var(--fs-48);
-  font-weight: 300;
+  font-weight: 350;
   letter-spacing: -2px;
   line-height: normal;
 }
@@ -52,32 +53,48 @@ ul {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 64px;
+  height: var(--button-height);
   padding: 0 var(--sp-32);
+  border: 2px solid transparent;
+  border-radius: 0;
+  font-family: inherit;
   font-size: var(--fs-20);
-  background: var(--c-surface);
-  color: var(--c-white);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .button--primary {
   width: 296px;
   max-width: 100%;
-  background: var(--c-accent);
-  color: var(--c-text);
+  background: #D3FF00;
+  color: #1F1F1F;
 }
 
-.button:hover {
-  background: var(--c-surface-hover);
+.button--secondary {
+  background: #1F1F1F;
+  color: #FFFFFF;
 }
 
-.button--primary:hover {
-  background: var(--c-accent-hover);
+@media (hover: hover) {
+  .button--primary:hover {
+    background: transparent;
+    border-color: #D3FF00;
+    color: #D3FF00;
+  }
+
+  .button--secondary:hover {
+    background: transparent;
+    border-color: #1F1F1F;
+    color: #FFFFFF;
+  }
 }
 
 /* Visible keyboard focus on light surfaces by default, accent on dark surfaces */
 :focus-visible {
-  outline: 3px solid var(--c-dark);
+  outline: 3px solid #141414;
   outline-offset: 3px;
 }
 
@@ -86,18 +103,7 @@ ul {
 .contact :focus-visible,
 .on-dark :focus-visible,
 [data-surface="dark"] :focus-visible {
-  outline-color: var(--c-accent);
-}
-
-/* Unobtrusive hover feedback hooks */
-a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-a.button:hover {
-  text-decoration: none;
-  transform: translateY(-1px);
+  outline-color: #D3FF00;
 }
 
 @media (max-width: 768px) {
@@ -107,11 +113,15 @@ a.button:hover {
 
   .button {
     width: 100%;
-    height: 57px;
+    height: var(--button-height);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   *,
   *::before,
   *::after {

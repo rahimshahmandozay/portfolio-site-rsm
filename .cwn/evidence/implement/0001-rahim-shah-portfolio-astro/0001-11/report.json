@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "system": "codewithnabi-engineering-system",
+  "generatedAtUtc": "2026-12-29T21:03:32.242Z",
+  "projectRoot": "C:\\Users\\rahim\\Desktop\\Portolio",
+  "specId": "0001-rahim-shah-portfolio-astro",
+  "itemId": "0001-11",
+  "itemRelPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/11-playwright-smoke-responsive.md",
+  "profile": "general",
+  "architecturePreset": "modular",
+  "riskTier": 2,
+  "testScope": {
+    "requestedScope": "focused",
+    "effectiveScope": "focused",
+    "relatedTestPaths": [
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "command": "npm run test:e2e"
+  },
+  "verdict": "PASS",
+  "gates": [
+    {
+      "gate": "static_analysis",
+      "required": true,
+      "verdict": "PASS",
+      "command": "npm run check",
+      "exitCode": 0,
+      "durationMs": 18576,
+      "reason": "Static analysis passed",
+      "evidencePath": null,
+      "stdoutPreview": "> rahim-shah-portfolio@1.0.0 check\n> astro check\n\n01:32:26 [types] Generated 153ms\n01:32:26 [check] Getting diagnostics for Astro files in C:\\Users\\rahim\\Desktop\\Portolio...\nResult (30 files): \n- 0 errors\n- 0 warnings\n- 0 hints",
+      "stderrPreview": ""
+    },
+    {
+      "gate": "automated_tests",
+      "required": true,
+      "verdict": "PASS",
+      "command": "npm run test:e2e",
+      "exitCode": 0,
+      "durationMs": 56528,
+      "reason": "Automated tests (scope=focused) passed",
+      "evidencePath": null,
+      "stdoutPreview": "  ✓   7 [chromium] › tests\\e2e\\smoke.spec.ts:294:5 › laptop 1280x800 › header pin/unpin (1.2s)\n  ✓   8 [chromium] › tests\\e2e\\smoke.spec.ts:364:5 › laptop 1280x800 › reduced motion laptop (1.3s)\n  ✓   9 [chromium] › tests\\e2e\\smoke.spec.ts:581:7 › laptop 1280x800 › desktop layout retained and scaled (1.3s)\n  ✓  10 [chromium] › tests\\e2e\\smoke.spec.ts:163:5 › tablet 1024x768 › shared checks and screenshot (3.7s)\n  ✓  11 [chromium] › tests\\e2e\\smoke.spec.ts:294:5 › tablet 1024x768 › header pin/unpin (1.5s)\n  ✓  12 [chromium] › tests\\e2e\\smoke.spec.ts:364:5 › tablet 1024x768 › reduced motion tablet (1.3s)\n  ✓  13 [chromium] › tests\\e2e\\smoke.spec.ts:581:7 › tablet 1024x768 › desktop layout retained and scaled (1.3s)\n  ✓  14 [chromium] › tests\\e2e\\smoke.spec.ts:163:5 › mobile 390x844 › shared checks and screenshot (2.5s)\n  ✓  15 [chromium] › tests\\e2e\\smoke.spec.ts:294:5 › mobile 390x844 › header pin/unpin (1.6s)\n  ✓  16 [chromium] › tests\\e2e\\smoke.spec.ts:364:5 › mobile 390x844 › reduced motion mobile (1.1s)\n  ✓  17 [chromium] › tests\\e2e\\smoke.spec.ts:639:7 › mobile 390x844 › mobile layout (1.3s)\n\n  17 passed (53.8s)",
+      "stderrPreview": "[WebServer] (node:16720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n[WebServer] (node:14344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n[WebServer] (node:6024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n[WebServer] (node:3188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n(node:10688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    }
+  ],
+  "acCheckedOff": true,
+  "acSummary": {
+    "total": 6,
+    "checked": 6
+  },
+  "evidenceDir": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-11",
+  "reportJsonPath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-11/report.json",
+  "reportMdPath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-11/report.md",
+  "suggestedRetroCommand": null,
+  "safetyBoundaries": {
+    "autoPush": false,
+    "autoMerge": false,
+    "autoModifyGlobalStandards": false
+  }
+}

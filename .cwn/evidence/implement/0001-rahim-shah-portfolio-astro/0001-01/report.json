@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "system": "codewithnabi-engineering-system",
-  "generatedAtUtc": "2026-12-26T19:06:44.446Z",
+  "generatedAtUtc": "2026-12-29T18:57:09.648Z",
   "projectRoot": "C:\\Users\\rahim\\Desktop\\Portolio",
   "specId": "0001-rahim-shah-portfolio-astro",
   "itemId": "0001-01",
-  "itemRelPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/01-astro-static-foundation.md",
+  "itemRelPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/01-foundation-tokens-data.md",
   "profile": "general",
   "architecturePreset": "modular",
   "riskTier": 3,
@@ -23,17 +23,17 @@
       "verdict": "PASS",
       "command": "npm run check",
       "exitCode": 0,
-      "durationMs": 36363,
+      "durationMs": 17635,
       "reason": "Static analysis passed",
       "evidencePath": null,
-      "stdoutPreview": "> rahim-shah-portfolio@1.0.0 check\n> astro check\n\n23:36:29 [types] Generated 296ms\n23:36:29 [check] Getting diagnostics for Astro files in C:\\Users\\rahim\\Desktop\\Portolio...\nResult (9 files): \n- 0 errors\n- 0 warnings\n- 0 hints",
+      "stdoutPreview": "> rahim-shah-portfolio@1.0.0 check\n> astro check\n\n23:27:01 [types] Generated 191ms\n23:27:01 [check] Getting diagnostics for Astro files in C:\\Users\\rahim\\Desktop\\Portolio...\nResult (27 files): \n- 0 errors\n- 0 warnings\n- 0 hints",
       "stderrPreview": ""
     }
   ],
   "acCheckedOff": true,
   "acSummary": {
-    "total": 8,
-    "checked": 8
+    "total": 6,
+    "checked": 6
   },
   "evidenceDir": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-01",
   "reportJsonPath": ".cwn/evidence/implement/0001-rahim-shah-portfolio-astro/0001-01/report.json",

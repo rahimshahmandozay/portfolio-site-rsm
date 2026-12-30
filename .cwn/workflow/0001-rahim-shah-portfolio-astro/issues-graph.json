@@ -3,8 +3,8 @@
   "ok": true,
   "specId": "0001-rahim-shah-portfolio-astro",
   "workItemsDir": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items",
-  "itemsCount": 10,
-  "completedCount": 0,
+  "itemsCount": 12,
+  "completedCount": 11,
   "readyCount": 1,
   "cycles": [],
   "missingDependencies": [],
@@ -14,10 +14,10 @@
   "items": [
     {
       "id": "0001-01",
-      "filename": "01-astro-static-foundation.md",
-      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/01-astro-static-foundation.md",
+      "filename": "01-foundation-tokens-data.md",
+      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/01-foundation-tokens-data.md",
       "specId": "0001-rahim-shah-portfolio-astro",
-      "title": "Astro static foundation: project scaffold, git hygiene, design system, typed content data",
+      "title": "Foundation: variable Inter, Figma tokens, global button/focus CSS, and typed launch data",
       "parent": "../spec.md",
       "profile": "general",
       "architecturePreset": "modular",
@@ -31,11 +31,12 @@
         "unit-tests",
         "cwn-review"
       ],
-      "optionalGates": [],
+      "optionalGates": [
+        "cwn-perf"
+      ],
       "requiredAgents": [
         "security-engineer",
         "testing-expert",
-        "performance-engineer",
         "frontend-architect"
       ],
       "coversLedger": [
@@ -44,90 +45,75 @@
         "L5",
         "L6",
         "L7",
-        "L8",
-        "L9",
-        "L13"
+        "L11",
+        "L13",
+        "L14"
       ],
       "targetFiles": [
-        ".gitignore",
-        ".env.example",
         "package.json",
         "package-lock.json",
-        "tsconfig.json",
-        "astro.config.mjs",
+        "src/layouts/BaseLayout.astro",
         "src/styles/tokens.css",
         "src/styles/global.css",
         "src/data/site.ts",
         "src/data/projects.ts",
         "src/data/testimonials.ts",
         "src/data/clients.ts",
-        "src/layouts/BaseLayout.astro",
-        "src/components/Button.astro",
-        "src/pages/index.astro"
+        "src/components/Button.astro"
       ],
       "acceptanceCriteria": [
         {
           "id": "AC1",
-          "text": "`git rev-parse --abbrev-ref HEAD` prints `main`, and `.gitignore` lists `node_modules/`, `dist/`, `.astro/`, `test-results/`, `playwright-report/`, `.env`, and `.env.local` (`git check-ignore` matches all of them).",
-          "checked": false
+          "text": "`package.json` uses `@fontsource-variable/inter` (without `@fontsource/inter`), keeps dependencies `astro`, devDependencies `@astrojs/check`, `typescript`, `@playwright/test`, and scripts `dev`, `build`, `preview`, `check`, `verify`, `test:e2e`; no UI framework, adapter, animation, carousel, sitemap or other dependency is present, and `npm run check` and `npm run build` exit 0.",
+          "checked": true
         },
         {
           "id": "AC2",
-          "text": "`package.json` declares dependencies `astro` and `@fontsource/inter`, devDependencies `@astrojs/check`, `typescript`, `@playwright/test`, and scripts `dev`, `build`, `preview`, `check`, `verify`, `test:e2e`; no UI framework, adapter, animation, sitemap, or other dependency is present.",
-          "checked": false
+          "text": "`src/styles/tokens.css` defines the six Figma colors, the type scale and spacing tokens for the desktop, <=1024px and <=768px tiers exactly as listed in the Spec; `src/styles/global.css` defines Inter 350/400/500 usage, `.container`, `.button` with a base `2px solid transparent` border, primary hover (`#D3FF00` border + `#D3FF00` label, transparent middle), secondary hover (`#1F1F1F` border + `#FFFFFF` label, transparent middle), `:focus-visible` rules and a `prefers-reduced-motion: reduce` block disabling transitions/animations/smooth scrolling.",
+          "checked": true
         },
         {
           "id": "AC3",
-          "text": "`npm run check` exits 0 with zero errors, and `npm run build` exits 0 and emits `dist/index.html`.",
-          "checked": false
+          "text": "`npm run build` emits bundled local Inter variable font files referenced from local CSS, and no file in `dist/` contains `figma.com`, `fonts.googleapis.com` or `fonts.gstatic.com`.",
+          "checked": true
         },
         {
           "id": "AC4",
-          "text": "With `SITE_URL` unset or blank, `astro.config.mjs` resolves `site` to `https://rahimshah.example`; an explicit `SITE_URL` with or without a trailing slash resolves to that origin with no trailing slash and no path (evaluated by loading the config with the environment set/unset).",
-          "checked": false
+          "text": "`src/data/site.ts`, `projects.ts`, `testimonials.ts` and `clients.ts` type-check under `astro check` and contain the exact launch data: the three supplied external URLs (Calendly, Google Drive, LinkedIn) plus `https://x.com/rsmandozay`; two projects (`agrimate-ai` case-study and `pj-distributer` coming-soon) with both URL fields empty and exact titles; three testimonials with Shekiba Naseri `image: \"\"`; two client logos; About subheading without a trailing period and bio ending `it..`.",
+          "checked": true
         },
         {
           "id": "AC5",
-          "text": "`src/data/site.ts`, `projects.ts`, `testimonials.ts`, and `clients.ts` export the typed interfaces and launch data: all optional URLs are `\"\"`; 4 projects with `comingSoon` false/true/true/false and the Spec image paths/alts/titles; 3 testimonials with flags `🇹🇷`, `🇦🇫`, `🇦🇫` and verbatim quotes; 5 clients in Spec order; `site.description` is non-empty.",
-          "checked": false
+          "text": "`astro.config.mjs` resolves `site` to `https://rahimshah.example` when `SITE_URL` is unset/blank, and to the normalized origin (no trailing slash, no path) when `SITE_URL` is set with or without a trailing slash; output remains `static`.",
+          "checked": true
         },
         {
           "id": "AC6",
-          "text": "`dist/` contains no `figma.com`, `fonts.googleapis.com`, or `fonts.gstatic.com` string, and contains bundled local Inter `.woff2` font files plus local CSS emitted from the `@fontsource/inter` imports.",
-          "checked": false
-        },
-        {
-          "id": "AC7",
-          "text": "`src/styles/tokens.css` defines the six brand colors, type scale values, spacing tokens, and 1024px/768px tiers; `src/styles/global.css` defines reset/base, `.container`, `.title`, shared buttons, `:focus-visible` rules, and a `prefers-reduced-motion: reduce` block that disables transitions and smooth scrolling.",
-          "checked": false
-        },
-        {
-          "id": "AC8",
-          "text": "`index.html` at the repo root is byte-identical to its original state (SHA-256 `364a67c2fa272c5fe33aca255880e3a9f9a8be3978fa79ff55de22b6f7fec163`, 21,671 bytes) and is not referenced by the Astro build.",
-          "checked": false
+          "text": "`.gitignore` still excludes `node_modules/`, `dist/`, `.astro/`, `test-results/`, `playwright-report/`, `.env` and `.env.local`; `.env.example` documents `SITE_URL`; legacy `index.html` at repo root is not modified or imported by the build.",
+          "checked": true
         }
       ],
-      "completed": false,
-      "ready": true,
+      "completed": true,
+      "ready": false,
       "blockedReasons": []
     },
     {
       "id": "0001-02",
-      "filename": "02-header-hero-logos-shell.md",
-      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/02-header-hero-logos-shell.md",
+      "filename": "02-header-pinned-nav.md",
+      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/02-header-pinned-nav.md",
       "specId": "0001-rahim-shah-portfolio-astro",
-      "title": "Above-the-fold shell: Header, Hero, Client logos, accessible mobile menu",
+      "title": "Header: desktop/mobile navigation and pinned white state from My recent showcase",
       "parent": "../spec.md",
       "profile": "general",
       "architecturePreset": "modular",
       "riskTier": 2,
       "testScope": "auto",
-      "area": "ui-above-the-fold",
+      "area": "ui-header",
       "dependsOn": [
         "0001-01"
       ],
       "blockedByFiles": [
-        "01-astro-static-foundation.md"
+        "01-foundation-tokens-data.md"
       ],
       "blockingDecisions": [],
       "gates": [
@@ -142,69 +128,224 @@
         "frontend-architect"
       ],
       "coversLedger": [
-        "L1",
         "L2",
-        "L3",
-        "L5",
         "L9",
-        "L11",
-        "L14"
+        "L12",
+        "L15"
       ],
       "targetFiles": [
         "src/components/Header.astro",
-        "src/components/Hero.astro",
-        "src/components/ClientLogos.astro",
-        "src/pages/index.astro",
-        "public/images/hero-rahim.png",
+        "public/images/green-dot.svg",
         "public/images/status-dot.svg",
         "public/images/status-dot-mobile.svg",
-        "public/images/logo-talent-forge.png",
-        "public/images/logo-al-habib-habibi.png"
+        "tests/unit/header.test.mjs"
       ],
       "acceptanceCriteria": [
         {
           "id": "AC1",
-          "text": "After `npm run build`, `dist/index.html` contains the `Available` status with local green-dot sources, the four desktop nav links in order with `href='#work'`, `#testimonials`, `#contact`, `#about`, and CTA `Let’s talk →` with `href='#contact'`.",
-          "checked": false
+          "text": "`dist/index.html` header contains the `Available` status with local `/images/green-dot.svg` (empty alt, aria-hidden), the desktop nav links Work `#work`, Testimonials `#testimonials`, Contact `#contact`, About `#about` in order, and CTA `Let’s talk →` with `href=\"#contact\"`; no hamburger/toggle/menu markup or script exists (no `aria-controls=\"menu\"`, `aria-expanded`, toggle button or menu container).",
+          "checked": true
         },
         {
           "id": "AC2",
-          "text": "The hamburger toggle has `aria-controls='menu'`, `aria-expanded='false'`, and an accessible name; the `#menu` container holds the same four links; CSS hides the toggle above 1024px and shows it at <=1024px; the inline script wires toggle click (flip `aria-expanded` plus open class), menu-link click close, and `Escape` close with `focus()` returned to the toggle (source and `dist/` inspection, plus browser check at 1024px/390px).",
-          "checked": false
+          "text": "Emitted CSS at <=768px hides the nav link list while keeping the status and CTA visible, sets the header min-height to 83px (72px desktop), and uses 64px/24px side padding; `public/images/green-dot.svg` exists with a 10x10 viewBox and matches the exported dot, and the old status-dot assets are removed and unreferenced.",
+          "checked": true
         },
         {
           "id": "AC3",
-          "text": "Hero renders exactly one `<h1>` with the text `I’m Rahim Shah, I think before design.`, the verbatim body text `Think, sketch, and me + AI = extradentary result. Logical right?`, the four tags in order, the accent CTA `Let’s talk on your project` with `href='#contact'`, and zero occurrences of `View resume` while `hero.resumeUrl` is empty.",
-          "checked": false
+          "text": "`Header.astro` contains a vanilla pinned-state script that evaluates on initial load, rAF-throttled scroll and resize, sets `data-pinned=\"true\"` when `#work` top is within the header height, and removes it above `#work`; CSS for `[data-pinned=\"true\"]` uses `position: fixed; top: 0; left: 0; right: 0`, white `#FFFFFF` background and `#141414` text; the in-flow `.header` uses `#141414` background and white text and does not change document height when pinning.",
+          "checked": true
         },
         {
           "id": "AC4",
-          "text": "Hero portrait `/images/hero-rahim.png` exists locally with alt `Portrait of Rahim Shah in a black T-shirt, looking to the side`; the resume CTA is gated on `site.hero.resumeUrl.trim()` and emits `target='_blank'` with `rel='noopener noreferrer'` when populated (source inspection plus launch build).",
-          "checked": false
+          "text": "`#work`, `#testimonials`, `#contact`, `#about` carry `scroll-margin-top` equal to the header height (72px desktop, 83px at <=768px).",
+          "checked": true
         },
         {
           "id": "AC5",
-          "text": "The client logo strip renders `Worked with →` and exactly 5 logo items in order Talent Forge, Al Habib Habibi, Talent Forge, Al Habib Habibi, Talent Forge with local `/images/logo-talent-forge.png` / `/images/logo-al-habib-habibi.png` and exact alts; `public/images/status-dot.svg` and `status-dot-mobile.svg` exist.",
-          "checked": false
+          "text": "Hover and `:focus-visible` styles exist for nav links and CTA in both dark and pinned-light states, with transitions disabled under `prefers-reduced-motion: reduce`.",
+          "checked": true
         },
         {
           "id": "AC6",
-          "text": "`npm run check` exits 0 with zero errors and `npm run build` exits 0; `dist/` contains no `figma.com`, `fonts.googleapis.com`, or `fonts.gstatic.com` string; Header, Hero, and ClientLogos include hover and `:focus-visible` rules, the <=768px hero stack, and a clipped overflow logo strip.",
-          "checked": false
+          "text": "`npm run check`, `npm run build` and `node --test tests/unit/header.test.mjs` exit 0.",
+          "checked": true
         }
       ],
-      "completed": false,
+      "completed": true,
       "ready": false,
-      "blockedReasons": [
-        "Waiting on blocker 01-astro-static-foundation.md (0001-01)"
-      ]
+      "blockedReasons": []
     },
     {
       "id": "0001-03",
-      "filename": "03-work-showcase.md",
-      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/03-work-showcase.md",
+      "filename": "03-hero-marquee-cta.md",
+      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/03-hero-marquee-cta.md",
       "specId": "0001-rahim-shah-portfolio-astro",
-      "title": "Work showcase: 4 data-driven project cards and localized project images",
+      "title": "Hero: tag marquee, supplied CTAs, hover buttons, and exported with-shadow portraits",
+      "parent": "../spec.md",
+      "profile": "general",
+      "architecturePreset": "modular",
+      "riskTier": 2,
+      "testScope": "auto",
+      "area": "ui-hero",
+      "dependsOn": [
+        "0001-01"
+      ],
+      "blockedByFiles": [
+        "01-foundation-tokens-data.md"
+      ],
+      "blockingDecisions": [],
+      "gates": [
+        "unit-tests",
+        "cwn-review"
+      ],
+      "optionalGates": [
+        "cwn-perf"
+      ],
+      "requiredAgents": [
+        "testing-expert",
+        "frontend-architect"
+      ],
+      "coversLedger": [
+        "L4",
+        "L5",
+        "L6",
+        "L9",
+        "L12",
+        "L16",
+        "L17",
+        "L19",
+        "L20"
+      ],
+      "targetFiles": [
+        "src/components/Hero.astro",
+        "public/images/hero-rahim-with-shadow.svg",
+        "public/images/hero-rahim-mobile.svg",
+        "public/images/hero-rahim.png",
+        "tests/unit/hero.test.mjs",
+        "tests/unit/above-the-fold.test.mjs"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "`dist/index.html` contains exactly one `<h1>` with \"I’m Rahim Shah, I think before design.\" and the verbatim description; the hero renders the four tags in order in a track duplicated with the second copy `aria-hidden=\"true\"`; CSS keyframes animate `translateX(-50%)` linearly/infinitely, pills are 40px high with `#1F1F1F` background, 16px/350 text, radius 99px, padding 0 20px, gap 10px, the viewport is 528px with 100px edge fade masks, and a `<=768px` rule hides the tags.",
+          "checked": true
+        },
+        {
+          "id": "AC2",
+          "text": "\"View resume\" is an anchor with exactly the Google Drive href, `target=\"_blank\"` and `rel=\"noopener noreferrer\"`; \"Let’s talk on your project\" is an anchor with exactly the Calendly href, `target=\"_blank\"` and `rel=\"noopener noreferrer\"`; no `href=\"#\"` exists.",
+          "checked": true
+        },
+        {
+          "id": "AC3",
+          "text": "`public/images/hero-rahim-with-shadow.svg` and `public/images/hero-rahim-mobile.svg` exist, derive from the exported SVGs, preserve the 752x621 and 342x227 viewBox/aspect (or optimized raster with same aspect), are referenced with the exact alt text, and old `hero-rahim.png` is removed and unreferenced; no `figma.com` string exists in `src/` or `dist/`.",
+          "checked": true
+        },
+        {
+          "id": "AC4",
+          "text": "Button CSS makes primary hover transparent with a 2px `#D3FF00` border and `#D3FF00` label, and secondary hover transparent with a 2px `#1F1F1F` border and `#FFFFFF` label, inside `(hover: hover)`; base state reserves a 2px transparent border; focus-visible circles exist; reduced motion disables transitions.",
+          "checked": true
+        },
+        {
+          "id": "AC5",
+          "text": "At <=768px the hero CSS produces one centered column with the mobile portrait visually before the h1, description, the full-width primary button, then the full-width secondary button (DOM order or flex order gives image -> h1 -> description -> primary -> resume), with tags hidden; desktop 728px absolute-portrait layout rules remain intact.",
+          "checked": true
+        },
+        {
+          "id": "AC6",
+          "text": "No hard-coded width prevents shrinking at 360-1920px; hero image rules keep `max-width: 100%` and preserve aspect ratio; reduced-motion disables the tag marquee.",
+          "checked": true
+        },
+        {
+          "id": "AC7",
+          "text": "`npm run check`, `npm run build` and `node --test tests/unit/hero.test.mjs` exit 0; stale `tests/unit/above-the-fold.test.mjs` is deleted.",
+          "checked": true
+        }
+      ],
+      "completed": true,
+      "ready": false,
+      "blockedReasons": []
+    },
+    {
+      "id": "0001-04",
+      "filename": "04-client-logo-marquee.md",
+      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/04-client-logo-marquee.md",
+      "specId": "0001-rahim-shah-portfolio-astro",
+      "title": "Client logo strip: fixed Worked with label and seamless moving logo track",
+      "parent": "../spec.md",
+      "profile": "general",
+      "architecturePreset": "modular",
+      "riskTier": 2,
+      "testScope": "auto",
+      "area": "ui-logos",
+      "dependsOn": [
+        "0001-01"
+      ],
+      "blockedByFiles": [
+        "01-foundation-tokens-data.md"
+      ],
+      "blockingDecisions": [],
+      "gates": [
+        "unit-tests",
+        "cwn-review"
+      ],
+      "optionalGates": [
+        "cwn-perf"
+      ],
+      "requiredAgents": [
+        "testing-expert",
+        "frontend-architect"
+      ],
+      "coversLedger": [
+        "L9",
+        "L12",
+        "L17"
+      ],
+      "targetFiles": [
+        "src/components/ClientLogos.astro",
+        "public/images/logo-talent-forge.svg",
+        "public/images/logo-al-habib-habibi.svg",
+        "public/images/logo-talent-forge.png",
+        "public/images/logo-al-habib-habibi.png",
+        "tests/unit/client-logos.test.mjs"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "AC1",
+          "text": "`dist/index.html` contains the \"Worked with →\" label and, for each of the two clients (Talent Forge, Al Habib Habibi), logo `<img>` elements with local `/images/logo-talent-forge.svg` or `/images/logo-al-habib-habibi.svg`, exact alt text and 40px rendered height; two identical tracks exist with the duplicate marked `aria-hidden=\"true\"` and no focusable elements; `public/images/logo-talent-forge.svg` has viewBox 116x40 and `public/images/logo-al-habib-habibi.svg` has viewBox 161x40; old logo PNGs are removed and unreferenced.",
+          "checked": true
+        },
+        {
+          "id": "AC2",
+          "text": "CSS defines the infinite linear `translateX(-50%)` keyframe animation on the logo track, keeps the label outside the animated element, gives the viewport `overflow: hidden`, and uses height 100px / gap 120px / logo height 40px on desktop.",
+          "checked": true
+        },
+        {
+          "id": "AC3",
+          "text": "At <=768px the label is hidden, the logo track is full-bleed with gap 40px, and the strip is clipped inside its container without causing page-level horizontal overflow.",
+          "checked": true
+        },
+        {
+          "id": "AC4",
+          "text": "A `prefers-reduced-motion: reduce` rule stops the marquee animation; the component contains no JavaScript and no third-party carousel/marquee dependency.",
+          "checked": true
+        },
+        {
+          "id": "AC5",
+          "text": "`npm run check`, `npm run build` and `node --test tests/unit/client-logos.test.mjs` exit 0.",
+          "checked": true
+        }
+      ],
+      "completed": true,
+      "ready": false,
+      "blockedReasons": []
+    },
+    {
+      "id": "0001-05",
+      "filename": "05-work-showcase-pj-2cards.md",
+      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/05-work-showcase-pj-2cards.md",
+      "specId": "0001-rahim-shah-portfolio-astro",
+      "title": "Work showcase: Agrimate AI case-study card and PJ Distributer coming-soon card",
       "parent": "../spec.md",
       "profile": "general",
       "architecturePreset": "modular",
@@ -215,7 +356,7 @@
         "0001-01"
       ],
       "blockedByFiles": [
-        "01-astro-static-foundation.md"
+        "01-foundation-tokens-data.md"
       ],
       "blockingDecisions": [],
       "gates": [
@@ -231,65 +372,62 @@
       ],
       "coversLedger": [
         "L1",
-        "L2",
-        "L3",
         "L5",
         "L6",
         "L11",
         "L12",
-        "L14"
+        "L14",
+        "L16",
+        "L19",
+        "L20"
       ],
       "targetFiles": [
         "src/components/Work.astro",
         "src/components/ProjectCard.astro",
-        "src/pages/index.astro",
+        "src/data/projects.ts",
+        "public/images/work-agrimate-ai.svg",
+        "public/images/work-pj-distributer.svg",
         "public/images/agrimate-field.png",
-        "public/images/agrimate-phone.png"
+        "public/images/agrimate-phone.png",
+        "tests/unit/work-showcase.test.mjs"
       ],
       "acceptanceCriteria": [
         {
           "id": "AC1",
-          "text": "`Work.astro` renders `<section id='work'>` with `<h2>My recent showcase</h2>` and exactly 4 elements carrying `data-project-card` in `projects.ts` order; emitted CSS defines a 2-column desktop grid and a 1-column grid at <=768px.",
-          "checked": false
+          "text": "`dist/index.html` has `<section id=\"work\">` with `<h2>My recent showcase</h2>` and exactly 2 `[data-project-card]` elements in order; card 1 title is \"Agrimate AI - AI-powered mobile app to manage crops easier and specific.\" with `/images/work-agrimate-ai.svg`; card 2 title is \"PJ Distributer - Website redesign for higher conversion to make more sales.\" with `/images/work-pj-distributer.svg`; both local SVG assets exist with 640x640 viewBox/source fidelity; old `agrimate-field.png` and `agrimate-phone.png` are removed and unreferenced.",
+          "checked": true
         },
         {
           "id": "AC2",
-          "text": "`public/images/agrimate-field.png` and `public/images/agrimate-phone.png` exist, are square 640x640 PNGs (PNG header check), and are byte-identical (matching SHA-256); cards 1 and 4 reference `/images/agrimate-field.png`, cards 2 and 3 reference `/images/agrimate-phone.png`.",
-          "checked": false
+          "text": "Card 1 renders \"See live\" and \"Read case study →\"; card 2 renders \"See live\" and exactly one static grey \"Coming soon\"; zero `<a>` elements are rendered inside either card's link row/note, so no project link anchors and no `href=\"#\"` exist; card 1 has no \"Coming soon\".",
+          "checked": true
         },
         {
           "id": "AC3",
-          "text": "Each card `<img>` uses the exact data alt (`Farmer using the Agrimate AI app in a crop field` for cards 1/4; `Agrimate AI home screen on a phone` for cards 2/3), and the exact title `Agrimate AI - AI-powered mobile app to manage crops easier and specific.` appears 4 times in `dist/index.html`.",
-          "checked": false
+          "text": "CSS defines a 2-column grid (gap 32px, margin-top 36px) on desktop and 1 column (gap 28px, margin-top 26px) at <=768px; image frames use `aspect-ratio: 1` and `overflow: hidden`; card image hover uses `transform: scale(1.03)` inside `@media (hover: hover)` with a transition and is disabled under reduced motion.",
+          "checked": true
         },
         {
           "id": "AC4",
-          "text": "In the launch build, exactly 2 cards carry `data-coming-soon` with text `Coming soon` (cards 2 and 3 only); cards 1 and 4 contain no note and no link row; `dist/index.html` contains no `See live`, `Read case study`, or `href='#'` string.",
-          "checked": false
+          "text": "`ProjectCard` gates each anchor on `url.trim().length > 0` and emits `target=\"_blank\" rel=\"noopener noreferrer\"`; a unit check with sample `liveUrl`/`caseStudyUrl` values (restored afterwards) confirms those labels become anchors and adding a third project adds a third `[data-project-card]` with no `.astro` edits.",
+          "checked": true
         },
         {
           "id": "AC5",
-          "text": "`ProjectCard.astro` gates live and case-study links on `.trim().length > 0`, renders them independently as `See live` / `Read case study →` with `target='_blank'` and `rel='noopener noreferrer'`; a temporary build with sample `liveUrl`/`caseStudyUrl` in `projects.ts` shows the matching links and a build with them restored to `\"\"` hides them again, with zero `.astro` edits.",
-          "checked": false
-        },
-        {
-          "id": "AC6",
-          "text": "`npm run check` exits 0 with zero errors and `npm run build` exits 0; cards include hover/`:focus-visible` styles, and `dist/` contains no `figma.com` or other remote image URL.",
-          "checked": false
+          "text": "`npm run check`, `npm run build` and `node --test tests/unit/work-showcase.test.mjs` exit 0; no `figma.com` reference remains in `src/` or `dist/`.",
+          "checked": true
         }
       ],
-      "completed": false,
+      "completed": true,
       "ready": false,
-      "blockedReasons": [
-        "Waiting on blocker 01-astro-static-foundation.md (0001-01)"
-      ]
+      "blockedReasons": []
     },
     {
-      "id": "0001-04",
-      "filename": "04-testimonials.md",
-      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/04-testimonials.md",
+      "id": "0001-06",
+      "filename": "06-testimonials-strip-default-avatar.md",
+      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/06-testimonials-strip-default-avatar.md",
       "specId": "0001-rahim-shah-portfolio-astro",
-      "title": "Testimonials: 3 data-driven quote cards with localized avatars and fixed flag line",
+      "title": "Testimonials: reusable card component, default avatar placeholder, and hidden-scrollbar mobile strip",
       "parent": "../spec.md",
       "profile": "general",
       "architecturePreset": "modular",
@@ -300,7 +438,7 @@
         "0001-01"
       ],
       "blockedByFiles": [
-        "01-astro-static-foundation.md"
+        "01-foundation-tokens-data.md"
       ],
       "blockingDecisions": [],
       "gates": [
@@ -316,73 +454,69 @@
       ],
       "coversLedger": [
         "L1",
-        "L2",
-        "L3",
         "L6",
-        "L11"
+        "L12",
+        "L18",
+        "L19",
+        "L20"
       ],
       "targetFiles": [
         "src/components/Testimonials.astro",
-        "src/pages/index.astro",
-        "public/images/avatar-muhammad-nabi.png",
+        "src/components/TestimonialCard.astro",
+        "src/data/testimonials.ts",
+        "public/images/avatar-muhammad-nabi.svg",
+        "public/images/avatar-rahim-dad-azimi.svg",
         "public/images/avatar-shekiba-naseri.png",
-        "public/images/avatar-rahim-dad-azimi.png"
+        "tests/unit/testimonials.test.mjs"
       ],
       "acceptanceCriteria": [
         {
           "id": "AC1",
-          "text": "`Testimonials.astro`/`dist/index.html` contains `<section id='testimonials'>`, `<h2>People interested in my work</h2>`, and exactly 3 elements carrying `data-testimonial` in order Muhammad Nabi, Shekiba Naseri, Rahim Dad Azimi.",
-          "checked": false
+          "text": "`src/components/TestimonialCard.astro` exists and `Testimonials.astro` renders all 3 entries through it; `dist/index.html` contains `<section id=\"testimonials\">`, `<h2>People interested in my work</h2>` and exactly 3 `[data-testimonial]` cards with the exact titles, descriptions, names, positions and flags from the Spec (one 🇹🇷, two 🇦🇫).",
+          "checked": true
         },
         {
           "id": "AC2",
-          "text": "The built cards preserve verbatim quote titles “Impressed by his work!”, “Easy to work with!”, “My honest thought”, the three exact quote bodies from the Spec, the three roles (including `Content creater at Hoshaan`), and the exact heading.",
-          "checked": false
+          "text": "Exactly 2 avatar `<img>` elements exist (Muhammad Nabi, Rahim Dad Azimi) using local exported SVG avatars with exact alt text; exactly 1 `[data-avatar-placeholder]` exists in Shekiba's card with no `<img>` inside, empty text content, `aria-hidden=\"true\"`, and CSS making it a 56x56 circle with background `#F4F7F2`; old Shekiba avatar PNG is removed and unreferenced.",
+          "checked": true
         },
         {
           "id": "AC3",
-          "text": "Each name is rendered once on a single name line with one flag; `dist/index.html` contains `🇹🇷` exactly once and `🇦🇫` exactly twice, and whitespace-normalized matching finds `🇹🇷 Muhammad Nabi`, `🇦🇫 Shekiba Naseri`, and `🇦🇫 Rahim Dad Azimi` each once.",
-          "checked": false
+          "text": "Desktop CSS defines a 3-column grid with gap 32px and margin-top 36px, card min-height 425px, padding 30px, `2px solid #F4F7F2` border, 8px radius; typography matches the Spec sizes.",
+          "checked": true
         },
         {
           "id": "AC4",
-          "text": "`public/images/avatar-muhammad-nabi.png`, `avatar-shekiba-naseri.png`, and `avatar-rahim-dad-azimi.png` exist locally as localized avatars with the exact alts `Portrait of Muhammad Nabi`, `Portrait of Shekiba Naseri`, `Portrait of Rahim Dad Azimi`; no `figma.com` reference remains in `src/` or `dist/`.",
-          "checked": false
+          "text": "At <=768px the testimonial container is a horizontal strip with `overflow-x: auto`, `scroll-snap-type: x mandatory`, card `flex: 0 0 342px` with `scroll-snap-align: start`, gap 16px, `scrollbar-width: none` and `::-webkit-scrollbar` display none, plus a keyboard-focusable region wrapper; no page-level overflow rule is introduced.",
+          "checked": true
         },
         {
           "id": "AC5",
-          "text": "Emitted CSS implements 3 columns above 1024px, 2 columns at <=1024px, and at <=768px a horizontally scrollable snap strip (`scroll-snap-type: x mandatory`, `scroll-snap-align: start`, `overflow-x: auto` on the strip only); cards have hover/`:focus-visible` styles.",
-          "checked": false
-        },
-        {
-          "id": "AC6",
-          "text": "`npm run check` exits 0 with zero errors and `npm run build` exits 0.",
-          "checked": false
+          "text": "`npm run check`, `npm run build` and `node --test tests/unit/testimonials.test.mjs` exit 0; no `figma.com` reference remains in `src/` or `dist/`.",
+          "checked": true
         }
       ],
-      "completed": false,
+      "completed": true,
       "ready": false,
-      "blockedReasons": [
-        "Waiting on blocker 01-astro-static-foundation.md (0001-01)"
-      ]
+      "blockedReasons": []
     },
     {
-      "id": "0001-05",
-      "filename": "05-contact-mailto.md",
-      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/05-contact-mailto.md",
+      "id": "0001-07",
+      "filename": "07-contact-calendly-box.md",
+      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/07-contact-calendly-box.md",
       "specId": "0001-rahim-shah-portfolio-astro",
-      "title": "Contact section: mailto-only CTAs and decorative glow",
+      "title": "Contact box: Calendly CTA, mailto email line, exported glow, and full-bleed mobile treatment",
       "parent": "../spec.md",
       "profile": "general",
       "architecturePreset": "modular",
-      "riskTier": 3,
+      "riskTier": 2,
       "testScope": "auto",
       "area": "ui-contact",
       "dependsOn": [
         "0001-01"
       ],
       "blockedByFiles": [
-        "01-astro-static-foundation.md"
+        "01-foundation-tokens-data.md"
       ],
       "blockingDecisions": [],
       "gates": [
@@ -397,62 +531,62 @@
         "frontend-architect"
       ],
       "coversLedger": [
-        "L1",
-        "L2",
-        "L3",
         "L4",
-        "L11"
+        "L5",
+        "L6",
+        "L12",
+        "L19",
+        "L20"
       ],
       "targetFiles": [
         "src/components/Contact.astro",
-        "src/pages/index.astro",
         "public/images/contact-glow.svg",
-        "public/images/contact-glow-mobile.svg"
+        "public/images/contact-glow-mobile.svg",
+        "tests/unit/contact.test.mjs",
+        "tests/unit/contact-mailto.test.mjs"
       ],
       "acceptanceCriteria": [
         {
           "id": "AC1",
-          "text": "`Contact.astro`/`dist/index.html` contains `<section id='contact'>`, `<h2>Contact me</h2>`, the heading `A simple way is to book a call`, and the verbatim card text `In this call, we will discuss on how some small fixes and tweaks could make a big impact on your product. A short 15 min call, big impact.`.",
-          "checked": false
+          "text": "`dist/index.html` contains `<section id=\"contact\">`, `<h2>Contact me</h2>`, the box heading and verbatim description, exactly one Contact anchor \"Let’s talk on your project\" with `href=\"https://calendly.com/rahimshah-mandozay/15-minute-call\"`, `target=\"_blank\"` and `rel=\"noopener noreferrer\"`, and one email anchor `href=\"mailto:rahimshah.mandozay@gmail.com\"` showing `rahimshah.mandozay@gmail.com`; the Contact section contains zero `<form>`, `<input>`, `<textarea>`, `<select>` and no script/iframe referencing Calendly.",
+          "checked": true
         },
         {
           "id": "AC2",
-          "text": "Exactly two links in `dist/index.html` use `href='mailto:rahimshah.mandozay@gmail.com'`: the CTA `Let’s talk on your project` and the email line `Or write me at` + `rahimshah.mandozay@gmail.com`; the Contact section introduces no other `href` scheme.",
-          "checked": false
+          "text": "`public/images/contact-glow.svg` exists with an 800x800 viewBox matching the exported shadow asset, is referenced once with `alt=\"\"`, `aria-hidden=\"true\"`, 800x800 dimensions and non-interactive styling; `contact-glow-mobile.svg` is removed and unreferenced; no `figma.com` reference remains in `src/` or `dist/`.",
+          "checked": true
         },
         {
           "id": "AC3",
-          "text": "`dist/index.html` contains zero `<form>`, `<input>`, `<textarea>`, or `<select>` elements, and no Calendly, booking, or third-party script is referenced.",
-          "checked": false
+          "text": "Desktop CSS defines the box inside the container with min-height 558px, border-radius 32px, padding 64px 24px, gap 45px, heading 56px/500, description 24px/350 `#8C8C8C` max-width 960px and centered absolute glow.",
+          "checked": true
         },
         {
           "id": "AC4",
-          "text": "`public/images/contact-glow.svg` and `/images/contact-glow-mobile.svg` exist locally and are referenced through `<picture>`/`<source>`; the glow `<img>` has an empty `alt` and `aria-hidden='true'`; no `figma.com` reference remains in `src/` or `dist/`.",
-          "checked": false
+          "text": "Mobile CSS (<=768px) makes the Contact box span the full viewport width with zero side inset and radius 0, padding 48px 24px, gap 35px, heading 32px/400, description hidden, CTA full-width 57px and email 12px/350.",
+          "checked": true
         },
         {
           "id": "AC5",
-          "text": "Emitted CSS hides the card text and makes the panel full-bleed at <=768px while switching to the mobile glow source; the CTA and email link have hover and `:focus-visible` styles.",
-          "checked": false
+          "text": "CTA hover CSS yields a transparent middle, 2px `#D3FF00` border and `#D3FF00` label with no layout shift; CTA and email link have `:focus-visible` and hover rules; reduced motion disables transitions.",
+          "checked": true
         },
         {
           "id": "AC6",
-          "text": "`npm run check` exits 0 with zero errors and `npm run build` exits 0.",
-          "checked": false
+          "text": "`npm run check`, `npm run build` and `node --test tests/unit/contact.test.mjs` exit 0; stale `tests/unit/contact-mailto.test.mjs` is deleted.",
+          "checked": true
         }
       ],
-      "completed": false,
+      "completed": true,
       "ready": false,
-      "blockedReasons": [
-        "Waiting on blocker 01-astro-static-foundation.md (0001-01)"
-      ]
+      "blockedReasons": []
     },
     {
-      "id": "0001-06",
-      "filename": "06-about-footer.md",
-      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/06-about-footer.md",
+      "id": "0001-08",
+      "filename": "08-about-footer-socials.md",
+      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/08-about-footer-socials.md",
       "specId": "0001-rahim-shah-portfolio-astro",
-      "title": "About and Footer: bio, data-driven social block collapse, back-to-top",
+      "title": "About and Footer: exported portrait with hover scale, LinkedIn and X links, and back-to-top",
       "parent": "../spec.md",
       "profile": "general",
       "architecturePreset": "modular",
@@ -463,7 +597,7 @@
         "0001-01"
       ],
       "blockedByFiles": [
-        "01-astro-static-foundation.md"
+        "01-foundation-tokens-data.md"
       ],
       "blockingDecisions": [],
       "gates": [
@@ -478,63 +612,59 @@
         "frontend-architect"
       ],
       "coversLedger": [
-        "L1",
-        "L2",
-        "L3",
         "L5",
         "L6",
         "L9",
-        "L11",
-        "L14"
+        "L12",
+        "L16",
+        "L19",
+        "L20"
       ],
       "targetFiles": [
         "src/components/About.astro",
         "src/components/Footer.astro",
-        "src/layouts/BaseLayout.astro",
-        "src/pages/index.astro",
+        "public/images/about-rahim.svg",
         "public/images/about-rahim.png",
         "public/images/arrow-up.svg",
-        "public/images/arrow-up-mobile.svg"
+        "tests/unit/about-footer.test.mjs"
       ],
       "acceptanceCriteria": [
         {
           "id": "AC1",
-          "text": "`dist/index.html` contains `<section id='about'>`, `<h2>More about me</h2>`, `2+ years of experience in the industry`, `A 22 years old designer`, the exact bio ending in `it..` (double period), and an `<img>` with src `/images/about-rahim.png` and alt `Rahim Shah in a white T-shirt`.",
-          "checked": false
+          "text": "`dist/index.html` About section contains \"More about me\", the exact subheading \"2+ years of experience in the industry\" not followed by a period, \"A 22 years old designer\" and the verbatim bio ending \"it..\"; `/images/about-rahim.svg` exists with 148x148 viewBox matching the exported `Footer pic - Rahim Shah.svg` and alt \"Rahim Shah in a white T-shirt\"; old `about-rahim.png` is removed and unreferenced.",
+          "checked": true
         },
         {
           "id": "AC2",
-          "text": "Footer social links are built from `site.socials` entries whose trimmed URL is non-empty with `target='_blank'` and `rel='noopener noreferrer'`; launch-state `dist/index.html` contains none of `Follow me on`, `LinkedIn`, or `X(Twitter)` and emits no orphan label or empty list container.",
-          "checked": false
+          "text": "About CSS sets desktop content max-width 640px, portrait box 148x148 with 16px radius and overflow hidden, and a `@media (hover: hover)` portrait hover scale disabled under reduced motion; at <=768px the media box is 74x74 and bio/experience/name sizes match the Spec.",
+          "checked": true
         },
         {
           "id": "AC3",
-          "text": "The back-to-top anchor has `href='#top'` and accessible name `Back to top`; `dist/index.html` contains `id='top'`; local `/images/arrow-up.svg` and `/images/arrow-up-mobile.svg` exist and are selected via desktop/mobile `<picture>` sources.",
-          "checked": false
+          "text": "Footer contains \"Follow me on\", LinkedIn anchor with `href=\"https://www.linkedin.com/in/rahimshahmandozay\"`, X(Twitter) anchor with `href=\"https://x.com/rsmandozay\"` (both `target=\"_blank\"`, `rel=\"noopener noreferrer\"`), visible underline styling, and a back-to-top anchor with `href=\"#top\"`, `aria-label=\"Back to top\"`, local arrow asset and accessible target.",
+          "checked": true
         },
         {
           "id": "AC4",
-          "text": "Emitted CSS right-aligns the back-to-top control when the social block is absent, stacks About at <=768px, and provides hover/`:focus-visible` styles for About/Footer links and the back-to-top control.",
-          "checked": false
+          "text": "Footer CSS defines desktop/<=1024/<=768 type sizes (24/20/16 label; 48/40/24 links), margin-top 108px/58px and padding-bottom 124px/58px, back-to-top 100x100 desktop radius 6px `#F4F7F2` / 48x48 mobile; hover and `:focus-visible` styles exist and transitions are disabled under reduced motion.",
+          "checked": true
         },
         {
           "id": "AC5",
-          "text": "`public/images/about-rahim.png`, `arrow-up.svg`, and `arrow-up-mobile.svg` exist locally; `dist/` contains no `figma.com` reference; `npm run check` exits 0 with zero errors and `npm run build` exits 0.",
-          "checked": false
+          "text": "No `href=\"#\"` exists; `npm run check`, `npm run build` and `node --test tests/unit/about-footer.test.mjs` exit 0.",
+          "checked": true
         }
       ],
-      "completed": false,
+      "completed": true,
       "ready": false,
-      "blockedReasons": [
-        "Waiting on blocker 01-astro-static-foundation.md (0001-01)"
-      ]
+      "blockedReasons": []
     },
     {
-      "id": "0001-07",
-      "filename": "07-seo-metadata-assets.md",
-      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/07-seo-metadata-assets.md",
+      "id": "0001-09",
+      "filename": "09-seo-metadata-local-icons.md",
+      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/09-seo-metadata-local-icons.md",
       "specId": "0001-rahim-shah-portfolio-astro",
-      "title": "SEO metadata and local social assets from SITE_URL",
+      "title": "SEO metadata, canonical/OG URLs from SITE_URL, local og-image, favicon, and robots.txt",
       "parent": "../spec.md",
       "profile": "general",
       "architecturePreset": "modular",
@@ -543,11 +673,11 @@
       "area": "seo",
       "dependsOn": [
         "0001-01",
-        "0001-02"
+        "0001-03"
       ],
       "blockedByFiles": [
-        "01-astro-static-foundation.md",
-        "02-header-hero-logos-shell.md"
+        "01-foundation-tokens-data.md",
+        "03-hero-marquee-cta.md"
       ],
       "blockingDecisions": [],
       "gates": [
@@ -561,8 +691,6 @@
         "testing-expert"
       ],
       "coversLedger": [
-        "L2",
-        "L3",
         "L10",
         "L13"
       ],
@@ -570,43 +698,46 @@
         "src/layouts/BaseLayout.astro",
         "public/favicon.svg",
         "public/og-image.png",
-        "public/robots.txt"
+        "public/robots.txt",
+        "tests/unit/seo-metadata-assets.test.mjs"
       ],
       "acceptanceCriteria": [
         {
           "id": "AC1",
-          "text": "Default `npm run build` emits in `dist/index.html`: `<title>Rahim Shah – UI/UX Designer</title>`, a non-empty `<meta name='description'>`, `<html lang='en'>`, canonical `https://rahimshah.example/`, `og:type` = `website`, `og:title`, `og:description`, `og:url` equal to canonical, `og:image` = `https://rahimshah.example/og-image.png`, `twitter:card` = `summary_large_image`, `twitter:title`, `twitter:description`, `twitter:image` = `https://rahimshah.example/og-image.png`, and `<link rel='icon' type='image/svg+xml' href='/favicon.svg'>`.",
-          "checked": false
+          "text": "`dist/index.html` head contains non-empty `<title>` and meta description, canonical, `og:type=website`, `og:title`, `og:description`, `og:url`, `og:image`, `twitter:card=summary_large_image`, `twitter:title`, `twitter:description`, `twitter:image`, `<link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\">`, `<html lang=\"en\">` and `<body id=\"top\">`.",
+          "checked": true
         },
         {
           "id": "AC2",
-          "text": "`public/favicon.svg`, `public/og-image.png`, and `public/robots.txt` exist and are copied into `dist/`; `favicon.svg` is valid SVG using only `#141414` and `#d3ff00` brand colors with an `R` monogram; `og-image.png` is a PNG of exactly 1200x630 pixels; `robots.txt` contains `User-agent: *` and `Allow: /`.",
-          "checked": false
+          "text": "With `SITE_URL` unset, canonical and `og:url` equal `https://rahimshah.example/` and `og:image`/`twitter:image` equal `https://rahimshah.example/og-image.png`; rebuilding with `SITE_URL=https://portfolio.example/` (and without trailing slash) yields `https://portfolio.example/` and `https://portfolio.example/og-image.png` with no double slashes, verified by the unit test then restored to the default build.",
+          "checked": true
         },
         {
           "id": "AC3",
-          "text": "A build with `SITE_URL=https://portfolio.example/` (via environment or temporary `.env`) emits canonical and `og:url` exactly `https://portfolio.example/` and `og:image`/`twitter:image` exactly `https://portfolio.example/og-image.png` with no double slashes; rebuilding without `SITE_URL` restores the `https://rahimshah.example/` URLs.",
-          "checked": false
+          "text": "`public/favicon.svg` is a local SVG \"R\" monogram using `#141414` and `#D3FF00`; `public/og-image.png` is a local PNG at least 1200x630 (ideally exactly 1200x630) generated from the exported hero portrait and brand colors; `public/robots.txt` contains `User-agent: *` and `Allow: /`.",
+          "checked": true
         },
         {
           "id": "AC4",
-          "text": "`package.json` adds no sitemap package, no host-specific config file exists, `npm run check` exits 0 with zero errors, and `npm run build` exits 0.",
-          "checked": false
+          "text": "`package.json` adds no `@astrojs/sitemap` or sitemap package; `dist/index.html` contains no external stylesheet/script/font link or `figma.com`/Google Fonts host string; the emitted canonical, OG and Twitter URLs are absolute and use the effective site origin.",
+          "checked": true
+        },
+        {
+          "id": "AC5",
+          "text": "`npm run check`, `npm run build` and `node --test tests/unit/seo-metadata-assets.test.mjs` exit 0.",
+          "checked": true
         }
       ],
-      "completed": false,
+      "completed": true,
       "ready": false,
-      "blockedReasons": [
-        "Waiting on blocker 01-astro-static-foundation.md (0001-01)",
-        "Waiting on blocker 02-header-hero-logos-shell.md (0001-02)"
-      ]
+      "blockedReasons": []
     },
     {
-      "id": "0001-08",
-      "filename": "08-dist-audit-script.md",
-      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/08-dist-audit-script.md",
+      "id": "0001-10",
+      "filename": "10-dist-audit-script.md",
+      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/10-dist-audit-script.md",
       "specId": "0001-rahim-shah-portfolio-astro",
-      "title": "Dist audit: scripts/verify-dist.mjs and npm run verify",
+      "title": "Dist audit: rewrite scripts/verify-dist.mjs for the corrected content, links, structure and SEO",
       "parent": "../spec.md",
       "profile": "general",
       "architecturePreset": "modular",
@@ -619,15 +750,19 @@
         "0001-04",
         "0001-05",
         "0001-06",
-        "0001-07"
+        "0001-07",
+        "0001-08",
+        "0001-09"
       ],
       "blockedByFiles": [
-        "02-header-hero-logos-shell.md",
-        "03-work-showcase.md",
-        "04-testimonials.md",
-        "05-contact-mailto.md",
-        "06-about-footer.md",
-        "07-seo-metadata-assets.md"
+        "02-header-pinned-nav.md",
+        "03-hero-marquee-cta.md",
+        "04-client-logo-marquee.md",
+        "05-work-showcase-pj-2cards.md",
+        "06-testimonials-strip-default-avatar.md",
+        "07-contact-calendly-box.md",
+        "08-about-footer-socials.md",
+        "09-seo-metadata-local-icons.md"
       ],
       "blockingDecisions": [],
       "gates": [
@@ -640,14 +775,15 @@
       "requiredAgents": [],
       "coversLedger": [
         "L3",
-        "L4",
         "L5",
         "L6",
+        "L7",
         "L8",
         "L10",
-        "L11",
         "L13",
-        "L14"
+        "L14",
+        "L17",
+        "L18"
       ],
       "targetFiles": [
         "scripts/verify-dist.mjs",
@@ -656,47 +792,40 @@
       "acceptanceCriteria": [
         {
           "id": "AC1",
-          "text": "`scripts/verify-dist.mjs` exists, imports only `node:` built-in modules, adds zero third-party dependencies, and `package.json` wires it as `npm run verify`; after a clean `npm run build`, `npm run verify` exits 0 and prints a PASS summary naming the audited origin `https://rahimshah.example`.",
-          "checked": false
+          "text": "`scripts/verify-dist.mjs` exists, imports only `node:` built-in modules, adds zero dependencies, and `package.json` wires `verify` to it; after a clean `npm run build`, `npm run verify` exits 0 and prints a PASS summary naming the audited origin `https://rahimshah.example`.",
+          "checked": true
         },
         {
           "id": "AC2",
-          "text": "The script implements all 14 numbered checks from the Spec (required files, banned hosts, local asset resolution including CSS `url(...)`, external asset tags, single h1, img alt/glow, anchors/back-to-top, structure counts, copy invariants, flag counts/single name line, mailto/forms, launch-state hiding, SEO tags/origin, local font evidence) as separately reported checks.",
-          "checked": false
+          "text": "The script implements all 13 numbered checks above as separately reported checks, including exact project titles/images, plain non-anchor project labels, Calendly/Drive/LinkedIn/X/mailto links, desktop punctuation, default avatar placeholder, marquee duplicate tracks, fonts and SEO origin handling.",
+          "checked": true
         },
         {
           "id": "AC3",
-          "text": "Tamper tests against `dist/` (a clean build is restored afterwards) each exit non-zero with a message identifying the failed check: (a) delete `dist/favicon.svg` or a referenced local image; (b) inject `fonts.googleapis.com` into a `dist/` HTML/CSS/JS file; (c) inject `href='#'` or remove a `data-coming-soon` element; (d) change canonical to `https://wrong.example/`.",
-          "checked": false
+          "text": "Tamper tests against `dist/` (restoring a clean build afterwards) each exit non-zero with a message identifying the failed check: (a) delete `dist/favicon.svg` or a referenced local image; (b) inject `fonts.googleapis.com` into a `dist/` HTML/CSS/JS file; (c) inject `href=\"#\"`, or wrap a project link label in an `<a>`, or change `data-project-card`/`data-testimonial` counts or remove `data-avatar-placeholder`; (d) change canonical to `https://wrong.example/`.",
+          "checked": true
         },
         {
           "id": "AC4",
-          "text": "SITE_URL handling: after `SITE_URL=https://portfolio.example/ npm run build` on a shell with env support (or a temporary `.env`), running the audit with `SITE_URL=https://portfolio.example` or with a trailing slash exits 0; running the audit with no `SITE_URL` against that override build fails check 13 with a clear origin-mismatch message; a default rebuild passes.",
-          "checked": false
+          "text": "SITE_URL handling: `SITE_URL=https://portfolio.example/ npm run build` followed by the audit with `SITE_URL=https://portfolio.example` (or with trailing slash) exits 0; running the audit with no `SITE_URL` against that override build fails check 13 with a clear origin-mismatch message; a default rebuild passes.",
+          "checked": true
         },
         {
           "id": "AC5",
-          "text": "Failure output is a human-readable itemized violation list with a non-zero exit code; success output is a concise summary with exit code 0; the script requires no network access.",
-          "checked": false
+          "text": "Violations print a human-readable itemized list with non-zero exit; success prints a concise summary with exit 0; the script requires no network access and works from any cwd.",
+          "checked": true
         }
       ],
-      "completed": false,
+      "completed": true,
       "ready": false,
-      "blockedReasons": [
-        "Waiting on blocker 02-header-hero-logos-shell.md (0001-02)",
-        "Waiting on blocker 03-work-showcase.md (0001-03)",
-        "Waiting on blocker 04-testimonials.md (0001-04)",
-        "Waiting on blocker 05-contact-mailto.md (0001-05)",
-        "Waiting on blocker 06-about-footer.md (0001-06)",
-        "Waiting on blocker 07-seo-metadata-assets.md (0001-07)"
-      ]
+      "blockedReasons": []
     },
     {
-      "id": "0001-09",
-      "filename": "09-playwright-smoke.md",
-      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/09-playwright-smoke.md",
+      "id": "0001-11",
+      "filename": "11-playwright-smoke-responsive.md",
+      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/11-playwright-smoke-responsive.md",
       "specId": "0001-rahim-shah-portfolio-astro",
-      "title": "Playwright smoke suite and reference screenshots at 1440/1024/390",
+      "title": "Playwright smoke suite: 1440/1280/1024/390 behavior, hover colors, pinned header, and screenshots",
       "parent": "../spec.md",
       "profile": "general",
       "architecturePreset": "modular",
@@ -704,10 +833,10 @@
       "testScope": "auto",
       "area": "verification",
       "dependsOn": [
-        "0001-08"
+        "0001-10"
       ],
       "blockedByFiles": [
-        "08-dist-audit-script.md"
+        "10-dist-audit-script.md"
       ],
       "blockingDecisions": [],
       "gates": [
@@ -718,7 +847,9 @@
         "cwn-perf"
       ],
       "requiredAgents": [
-        "testing-expert"
+        "testing-expert",
+        "dependency-review",
+        "frontend-architect"
       ],
       "coversLedger": [
         "L3",
@@ -727,8 +858,14 @@
         "L6",
         "L8",
         "L9",
-        "L11",
-        "L14"
+        "L12",
+        "L14",
+        "L15",
+        "L16",
+        "L17",
+        "L18",
+        "L19",
+        "L20"
       ],
       "targetFiles": [
         "playwright.config.ts",
@@ -737,42 +874,45 @@
       "acceptanceCriteria": [
         {
           "id": "AC1",
-          "text": "`playwright.config.ts` and `tests/e2e/smoke.spec.ts` exist; the config uses Chromium only with a `webServer` running `npm run build && npm run preview` at `http://127.0.0.1:4321` and `reuseExistingServer: true`; `npm run test:e2e` exits 0.",
-          "checked": false
+          "text": "`playwright.config.ts` and `tests/e2e/smoke.spec.ts` exist; config is Chromium only with `webServer` running `npm run build && npm run preview` at `http://127.0.0.1:4321` and `reuseExistingServer: true`; `npm run test:e2e` exits 0; no `.skip`, `.only` or `fixme`; no new dependency beyond `@playwright/test`; tests make no external host requests.",
+          "checked": true
         },
         {
           "id": "AC2",
-          "text": "The suite runs the shared checks at all three viewports 1440x900, 1024x768, and 390x844: zero console errors; zero failed/>=400 requests or request failures; fonts/images same-origin; no page-level horizontal overflow; visible hero `h1`; `#work`, `#testimonials`, `#contact`, `#about` scroll into view from their anchors; 4 project cards, 3 testimonial cards, exactly 2 `Coming soon` cards; no launch-hidden strings attached or visible; two `mailto:` links with the exact address.",
-          "checked": false
+          "text": "All four viewports 1440x900, 1280x800, 1024x768 and 390x844 run the shared checks and pass: console/network health, same-origin fonts/images, no page overflow, visible hero h1, anchor targets, 2 project cards with exact titles/images and one \"Coming soon\" on card 2, zero project link anchors (labels plain non-anchor), Drive/Calendly/LinkedIn/X anchors with exact href/target/rel, mailto email link, no `href=\"#\"`, no forms, Shekiba placeholder (56x56 `rgb(244, 247, 242)`, no img/text) plus two img avatars with alt, and desktop punctuation in About.",
+          "checked": true
         },
         {
           "id": "AC3",
-          "text": "Viewport-specific assertions pass: at 1440 nav links visible, toggle hidden, Work click scrolls to `#work`; at 1024 and 390 the toggle `aria-controls='menu'`/`aria-expanded` flow, menu open, link-click close plus section reach, Escape close plus focus returned to the toggle; at 390 accent CTA visible, `View resume` absent, Work cards in one column, testimonials as a horizontal snap strip with one card per snap width and no page overflow.",
-          "checked": false
+          "text": "Header pin/unpin assertions pass at every viewport (in-flow dark at scroll 0, fixed white/dark after `#work` reaches the top zone, unpinned back near top, no document-height change).",
+          "checked": true
         },
         {
           "id": "AC4",
-          "text": "After `npm run test:e2e`, fresh full-page screenshots exist at `test-results/screenshots/desktop-1440.png`, `test-results/screenshots/tablet-1024.png`, and `test-results/screenshots/mobile-390.png`.",
-          "checked": false
+          "text": "1440-specific assertions pass: nav links + hrefs, no hamburger, animated tag track, fixed Worked-with label + animated logo track, 2-column Work, 3-column Testimonials, inset rounded Contact box, 148x148 About box, Work anchor jump below pinned header, hover scale on card image and About portrait, hover computed colors for primary (`rgb(211, 255, 0)` border/label, transparent background) and View resume (`rgb(31, 31, 31)` border, white label, transparent background), unchanged button bounding boxes.",
+          "checked": true
         },
         {
           "id": "AC5",
-          "text": "The spec file contains no `.skip`, `.only`, or `fixme` modifiers; tests request no external hosts; `package.json` adds no new dependency beyond the already-declared `@playwright/test`.",
-          "checked": false
+          "text": "1280/1024 assertions pass (desktop layout scaled, no overflow, same pin/unpin); 390 assertions pass (header items only, no nav links/hamburger, mobile hero order and full-width buttons, hidden tags, hidden Worked-with label with clipped animated logo track, 1-column Work in order, horizontally scrollable testimonial strip with hidden scrollbar and snap, full-bleed Contact box with hidden description, 74x74 About box, 48x48 back-to-top, 56x56 placeholder).",
+          "checked": true
+        },
+        {
+          "id": "AC6",
+          "text": "Reduced-motion context assertions pass (marquee animations not running, transitions disabled), and fresh screenshots exist at `test-results/screenshots/desktop-1440.png`, `laptop-1280.png`, `tablet-1024.png`, `mobile-390.png`.",
+          "checked": true
         }
       ],
-      "completed": false,
+      "completed": true,
       "ready": false,
-      "blockedReasons": [
-        "Waiting on blocker 08-dist-audit-script.md (0001-08)"
-      ]
+      "blockedReasons": []
     },
     {
-      "id": "0001-10",
-      "filename": "10-readme-and-extensibility-evidence.md",
-      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/10-readme-and-extensibility-evidence.md",
+      "id": "0001-12",
+      "filename": "12-readme-extensibility-evidence.md",
+      "relPath": "cwn-spec/0001-rahim-shah-portfolio-astro/work-items/12-readme-extensibility-evidence.md",
       "specId": "0001-rahim-shah-portfolio-astro",
-      "title": "README, editing/SITE_URL/deploy guide, and data-driven link toggle evidence",
+      "title": "README, SITE_URL/deploy guide, corrected extensibility evidence, and legacy index check",
       "parent": "../spec.md",
       "profile": "general",
       "architecturePreset": "modular",
@@ -780,10 +920,10 @@
       "testScope": "auto",
       "area": "docs",
       "dependsOn": [
-        "0001-09"
+        "0001-11"
       ],
       "blockedByFiles": [
-        "09-playwright-smoke.md"
+        "11-playwright-smoke-responsive.md"
       ],
       "blockingDecisions": [],
       "gates": [
@@ -793,9 +933,7 @@
         "cwn-review",
         "cwn-perf"
       ],
-      "requiredAgents": [
-        "testing-expert"
-      ],
+      "requiredAgents": [],
       "coversLedger": [
         "L5",
         "L6",
@@ -808,42 +946,39 @@
       "targetFiles": [
         "README.md",
         ".env.example",
-        "src/data/site.ts",
-        "src/data/projects.ts",
+        ".cwn/evidence/ac11-data-driven-extensibility.md",
         ".cwn/evidence/ac7-data-driven-extensibility.md"
       ],
       "acceptanceCriteria": [
         {
           "id": "AC1",
-          "text": "`README.md` documents the overview, Node >= 20.3 requirement, install/dev/build/preview/check/verify/test:e2e commands (with the first-run Chromium install note), data editing in all four `src/data/*.ts` files including resume/live/case-study/comingSoon/social URLs, replacing `agrimate-field.png` and `agrimate-phone.png`, `SITE_URL` setup with default `https://rahimshah.example`, host-agnostic `dist/` deployment, the untouched legacy `index.html`, and the static-only note; every command it lists exists in `package.json` or is `npm install` / `npx playwright install chromium`.",
+          "text": "`README.md` documents the overview, Node >= 20.3 requirement, install/dev/build/preview/check/verify/test:e2e commands (with first-run Chromium install note), data editing in all four `src/data/*.ts` files, all supplied URLs (Calendly, Drive, mailto, LinkedIn, X), that project links are intentionally absent and how to add them later, project stacking, image mapping from exports, the default testimonial avatar placeholder, variable Inter 350/400/500, `SITE_URL` setup with default `https://rahimshah.example`, host-agnostic `dist/` deployment, the untouched legacy `index.html`, and the static-only boundary; every command it lists exists in `package.json` or is `npm install` / `npx playwright install chromium`.",
           "checked": false
         },
         {
           "id": "AC2",
-          "text": "`.env.example` contains `SITE_URL=https://your-domain.example` with a comment; no `.env` file is tracked (`git check-ignore .env` succeeds), and `.gitignore` still excludes `node_modules/`, `dist/`, `.astro/`, `test-results/`, `playwright-report/`, and `.env`.",
+          "text": "`.env.example` contains `SITE_URL=https://your-domain.example` with a comment; no `.env` file is tracked (`git check-ignore .env` succeeds); `.gitignore` still excludes `node_modules/`, `dist/`, `.astro/`, `test-results/`, `playwright-report/`, `.env` and `.env.local`.",
           "checked": false
         },
         {
           "id": "AC3",
-          "text": "The data-driven seam is recorded in `.cwn/evidence/ac7-data-driven-extensibility.md`: with only `src/data/site.ts` and `src/data/projects.ts` values changed, `npm run build` emits `View resume`, `See live`, `Read case study →`, the sample social link (all with `target='_blank'` and `rel='noopener noreferrer'`), and removes `Coming soon` from the flipped card, with zero `.astro` file changes.",
+          "text": "`.cwn/evidence/ac11-data-driven-extensibility.md` records the data-driven seam: with only `src/data/projects.ts` changed, `npm run build` emits the matching project labels as anchors with `target=\"_blank\"` and `rel=\"noopener noreferrer\"` and renders a third `[data-project-card]`, with zero `.astro` file changes; launch data is then restored exactly (no project URLs, 2 projects) and the recorded `npm run verify` exits 0.",
           "checked": false
         },
         {
           "id": "AC4",
-          "text": "The launch state is restored exactly (no sample URLs remain in `src/data/*.ts`; `comingSoon` is false/true/true/false); `npm run check` exits 0, `npm run build` exits 0, and `npm run verify` exits 0 on the restored launch build.",
+          "text": "Legacy `index.html` at repo root still matches SHA-256 `364a67c2fa272c5fe33aca255880e3a9f9a8be3978fa79ff55de22b6f7fec163` (21,671 bytes) and is not referenced by the Astro build or present in `dist/`; `npm run check`, `npm run build` and `npm run verify` exit 0 on the restored tree.",
           "checked": false
         },
         {
           "id": "AC5",
-          "text": "`index.html` at the repo root is unchanged from its original SHA-256 `364a67c2fa272c5fe33aca255880e3a9f9a8be3978fa79ff55de22b6f7fec163` (21,671 bytes) and is not referenced by the Astro build or `dist/`.",
+          "text": "The stale `.cwn/evidence/ac7-data-driven-extensibility.md` is archived or removed so no old 4-card/hidden-link evidence contradicts the corrected spec.",
           "checked": false
         }
       ],
       "completed": false,
-      "ready": false,
-      "blockedReasons": [
-        "Waiting on blocker 09-playwright-smoke.md (0001-09)"
-      ]
+      "ready": true,
+      "blockedReasons": []
     }
   ]
 }
