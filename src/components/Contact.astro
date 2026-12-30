@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import { publicAssetUrl } from "../utils/publicAssetUrl";
 
 const { contact } = site;
 const email = site.email;
@@ -12,7 +13,7 @@ const bookingUrl = site.bookingUrl.trim();
   <div class="contact">
     <img
       class="contact__glow"
-      src={contact.glow}
+      src={publicAssetUrl(contact.glow)}
       alt=""
       aria-hidden="true"
       width="800"

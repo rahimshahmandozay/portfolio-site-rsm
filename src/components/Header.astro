@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import { publicAssetUrl } from "../utils/publicAssetUrl";
 ---
 
 <script is:inline>
@@ -44,7 +45,7 @@ import { site } from "../data/site";
     <p class="nav__status">
       <img
         class="nav__dot"
-        src="/images/green-dot.svg"
+        src={publicAssetUrl("/images/green-dot.svg")}
         alt=""
         aria-hidden="true"
         width="10"

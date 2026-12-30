@@ -1,5 +1,6 @@
 ---
 import type { Project } from "../data/projects";
+import { publicAssetUrl } from "../utils/publicAssetUrl";
 
 interface Props {
   project: Project;
@@ -20,7 +21,7 @@ const hasCaseStudyUrl =
   <div class="project-card__frame">
     <img
       class="project-card__image"
-      src={project.image}
+      src={publicAssetUrl(project.image)}
       alt={project.imageAlt}
       width="640"
       height="640"

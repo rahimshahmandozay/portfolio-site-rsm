@@ -28,5 +28,6 @@ const env = loadEnv(process.env.NODE_ENV ?? "production", projectRoot, "");
 export default defineConfig({
   output: "static",
   site: resolveSiteOrigin(env.SITE_URL),
+  base: env.BASE_PATH || "/",
   integrations: [],
 });

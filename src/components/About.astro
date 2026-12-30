@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import { publicAssetUrl } from "../utils/publicAssetUrl";
 
 const { about } = site;
 ---
@@ -12,7 +13,7 @@ const { about } = site;
       <div class="about__media">
         <img
           class="about__photo"
-          src={about.photo}
+          src={publicAssetUrl(about.photo)}
           alt={about.photoAlt}
           width="148"
           height="148"

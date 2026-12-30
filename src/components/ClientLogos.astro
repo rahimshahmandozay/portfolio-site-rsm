@@ -1,5 +1,6 @@
 ---
 import { clients } from "../data/clients";
+import { publicAssetUrl } from "../utils/publicAssetUrl";
 ---
 
 <section class="logos" aria-label="Worked with">
@@ -13,7 +14,7 @@ import { clients } from "../data/clients";
               <li class="logos__item">
                 <img
                   class="logos__logo"
-                  src={client.logo}
+                  src={publicAssetUrl(client.logo)}
                   alt={client.alt}
                   width={client.width}
                   height={client.height}
@@ -28,7 +29,7 @@ import { clients } from "../data/clients";
               <li class="logos__item">
                 <img
                   class="logos__logo"
-                  src={client.logo}
+                  src={publicAssetUrl(client.logo)}
                   alt={client.alt}
                   width={client.width}
                   height={client.height}

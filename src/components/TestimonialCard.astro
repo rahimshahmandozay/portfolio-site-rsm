@@ -1,5 +1,7 @@
 
 ---
+import { publicAssetUrl } from "../utils/publicAssetUrl";
+
 interface Props {
   title: string;
   description: string;
@@ -27,7 +29,7 @@ const hasFlag = flag.trim().length > 0;
       hasImage ? (
         <img
           class="quote__avatar"
-          src={image}
+          src={publicAssetUrl(image)}
           alt={imageAlt}
           width="56"
           height="56"
@@ -46,7 +48,7 @@ const hasFlag = flag.trim().length > 0;
         hasFlag && (
           <img
             class="quote__flag"
-            src={flag}
+            src={publicAssetUrl(flag)}
             alt=""
             width="20"
             height="14"

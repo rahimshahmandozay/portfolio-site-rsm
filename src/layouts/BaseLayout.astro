@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "../styles/tokens.css";
 import "../styles/global.css";
 import { site } from "../data/site";
+import { publicAssetUrl } from "../utils/publicAssetUrl";
 
 interface Props {
   title?: string;
@@ -13,7 +14,7 @@ const { title = site.title, description = site.description } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL("https://rahimshah.example");
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
-const socialImageUrl = new URL("/og-image.png", siteUrl);
+const socialImageUrl = new URL(publicAssetUrl("/og-image.png"), siteUrl);
 ---
 
 <!doctype html>
@@ -33,7 +34,7 @@ const socialImageUrl = new URL("/og-image.png", siteUrl);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={publicAssetUrl("/favicon.svg")} />
   </head>
   <body id="top">
     <slot />

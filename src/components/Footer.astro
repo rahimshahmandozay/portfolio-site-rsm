@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import { publicAssetUrl } from "../utils/publicAssetUrl";
 
 const socials = site.socials.map((social) => ({
   label: social.label,
@@ -31,7 +32,7 @@ const socials = site.socials.map((social) => ({
     <a class="footer__top" href="#top" aria-label="Back to top">
       <img
         class="footer__arrow"
-        src="/images/arrow-up.svg"
+        src={publicAssetUrl("/images/arrow-up.svg")}
         alt=""
         aria-hidden="true"
         width="38"

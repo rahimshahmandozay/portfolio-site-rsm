@@ -122,7 +122,9 @@ Canonical and social (Open Graph / Twitter) URLs are generated at build time fro
 
 ## Deployment
 
-`npm run build` emits a plain static site in `dist/` (HTML, CSS, the small pinned-header script, local fonts and images). Upload the contents of `dist/` to any static host, or run the build on the host itself. There is no host-specific adapter, deploy config or CI dependency. Set `SITE_URL` to the production origin before building.
+GitHub Actions deploys pushes to `main` to [rahimshahmandozay.github.io/Portfolio](https://rahimshahmandozay.github.io/Portfolio/). The source repository remains private, but GitHub Pages serves the built website publicly. The workflow sets `SITE_URL` and `BASE_PATH` for the project Pages URL; local builds default to the site root.
+
+`npm run build` emits a plain static site in `dist/` (HTML, CSS, the small pinned-header script, local fonts and images), which can also be uploaded to any static host.
 
 ## Legacy `index.html`
 

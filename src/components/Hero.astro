@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import { publicAssetUrl } from "../utils/publicAssetUrl";
 
 const hero = site.hero;
 const resumeUrl = hero.secondaryCta.href.trim();
@@ -10,14 +11,14 @@ const primaryUrl = hero.primaryCta.href.trim();
   <div class="hero__inner">
     <img
       class="hero__photo hero__photo--desktop"
-      src={hero.photoDesktop}
+      src={publicAssetUrl(hero.photoDesktop)}
       alt={hero.photoAlt}
       width="752"
       height="621"
     />
     <img
       class="hero__photo hero__photo--mobile"
-      src={hero.photoMobile}
+      src={publicAssetUrl(hero.photoMobile)}
       alt={hero.photoAlt}
       width="342"
       height="227"
