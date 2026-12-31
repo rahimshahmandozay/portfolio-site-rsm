@@ -240,7 +240,14 @@ test("launch cards render visible labels as plain text with static grey Coming s
 
   const card1Row = extractLinksRow(card1);
   assert.equal(textWithSpaces(card1Row), `${SEE_LIVE} ${CASE_STUDY}`);
-  assert.equal(extractAnchors(card1).length, 0, "card 1 must render no anchors");
+  assert.deepEqual(extractAnchors(card1), [
+    {
+      href: "https://www.behance.net/gallery/260436873/Agrimate-AI-a-better-way-to-manage-crops",
+      target: "_blank",
+      rel: "noopener noreferrer",
+      label: CASE_STUDY,
+    },
+  ]);
   assert.ok(!card1.includes(COMING_SOON), "card 1 must not contain Coming soon");
 
   const card2Row = extractLinksRow(card2);
@@ -355,8 +362,8 @@ test("ProjectCard source gates anchors on trimmed URLs and launch data has exact
   assert.equal((projects.match(/liveUrl:\s*""/g) ?? []).length, 2, "both liveUrl fields launch empty");
   assert.equal(
     (projects.match(/caseStudyUrl:\s*""/g) ?? []).length,
-    2,
-    "both caseStudyUrl fields launch empty",
+    1,
+    "only the PJ Distributer caseStudyUrl launches empty",
   );
   assert.ok(projects.includes(CARD_1_TITLE));
   assert.ok(projects.includes(CARD_2_TITLE));
@@ -364,6 +371,10 @@ test("ProjectCard source gates anchors on trimmed URLs and launch data has exact
   assert.ok(projects.includes(CARD_2_IMAGE));
   assert.match(projects, /id:\s*"agrimate-ai"[\s\S]*?type:\s*"case-study"/);
   assert.match(projects, /id:\s*"pj-distributer"[\s\S]*?type:\s*"coming-soon"/);
+  assert.match(
+    projects,
+    /id:\s*"agrimate-ai"[\s\S]*?caseStudyUrl:\s*"https:\/\/www\.behance\.net\/gallery\/260436873\/Agrimate-AI-a-better-way-to-manage-crops"/,
+  );
 
   assert.match(index, /import\s+Work\s+from\s+["']\.\.\/components\/Work\.astro["']/);
   const clientIndex = index.indexOf("<ClientLogos");
@@ -463,11 +474,17 @@ test("sample URLs activate anchors independently and a third data entry adds a t
     const restoredHtml = buildTo(outRestored);
     const restoredCards = extractCards(restoredHtml);
     assert.equal(restoredCards.length, 2, "restoring data restores exactly two cards");
-    for (const card of restoredCards) {
-      assert.deepEqual(extractAnchors(card), []);
-    }
+    assert.deepEqual(extractAnchors(restoredCards[0]), [
+      {
+        href: "https://www.behance.net/gallery/260436873/Agrimate-AI-a-better-way-to-manage-crops",
+        target: "_blank",
+        rel: "noopener noreferrer",
+        label: CASE_STUDY,
+      },
+    ]);
+    assert.deepEqual(extractAnchors(restoredCards[1]), []);
     assert.ok(restoredHtml.includes(SEE_LIVE), "See live label stays visible as plain text");
-    assert.ok(restoredHtml.includes(CASE_STUDY), "Read case study label stays visible as plain text");
+    assert.ok(restoredHtml.includes(CASE_STUDY), "Read case study link stays visible");
     assert.equal((restoredHtml.match(/Coming soon/g) ?? []).length, 1);
   } finally {
     writeFileSync(projectsPath, original, "utf8");

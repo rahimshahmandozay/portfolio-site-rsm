@@ -18,7 +18,8 @@ export const projects: Project[] = [
     imageAlt: "Agrimate AI mobile app for managing crops shown on a field screen",
     type: "case-study",
     liveUrl: "",
-    caseStudyUrl: "",
+    caseStudyUrl:
+      "https://www.behance.net/gallery/260436873/Agrimate-AI-a-better-way-to-manage-crops",
   },
   {
     id: "pj-distributer",

@@ -65,10 +65,10 @@ Edit the four typed files under `src/data/`. All Figma labels remain visible. Ex
 
 ### `src/data/projects.ts`
 
-The launch data contains exactly two projects: Agrimate AI (`case-study`) and PJ Distributer (`coming-soon`).
+The data contains exactly two projects: Agrimate AI (`case-study`) and PJ Distributer (`coming-soon`).
 
-- Both project cards show **See live**, and card 1 also shows **Read case study →**. There are intentionally **no project links for either project**: all three labels render as plain `<span>` text with no `href`. Card 2's **Coming soon** note is always static grey text and never a link.
-- Filling `projects[].liveUrl` turns a card's **See live** label into an external anchor (`target="_blank" rel="noopener noreferrer"`). Filling card 1's `caseStudyUrl` turns **Read case study →** into the same kind of anchor. Both happen with no `.astro` edits.
+- Both project cards show **See live**; Agrimate AI's **Read case study →** links to its [Behance case study](https://www.behance.net/gallery/260436873/Agrimate-AI-a-better-way-to-manage-crops). Project links open in a new tab with `rel="noopener noreferrer"`. Card 2's **Coming soon** note is always static grey text and never a link.
+- Filling `projects[].liveUrl` turns a card's **See live** label into an external anchor (`target="_blank" rel="noopener noreferrer"`). Filling a case-study project's `caseStudyUrl` turns **Read case study →** into the same kind of anchor. Both happen with no `.astro` edits.
 - Appending another project object adds another `[data-project-card]` row below the existing cards; it does not require changes to `ProjectCard.astro`.
 - Fields: `id`, `title`, `image`, `imageAlt`, `type` (`"case-study"` or `"coming-soon"`), `liveUrl` and `caseStudyUrl`.
 
