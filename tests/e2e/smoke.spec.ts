@@ -12,6 +12,8 @@ const DRIVE_URL =
   "https://drive.google.com/file/d/1cCHzTlAxBFkEvVuO8d0EumuFSLg1MPfj/view?usp=sharing";
 const LINKEDIN_URL = "https://www.linkedin.com/in/rahimshahmandozay";
 const X_URL = "https://x.com/rsmandozay";
+const AGRIMATE_CASE_STUDY_URL =
+  "https://www.behance.net/gallery/260436873/Agrimate-AI-a-better-way-to-manage-crops";
 const NAV_LINKS = [
   { label: "Work", href: "#work" },
   { label: "Testimonials", href: "#testimonials" },
@@ -178,7 +180,7 @@ for (const viewport of VIEWPORTS) {
 
       const projectCards = page.locator("[data-project-card]");
       await expect(projectCards).toHaveCount(2);
-      await expect(page.locator("[data-testimonial]")).toHaveCount(3);
+      await expect(page.locator("[data-testimonial]")).toHaveCount(2);
 
       const card1 = projectCards.nth(0);
       const card2 = projectCards.nth(1);
@@ -200,8 +202,11 @@ for (const viewport of VIEWPORTS) {
       await expect(card1.getByText("Coming soon", { exact: true })).toHaveCount(0);
       await expectProjectLabelIsPlainText(card1.getByText("See live", { exact: true }));
       await expectProjectLabelIsPlainText(card2.getByText("See live", { exact: true }));
-      await expectProjectLabelIsPlainText(card1.getByText("Read case study →", { exact: true }));
-      await expect(page.locator("#work a")).toHaveCount(0);
+      await expectLinkHealth(
+        card1.getByRole("link", { name: "Read case study →", exact: true }),
+        AGRIMATE_CASE_STUDY_URL,
+      );
+      await expect(page.locator("#work a")).toHaveCount(1);
 
       await expectLinkHealth(page.getByRole("link", { name: "View resume", exact: true }), DRIVE_URL);
       const primaryCtas = page.getByRole("link", {
@@ -221,32 +226,14 @@ for (const viewport of VIEWPORTS) {
       await expect(page.locator("form")).toHaveCount(0);
 
       const testimonialCards = page.locator("[data-testimonial]");
-      const shekiba = testimonialCards.filter({ hasText: "Shekiba Naseri" });
-      await expect(shekiba).toHaveCount(1);
-      const placeholder = shekiba.locator("[data-avatar-placeholder]");
-      await expect(placeholder).toHaveCount(1);
-      await expect(placeholder).toBeVisible();
-      const placeholderInfo = await placeholder.evaluate((element) => {
-        const rect = element.getBoundingClientRect();
-        return {
-          width: rect.width,
-          height: rect.height,
-          backgroundColor: getComputedStyle(element).backgroundColor,
-          text: (element.textContent ?? "").trim(),
-          images: element.querySelectorAll("img").length,
-        };
-      });
-      expect(placeholderInfo.width).toBeCloseTo(56, 1);
-      expect(placeholderInfo.height).toBeCloseTo(56, 1);
-      expect(placeholderInfo.backgroundColor).toBe("rgb(244, 247, 242)");
-      expect(placeholderInfo.text).toBe("");
-      expect(placeholderInfo.images).toBe(0);
-      await expect(shekiba.locator("img")).toHaveCount(0);
+      await expect(testimonialCards).toHaveCount(2);
+      await expect(testimonialCards.filter({ hasText: "Shekiba Naseri" })).toHaveCount(0);
+      await expect(page.locator("[data-avatar-placeholder]")).toHaveCount(0);
 
       for (const name of ["Muhammad Nabi", "Rahim Dad Azimi"]) {
         const card = testimonialCards.filter({ hasText: name });
         await expect(card).toHaveCount(1);
-        const avatar = card.locator("img");
+        const avatar = card.locator("img.quote__avatar");
         await expect(avatar).toHaveCount(1);
         await expect(avatar).toBeVisible();
         expect(((await avatar.getAttribute("alt")) ?? "").trim().length).toBeGreaterThan(0);
@@ -453,7 +440,7 @@ for (const viewport of VIEWPORTS) {
             return { left: rect.left, top: rect.top };
           }),
         );
-        expect(testimonialBoxes).toHaveLength(3);
+        expect(testimonialBoxes).toHaveLength(2);
         for (let index = 1; index < testimonialBoxes.length; index += 1) {
           expect(Math.abs(testimonialBoxes[index].top - testimonialBoxes[0].top)).toBeLessThan(2);
           expect(testimonialBoxes[index].left).toBeGreaterThan(testimonialBoxes[index - 1].left);
@@ -606,7 +593,7 @@ for (const viewport of VIEWPORTS) {
             left: element.getBoundingClientRect().left,
           })),
         );
-        expect(testimonialBoxes).toHaveLength(3);
+        expect(testimonialBoxes).toHaveLength(2);
         for (let index = 1; index < testimonialBoxes.length; index += 1) {
           expect(Math.abs(testimonialBoxes[index].top - testimonialBoxes[0].top)).toBeLessThan(2);
           expect(testimonialBoxes[index].left).toBeGreaterThan(testimonialBoxes[index - 1].left);

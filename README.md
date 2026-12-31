@@ -75,7 +75,6 @@ The data contains exactly two projects: Agrimate AI (`case-study`) and PJ Distri
 ### `src/data/testimonials.ts`
 
 - Fields: `id`, `title`, `description`, `image`, `imageAlt`, `flag`, `name` and `position`. Each card shows one flag emoji, the name and the position.
-- A testimonial with an empty `image` (`image: ""`) renders the default avatar placeholder: a 56px circular `#F4F7F2` element with `data-avatar-placeholder`, `aria-hidden="true"`, no `<img>`, and no initials or icon. This is the launch state for Shekiba Naseri.
 - Set `image` and `imageAlt` on that entry to replace the placeholder with a real avatar automatically.
 
 ### `src/data/clients.ts`
@@ -104,8 +103,6 @@ Local images live in `public/images/`; `public/favicon.svg`, `public/og-image.pn
 | New local "R" monogram (`#141414` / `#D3FF00`) | `public/favicon.svg` | Favicon (32×32 viewBox) |
 | New composition from the hero portrait and brand colors | `public/og-image.png` | Open Graph / Twitter card image (1200×630) |
 | Static `User-agent: *` / `Allow: /` | `public/robots.txt` | Crawler policy |
-
-There is no avatar file for Shekiba Naseri; her placeholder is the CSS circle described above.
 
 **Fonts:** Inter is self-hosted through `@fontsource-variable/inter`. The variable font is used at weights **350** (light), **400** (regular) and **500** (medium), with no Google Fonts or other remote font requests.
 

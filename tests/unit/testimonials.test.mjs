@@ -117,7 +117,7 @@ const expectDeclaration = (css, selectorRegex, property, expected, { tuple = fal
 const EXPECTED = [
   {
     name: "Muhammad Nabi",
-    flag: "🇹🇷",
+    flagImage: "/images/flag-turkey.svg",
     role: "Founder of codewithnabi.dev",
     title: "“Impressed by his work!”",
     quote:
@@ -127,19 +127,8 @@ const EXPECTED = [
     placeholder: false,
   },
   {
-    name: "Shekiba Naseri",
-    flag: "🇦🇫",
-    role: "CEO of Talentforge hub",
-    title: "“Easy to work with!”",
-    quote:
-      "“What I appreciate about him is how he understands an idea and turns it into something clear. He listens, asks the right questions, and brings logical solutions to the table.”",
-    avatar: null,
-    alt: null,
-    placeholder: true,
-  },
-  {
     name: "Rahim Dad Azimi",
-    flag: "🇦🇫",
+    flagImage: "/images/flag-afghanistan.svg",
     role: "Content creater at Hoshaan",
     title: "“My honest thought”",
     quote:
@@ -189,7 +178,7 @@ test("TestimonialCard exists and Testimonials renders all entries through it fro
   assert.ok(workIndex >= 0 && testimonialsIndex > workIndex, "Testimonials must render after Work");
 });
 
-test("dist renders the section heading and exactly three verbatim testimonial cards with single-flag name lines", () => {
+test("dist renders the section heading, two verbatim testimonial cards and their flag assets", () => {
   const html = distHtml();
   const sectionHtml = testimonialSection(html);
   assert.match(sectionHtml, /<section\b[^>]*\bclass=["'][^"']*\bcontainer\b[^"']*["']/, "section must use the container class");
@@ -199,7 +188,7 @@ test("dist renders the section heading and exactly three verbatim testimonial ca
   assert.equal(stripTags(h2[1]), "People interested in my work");
 
   const cards = extractTestimonials(sectionHtml);
-  assert.equal(cards.length, 3, "testimonials section must render exactly 3 data-testimonial cards");
+  assert.equal(cards.length, 2, "testimonials section must render exactly 2 data-testimonial cards");
 
   cards.forEach((card, index) => {
     const expected = EXPECTED[index];
@@ -213,63 +202,40 @@ test("dist renders the section heading and exactly three verbatim testimonial ca
 
     const normalized = stripTags(card);
     assert.ok(normalized.includes(expected.role), `card ${index + 1} must preserve the verbatim role`);
-    const nameLine = `${expected.flag} ${expected.name}`;
-    assert.ok(normalized.includes(nameLine), `card ${index + 1} must contain the single-flag name line "${nameLine}"`);
+    assert.ok(normalized.includes(expected.name), `card ${index + 1} must contain "${expected.name}"`);
+    const flag = [...card.matchAll(/<img\b[^>]*>/g)]
+      .map(([tag]) => tag)
+      .find((tag) => (attr(tag, "class") ?? "").split(/\s+/).includes("quote__flag"));
+    assert.ok(flag, `card ${index + 1} must contain its flag image`);
+    assert.equal(attr(flag, "src"), expected.flagImage, `card ${index + 1} flag image`);
   });
 
-  assert.equal(html.split("🇹🇷").length - 1, 1, "dist/index.html must contain 🇹🇷 exactly once");
-  assert.equal(html.split("🇦🇫").length - 1, 2, "dist/index.html must contain 🇦🇫 exactly twice");
-
-  const normalizedHtml = html.replace(/\s+/g, " ");
-  for (const expected of EXPECTED) {
-    const line = `${expected.flag} ${expected.name}`;
-    assert.equal(
-      normalizedHtml.split(line).length - 1,
-      1,
-      `whitespace-normalized dist/index.html must contain "${line}" exactly once`,
-    );
-  }
+  assert.doesNotMatch(html, /Shekiba Naseri|Easy to work with!/);
 });
 
-test("avatars use two local SVG exports with exact alts and Shekiba uses the empty placeholder", () => {
+test("the two remaining testimonials use local SVG avatars with exact alts and no placeholder", () => {
   const html = distHtml();
   const sectionHtml = testimonialSection(html);
   const cards = extractTestimonials(sectionHtml);
-  assert.equal(cards.length, 3);
+  assert.equal(cards.length, 2);
 
   const avatarTags = [...sectionHtml.matchAll(/<img\b[^>]*>/g)]
     .map((match) => match[0])
     .filter((tag) => (attr(tag, "class") ?? "").split(/\s+/).includes("quote__avatar"));
-  assert.equal(avatarTags.length, 2, "exactly two testimonial avatar <img> elements must exist");
+  assert.equal(avatarTags.length, 2, "each testimonial must have an avatar <img> element");
 
   cards.forEach((card, index) => {
     const expected = EXPECTED[index];
     const img = card.match(/<img\b[^>]*>/);
-    if (expected.placeholder) {
-      assert.equal(img, null, `card ${index + 1} must not contain an avatar <img>`);
-
-      const placeholders = [
-        ...card.matchAll(/<span\b[^>]*\bdata-avatar-placeholder\b[^>]*>([\s\S]*?)<\/span>/g),
-      ];
-      assert.equal(placeholders.length, 1, `card ${index + 1} must contain exactly one [data-avatar-placeholder]`);
-      const [full, inner] = placeholders[0];
-      const opening = full.slice(0, full.indexOf(">") + 1);
-      assert.equal(stripTags(inner), "", "placeholder must contain no text/initials");
-      assert.equal(attr(opening, "aria-hidden"), "true", "placeholder must be aria-hidden");
-      const classes = (attr(opening, "class") ?? "").split(/\s+/);
-      assert.ok(classes.includes("quote__avatar"), "placeholder must share the quote__avatar class");
-      assert.ok(classes.includes("quote__avatar--placeholder"), "placeholder must use the placeholder class");
-    } else {
-      assert.ok(img, `card ${index + 1} must contain an avatar <img>`);
-      assert.equal(attr(img[0], "src"), expected.avatar, `card ${index + 1} avatar src`);
-      assert.equal(attr(img[0], "alt"), expected.alt, `card ${index + 1} avatar alt`);
-      assert.equal(attr(img[0], "width"), "56", `card ${index + 1} avatar width`);
-      assert.equal(attr(img[0], "height"), "56", `card ${index + 1} avatar height`);
-      assert.ok((attr(img[0], "class") ?? "").split(/\s+/).includes("quote__avatar"));
-    }
+    assert.ok(img, `card ${index + 1} must contain an avatar <img>`);
+    assert.equal(attr(img[0], "src"), expected.avatar, `card ${index + 1} avatar src`);
+    assert.equal(attr(img[0], "alt"), expected.alt, `card ${index + 1} avatar alt`);
+    assert.equal(attr(img[0], "width"), "56", `card ${index + 1} avatar width`);
+    assert.equal(attr(img[0], "height"), "56", `card ${index + 1} avatar height`);
+    assert.ok((attr(img[0], "class") ?? "").split(/\s+/).includes("quote__avatar"));
   });
 
-  assert.equal(sectionHtml.split("data-avatar-placeholder").length - 1, 1, "exactly one placeholder must exist");
+  assert.equal(sectionHtml.split("data-avatar-placeholder").length - 1, 0, "no avatar placeholders must exist");
 
   for (const expected of EXPECTED.filter((item) => item.avatar)) {
     const publicFile = resolve(root, `public${expected.avatar}`);
@@ -393,7 +359,7 @@ test("dist and src contain no figma.com references and testimonial data module m
   const data = readText("src/data/testimonials.ts");
   assert.match(data, /export interface Testimonial\b/);
   assert.match(data, /image:\s*"\/images\/avatar-muhammad-nabi\.svg"/);
-  assert.match(data, /image:\s*""/);
+  assert.doesNotMatch(data, /Shekiba Naseri|shekiba-naseri/);
   assert.match(data, /image:\s*"\/images\/avatar-rahim-dad-azimi\.svg"/);
   assert.match(data, /position:\s*"Content creater at Hoshaan"/);
 });
