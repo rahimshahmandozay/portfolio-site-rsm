@@ -22,6 +22,17 @@ export const testimonials: Testimonial[] = [
     position: "Founder of codewithnabi.dev",
   },
   {
+    id: "shekiba-naseri",
+    title: "“Easy to work with!”",
+    description:
+      "“What I appreciate about him is how he understands an idea and turns it into something clear. He listens, asks the right questions, and brings logical solutions to the table.”",
+    image: "",
+    imageAlt: "",
+    flag: "/images/flag-afghanistan.svg",
+    name: "Shekiba Naseri",
+    position: "CEO of Talentforge hub",
+  },
+  {
     id: "rahim-dad-azimi",
     title: "“My honest thought”",
     description:
